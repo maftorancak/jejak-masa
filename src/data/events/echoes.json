@@ -1,0 +1,324 @@
+{
+  "schemaVersion": 1,
+  "module": "echoes",
+  "rules": [
+    {
+      "id": "echo_underworld_heirs",
+      "triggerFlagKey": "underworld_activity",
+      "requiredVisibility": "any",
+      "minIntensity": 2,
+      "minYearsElapsed": 10,
+      "maxYearsElapsed": 120,
+      "minGenerationOffset": 1,
+      "maxGenerationOffset": 3,
+      "annualProbability": 0.08,
+      "repeatable": false,
+      "targetScope": "descendant",
+      "title": "Bayang-Bayang Masa Lalu Keluarga",
+      "narrativeTemplate": "Arsip lama tentang {label} kembali mencuat ke media dan menguji reputasi generasi baru.",
+      "effect": {
+        "reputationDelta": -12,
+        "stigmaDelta": 9,
+        "happinessDelta": -6,
+        "traitDrift": { "cautious": 4, "cynical": 3 },
+        "spawnFlag": {
+          "key": "family_name_rebuilding",
+          "label": "Memulihkan Nama Baik Dinasti",
+          "description": "Generasi penerus berjuang membersihkan noda masa lalu leluhur.",
+          "category": "legacy",
+          "visibility": "public",
+          "intensity": 1,
+          "tags": ["redemption", "chain"]
+        }
+      }
+    },
+    {
+      "id": "echo_name_rebuilding_triumph",
+      "parentEchoId": "echo_underworld_heirs",
+      "triggerFlagKey": "family_name_rebuilding",
+      "requiredVisibility": "public",
+      "minIntensity": 1,
+      "minYearsElapsed": 12,
+      "maxYearsElapsed": 80,
+      "minGenerationOffset": 0,
+      "maxGenerationOffset": 2,
+      "annualProbability": 0.09,
+      "repeatable": false,
+      "targetScope": "descendant",
+      "title": "Nama Baik yang Kembali Harum",
+      "narrativeTemplate": "Setelah puluhan tahun kerja jujur pasca {label}, masyarakat akhirnya menghormati dinastimu kembali.",
+      "effect": {
+        "reputationDelta": 16,
+        "stigmaDelta": -12,
+        "happinessDelta": 10,
+        "traitDrift": { "optimistic": 4, "loyal": 4 }
+      }
+    },
+    {
+      "id": "echo_secret_affair_surface",
+      "triggerFlagKey": "secret_affair",
+      "requiredVisibility": "secret",
+      "minIntensity": 2,
+      "minYearsElapsed": 3,
+      "maxYearsElapsed": 45,
+      "minGenerationOffset": 0,
+      "maxGenerationOffset": 2,
+      "annualProbability": 0.07,
+      "repeatable": false,
+      "targetScope": "family",
+      "title": "Surat Lama di Dalam Lemari",
+      "narrativeTemplate": "Jejak tersembunyi ({label}) akhirnya terbaca dan mengguncang kepercayaan di antara anggota keluarga.",
+      "effect": {
+        "happinessDelta": -12,
+        "stigmaDelta": 10,
+        "reputationDelta": -8,
+        "relationshipDelta": -18
+      }
+    },
+    {
+      "id": "echo_bribery_archive_leak",
+      "triggerFlagKey": "bribery_scandal",
+      "requiredVisibility": "any",
+      "minIntensity": 2,
+      "minYearsElapsed": 6,
+      "maxYearsElapsed": 70,
+      "minGenerationOffset": 0,
+      "maxGenerationOffset": 2,
+      "annualProbability": 0.08,
+      "repeatable": false,
+      "targetScope": "family",
+      "title": "Digitalisasi Arsip Ungkap Suap Lama",
+      "narrativeTemplate": "Saat berkas lama didigitalisasi, jejak {label} terbongkar dan memicu denda hukum serta sorotan publik.",
+      "effect": {
+        "cashDeltaPPU": -32,
+        "reputationDelta": -16,
+        "stigmaDelta": 14,
+        "happinessDelta": -10
+      }
+    },
+    {
+      "id": "echo_tax_audit_ghost",
+      "triggerFlagKey": "money_laundering",
+      "requiredVisibility": "any",
+      "minIntensity": 2,
+      "minYearsElapsed": 4,
+      "maxYearsElapsed": 45,
+      "minGenerationOffset": 0,
+      "maxGenerationOffset": 1,
+      "annualProbability": 0.11,
+      "repeatable": false,
+      "targetScope": "self",
+      "title": "Audit Keuangan Retrospektif",
+      "narrativeTemplate": "Aliran transaksi lama dari {label} memicu pemeriksaan pajak berat beserta sanksi denda.",
+      "effect": {
+        "cashDeltaPPU": -30,
+        "reputationDelta": -14,
+        "stigmaDelta": 12,
+        "happinessDelta": -10
+      }
+    },
+    {
+      "id": "echo_legacy_generosity_child",
+      "triggerFlagKey": "major_charity",
+      "requiredVisibility": "public",
+      "minIntensity": 1,
+      "minYearsElapsed": 8,
+      "maxYearsElapsed": 150,
+      "minGenerationOffset": 1,
+      "maxGenerationOffset": 3,
+      "annualProbability": 0.09,
+      "repeatable": false,
+      "targetScope": "descendant",
+      "title": "Budi Baik yang Dikenang Anak Cucu",
+      "narrativeTemplate": "Masyarakat masih mengenang jasa leluhur terkait {label} dan membuka jalan bisnis maupun beasiswa bagi keturunanmu.",
+      "effect": {
+        "reputationDelta": 14,
+        "happinessDelta": 8,
+        "cashDeltaPPU": 20,
+        "traitDrift": { "altruistic": 4, "optimistic": 3 }
+      }
+    },
+    {
+      "id": "echo_parenting_trauma_cycle",
+      "triggerFlagKey": "harsh_upbringing",
+      "requiredVisibility": "any",
+      "minIntensity": 1,
+      "minYearsElapsed": 12,
+      "maxYearsElapsed": 65,
+      "minGenerationOffset": 0,
+      "maxGenerationOffset": 2,
+      "annualProbability": 0.06,
+      "repeatable": false,
+      "targetScope": "descendant",
+      "title": "Siklus Pola Asuh Lintas Generasi",
+      "narrativeTemplate": "Gema emosional dari {label} muncul kembali saat keluarga menghadapi masa sulit — mendorongmu memutus rantai trauma.",
+      "effect": {
+        "happinessDelta": -5,
+        "traitDrift": { "empathetic": 5, "volatile": 2 }
+      }
+    },
+    {
+      "id": "echo_first_kiss_reunion",
+      "triggerFlagKey": "first_kiss_memory",
+      "requiredVisibility": "any",
+      "minIntensity": 1,
+      "minYearsElapsed": 15,
+      "maxYearsElapsed": 55,
+      "minGenerationOffset": 0,
+      "maxGenerationOffset": 0,
+      "annualProbability": 0.06,
+      "repeatable": false,
+      "targetScope": "self",
+      "title": "Reuni Tak Terduga dengan Cinta Pertama",
+      "narrativeTemplate": "Di sebuah acara kota, kamu berpapasan kembali dengan sosok dari {label}. Senyum lama pun kembali menyapa.",
+      "effect": {
+        "happinessDelta": 10,
+        "traitDrift": { "optimistic": 3, "intuitive": 2 }
+      }
+    },
+    {
+      "id": "echo_crisis_wealth_dividend",
+      "triggerFlagKey": "crisis_opportunist",
+      "requiredVisibility": "public",
+      "minIntensity": 2,
+      "minYearsElapsed": 10,
+      "maxYearsElapsed": 70,
+      "minGenerationOffset": 0,
+      "maxGenerationOffset": 2,
+      "annualProbability": 0.08,
+      "repeatable": false,
+      "targetScope": "family",
+      "title": "Panen Besar dari Keberanian Krisis",
+      "narrativeTemplate": "Aset yang diborong murah saat {label} kini berlipat ganda nilainya dan memperkaya generasi penerus.",
+      "effect": {
+        "cashDeltaPPU": 38,
+        "reputationDelta": 8,
+        "happinessDelta": 8,
+        "traitDrift": { "analytical": 3, "brave": 2 }
+      }
+    },
+    {
+      "id": "echo_sold_business_regret",
+      "triggerFlagKey": "sold_family_business",
+      "requiredVisibility": "public",
+      "minIntensity": 2,
+      "minYearsElapsed": 14,
+      "maxYearsElapsed": 90,
+      "minGenerationOffset": 1,
+      "maxGenerationOffset": 2,
+      "annualProbability": 0.07,
+      "repeatable": false,
+      "targetScope": "descendant",
+      "title": "Nostalgia Merek Leluhur",
+      "narrativeTemplate": "Merek lama dari {label} kini jadi raksasa industri; sebagian keturunan merasa bangga, sebagian bermimpi membelinya kembali.",
+      "effect": {
+        "happinessDelta": -4,
+        "traitDrift": { "ambitious": 6, "traditional": 3 }
+      }
+    },
+    {
+      "id": "echo_no_blessing_reconciliation",
+      "triggerFlagKey": "no_parental_blessing",
+      "requiredVisibility": "public",
+      "minIntensity": 2,
+      "minYearsElapsed": 8,
+      "maxYearsElapsed": 45,
+      "minGenerationOffset": 0,
+      "maxGenerationOffset": 1,
+      "annualProbability": 0.08,
+      "repeatable": false,
+      "targetScope": "family",
+      "title": "Pelukan Damai Setelah Bertahun-Tahun",
+      "narrativeTemplate": "Kelahiran cucu perlahan mencairkan kebekuan dari {label}; keluarga besar kembali duduk satu meja.",
+      "effect": {
+        "happinessDelta": 14,
+        "reputationDelta": 8,
+        "relationshipDelta": 24,
+        "traitDrift": { "calm": 4, "empathetic": 4 }
+      }
+    },
+    {
+      "id": "echo_redemption_inspiration",
+      "triggerFlagKey": "underworld_redeemed",
+      "requiredVisibility": "public",
+      "minIntensity": 2,
+      "minYearsElapsed": 10,
+      "maxYearsElapsed": 100,
+      "minGenerationOffset": 1,
+      "maxGenerationOffset": 3,
+      "annualProbability": 0.09,
+      "repeatable": false,
+      "targetScope": "descendant",
+      "title": "Kisah Bangkit yang Menginspirasi Cucu-Cicit",
+      "narrativeTemplate": "Cerita tentang {label} diceritakan turun-temurun sebagai bukti bahwa masa lalu kelam bisa diubah menjadi warisan terhormat.",
+      "effect": {
+        "reputationDelta": 10,
+        "happinessDelta": 10,
+        "stigmaDelta": -8,
+        "traitDrift": { "brave": 4, "disciplined": 4 }
+      }
+    },
+    {
+      "id": "echo_heirloom_keris_pride",
+      "triggerFlagKey": "family_heirloom_keris",
+      "requiredVisibility": "public",
+      "minIntensity": 1,
+      "minYearsElapsed": 20,
+      "maxYearsElapsed": 180,
+      "minGenerationOffset": 1,
+      "maxGenerationOffset": 3,
+      "annualProbability": 0.07,
+      "repeatable": false,
+      "targetScope": "descendant",
+      "title": "Pameran Pusaka Leluhur",
+      "narrativeTemplate": "Museum budaya tertarik meminjam pusaka dari {label} untuk pameran sejarah, mengangkat kehormatan dinasti.",
+      "effect": {
+        "reputationDelta": 15,
+        "happinessDelta": 8,
+        "cashDeltaPPU": 12,
+        "traitDrift": { "traditional": 4 }
+      }
+    },
+    {
+      "id": "echo_cheating_confession",
+      "triggerFlagKey": "school_cheating_secret",
+      "requiredVisibility": "secret",
+      "minIntensity": 1,
+      "minYearsElapsed": 10,
+      "maxYearsElapsed": 50,
+      "minGenerationOffset": 0,
+      "maxGenerationOffset": 1,
+      "annualProbability": 0.05,
+      "repeatable": false,
+      "targetScope": "family",
+      "title": "Candaan Reuni yang Membuka Rahasia Lama",
+      "narrativeTemplate": "Saat reuni sekolah, teman lama tak sengaja menceritakan {label} tepat di depan anakmu.",
+      "effect": {
+        "happinessDelta": -4,
+        "reputationDelta": -3,
+        "traitDrift": { "calm": 2 }
+      }
+    },
+    {
+      "id": "echo_lgbt_trailblazer_honor",
+      "triggerFlagKey": "lgbt_open_identity",
+      "requiredVisibility": "public",
+      "minIntensity": 2,
+      "minYearsElapsed": 15,
+      "maxYearsElapsed": 120,
+      "minGenerationOffset": 1,
+      "maxGenerationOffset": 3,
+      "annualProbability": 0.08,
+      "repeatable": false,
+      "targetScope": "descendant",
+      "title": "Keberanian yang Membuka Jalan",
+      "narrativeTemplate": "Generasi baru memandang {label} dengan penuh hormat sebagai perintis keberanian dan kebebasan mencintai di keluarga.",
+      "effect": {
+        "reputationDelta": 12,
+        "stigmaDelta": -10,
+        "happinessDelta": 10,
+        "traitDrift": { "progressive": 4, "empathetic": 4 }
+      }
+    }
+  ]
+}

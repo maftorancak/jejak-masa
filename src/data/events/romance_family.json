@@ -1,0 +1,495 @@
+{
+  "schemaVersion": 1,
+  "module": "romance_family",
+  "events": [
+    {
+      "id": "rf_meet_by_era",
+      "title": "Pertemuan yang Mengubah Arah Hati",
+      "minAge": 18,
+      "maxAge": 55,
+      "weight": 12,
+      "prompt": "Sesuai era tempatmu hidup — dari surat pos & perjodohan keluarga (1950–70an), kafe/kampus (1980–90an), hingga aplikasi kencan & dunia virtual (2010–2027+) — seseorang menarik perhatianmu.",
+      "options": [
+        {
+          "id": "pursue_openly",
+          "label": "Kenalan lebih dekat & ajak kencan pertama",
+          "outcomeText": "Percikan hangat langsung terasa; kamu membuka babak romansa baru.",
+          "effects": {
+            "stats": { "happiness": 12, "looks": 2 },
+            "relationshipDelta": 20,
+            "traitDrift": { "extrovert": 4, "optimistic": 4 }
+          }
+        },
+        {
+          "id": "friends_first",
+          "label": "Mulai pelan sebagai sahabat baik",
+          "outcomeText": "Kepercayaan tumbuh dalam dan tahan uji.",
+          "effects": {
+            "stats": { "happiness": 7, "smarts": 2 },
+            "relationshipDelta": 14,
+            "traitDrift": { "cautious": 4, "loyal": 5 }
+          }
+        },
+        {
+          "id": "stay_single_focus",
+          "label": "Fokus ke diri sendiri & karier dulu",
+          "outcomeText": "Kamu melewatkan kesempatan ini demi stabilitas finansial dan tujuan pribadi.",
+          "effects": {
+            "stats": { "smarts": 3, "stress": -4 },
+            "cashDeltaPPU": 4,
+            "traitDrift": { "ambitious": 4, "frugal": 3 }
+          }
+        }
+      ]
+    },
+    {
+      "id": "rf_parental_blessing",
+      "title": "Ujian Restu Mertua",
+      "minAge": 19,
+      "maxAge": 45,
+      "weight": 11,
+      "prompt": "Orang tua pasangan mempertanyakan kesiapan finansial, asal daerah, atau latar belakang keluargamu sebelum memberi restu.",
+      "options": [
+        {
+          "id": "respectful_visit",
+          "label": "Datang sopan bawa buah tangan & paparkan rencana",
+          "outcomeText": "Mertua terkesan oleh kesungguhan dan kesantunanmu; restu akhirnya turun.",
+          "effects": {
+            "cashDeltaPPU": -3.5,
+            "stats": { "happiness": 12, "reputation": 8 },
+            "relationshipDelta": 22,
+            "traitDrift": { "traditional": 5, "loyal": 4 }
+          }
+        },
+        {
+          "id": "elope_independent",
+          "label": "Tetap melangkah bersama meski tanpa restu penuh",
+          "outcomeText": "Kalian bersatu atas pilihan sendiri, namun jarak dengan keluarga besar butuh waktu lama untuk sembuh.",
+          "effects": {
+            "stats": { "happiness": 6, "stress": 9, "reputation": -5 },
+            "relationshipDelta": -12,
+            "traitDrift": { "brave": 6, "progressive": 6 },
+            "spawnFlag": {
+              "key": "no_parental_blessing",
+              "label": "Pernikahan Tanpa Restu Awal",
+              "description": "Melangkah ke pelaminan melawan keberatan keluarga besar.",
+              "category": "family",
+              "visibility": "public",
+              "intensity": 2,
+              "tags": ["marriage", "family", "echo"]
+            }
+          }
+        },
+        {
+          "id": "delay_save_money",
+          "label": "Tunda lamaran 1 tahun untuk memperkuat tabungan",
+          "outcomeText": "Mertua mengapresiasi sikap dewasa, meski pasangan agak cemas menunggu.",
+          "effects": {
+            "cashDeltaPPU": 5,
+            "stats": { "stress": 4 },
+            "relationshipDelta": -4,
+            "traitDrift": { "frugal": 5, "disciplined": 4 }
+          }
+        }
+      ]
+    },
+    {
+      "id": "rf_wedding_scale",
+      "title": "Skala Resepsi & Pilihan Marga",
+      "minAge": 20,
+      "maxAge": 60,
+      "weight": 10,
+      "prompt": "Hari bahagia tiba. Kamu dan pasangan harus menentukan skala resepsi serta apakah memakai marga/nama keluarga bersama.",
+      "options": [
+        {
+          "id": "intimate_ceremony",
+          "label": "Akad/upacara intim & hemat untuk modal rumah",
+          "outcomeText": "Suasana khidmat tanpa utang; dana tersisa langsung mengamankan masa depan bersama.",
+          "effects": {
+            "cashDeltaPPU": -6,
+            "stats": { "happiness": 12, "reputation": 4 },
+            "relationshipDelta": 16,
+            "traitDrift": { "frugal": 6, "pragmatic": 4 }
+          }
+        },
+        {
+          "id": "modest_traditional",
+          "label": "Resepsi adat Jawa/Bali sederhana & hangat",
+          "outcomeText": "Keluarga besar kedua pihak bangga melihat tradisi dijaga dengan baik.",
+          "effects": {
+            "cashDeltaPPU": -18,
+            "stats": { "happiness": 16, "reputation": 10 },
+            "relationshipDelta": 20,
+            "traitDrift": { "traditional": 5, "loyal": 4 }
+          }
+        },
+        {
+          "id": "grand_dynasty_wedding",
+          "label": "Resepsi megah & pakai marga dinasti bersama",
+          "outcomeText": "Menjadi buah bibir satu kota dan melambungkan prestise dinasti secara instan.",
+          "effects": {
+            "cashDeltaPPU": -55,
+            "stats": { "happiness": 18, "reputation": 22 },
+            "relationshipDelta": 24,
+            "traitDrift": { "extravagant": 6, "ambitious": 4 }
+          }
+        }
+      ]
+    },
+    {
+      "id": "rf_lgbt_era_choice",
+      "title": "Kejujuran Identitas & Cinta",
+      "minAge": 18,
+      "maxAge": 65,
+      "weight": 9,
+      "prompt": "Kamu mencintai pasangan sesama jenis. Sikap masyarakat sangat berbeda antara Mode Realistis Sejarah (1950–2000an) dan Mode Bebas / era masa depan.",
+      "historyModeNotes": {
+        "historical_realistic": "Di era 1950–2000an, pilihan terbuka membawa risiko stigma sosial lebih tinggi dan memerlukan ruang aman.",
+        "free": "Di Mode Bebas, pernikahan dan pengakuan keluarga berjalan setara tanpa hambatan hukum era."
+      },
+      "options": [
+        {
+          "id": "live_openly_proud",
+          "label": "Hidup terbuka dan jujur di hadapan keluarga",
+          "outcomeText": "Hatimu terasa sangat lega. Di era konservatif mungkin ada gesekan, namun integritasmu utuh.",
+          "effects": {
+            "stats": { "happiness": 16, "stigma": 8, "reputation": -4 },
+            "relationshipDelta": 18,
+            "traitDrift": { "brave": 7, "progressive": 7 },
+            "spawnFlag": {
+              "key": "lgbt_open_identity",
+              "label": "Hidup Terbuka sebagai Diri Sendiri",
+              "description": "Memilih kejujuran hati dan cinta terbuka di hadapan masyarakat.",
+              "category": "romance",
+              "visibility": "public",
+              "intensity": 2,
+              "tags": ["lgbt", "identity", "echo"]
+            }
+          }
+        },
+        {
+          "id": "private_sanctuary",
+          "label": "Jaga hubungan secara privat hanya dengan orang terdekat",
+          "outcomeText": "Kalian membangun dunia hangat yang aman dari sorotan luar.",
+          "effects": {
+            "stats": { "happiness": 9, "stress": 7 },
+            "relationshipDelta": 10,
+            "traitDrift": { "cautious": 5, "loyal": 4 },
+            "spawnFlag": {
+              "key": "secret_affair",
+              "label": "Cinta yang Dijaga Privat",
+              "description": "Hubungan tulus yang disembunyikan dari pandangan publik.",
+              "category": "romance",
+              "visibility": "secret",
+              "intensity": 2,
+              "tags": ["lgbt", "privacy", "echo"]
+            }
+          }
+        },
+        {
+          "id": "relocate_progressive_city",
+          "label": "Pindah ke lingkungan/negara yang lebih inklusif",
+          "outcomeText": "Awal baru membutuhkan biaya, namun memberi kebebasan untuk mencintai tanpa takut.",
+          "effects": {
+            "cashDeltaPPU": -16,
+            "stats": { "happiness": 18, "stigma": -8 },
+            "relationshipDelta": 16,
+            "traitDrift": { "progressive": 6, "brave": 4 }
+          }
+        }
+      ]
+    },
+    {
+      "id": "rf_poly_harmony_consent",
+      "title": "Izin & Keharmonisan Multi-Pasangan",
+      "minAge": 22,
+      "maxAge": 65,
+      "weight": 8,
+      "prompt": "Hubungan poligami/poliamori membutuhkan izin jujur, pembagian nafkah dan waktu yang adil, serta kesepakatan tempat tinggal.",
+      "options": [
+        {
+          "id": "ask_consent_separate_homes",
+          "label": "Minta izin terbuka + rumah terpisah & nafkah adil",
+          "outcomeText": "Kejujuran dan ruang pribadi masing-masing menjaga bar keharmonisan tetap tinggi.",
+          "effects": {
+            "cashDeltaPPU": -24,
+            "stats": { "happiness": 8, "stress": 6, "reputation": 2 },
+            "relationshipDelta": 10,
+            "traitDrift": { "loyal": 4, "pragmatic": 5 }
+          }
+        },
+        {
+          "id": "shared_household_talk",
+          "label": "Sepakati rumah bersama & jadwal waktu mingguan",
+          "outcomeText": "Biaya hidup lebih efisien, tetapi butuh empati ekstra agar tak muncul kecemburuan.",
+          "effects": {
+            "cashDeltaPPU": -8,
+            "stats": { "happiness": 6, "stress": 10 },
+            "relationshipDelta": 4,
+            "traitDrift": { "empathetic": 6, "calm": 4 }
+          }
+        },
+        {
+          "id": "hide_second_partner",
+          "label": "Sembunyikan pasangan kedua tanpa izin",
+          "outcomeText": "Stres memuncak tiap kali ponsel berbunyi. Jika terbongkar, keharmonisan akan runtuh.",
+          "effects": {
+            "stats": { "happiness": 2, "stress": 18, "reputation": -6 },
+            "relationshipDelta": -20,
+            "traitDrift": { "opportunistic": 7, "impulsive": 5 },
+            "spawnFlag": {
+              "key": "secret_affair",
+              "label": "Hubungan Kedua Tanpa Izin",
+              "description": "Menjalin hubungan ganda di belakang pasangan sah.",
+              "category": "romance",
+              "visibility": "secret",
+              "intensity": 3,
+              "tags": ["affair", "poly", "echo"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "rf_money_time_conflict",
+      "title": "Konflik Nafkah & Waktu di Rumah",
+      "minAge": 23,
+      "maxAge": 68,
+      "weight": 10,
+      "prompt": "Pasangan mengeluhkan pembagian uang belanja atau kurangnya waktu berkualitas bersama keluarga.",
+      "options": [
+        {
+          "id": "transparent_budget",
+          "label": "Duduk bareng buat anggaran transparan & malam keluarga",
+          "outcomeText": "Ketegangan mencair; kepercayaan meningkat pesat.",
+          "effects": {
+            "cashDeltaPPU": -3,
+            "stats": { "happiness": 10, "stress": -6 },
+            "relationshipDelta": 15,
+            "traitDrift": { "calm": 5, "empathetic": 5 }
+          }
+        },
+        {
+          "id": "give_extra_allowance",
+          "label": "Tambah jatah nafkah bulanan tanpa kurangi jam kerja",
+          "outcomeText": "Masalah finansial mereda, namun kerinduan emosional masih tersisa.",
+          "effects": {
+            "cashDeltaPPU": -10,
+            "stats": { "happiness": 2, "stress": 4 },
+            "relationshipDelta": 4,
+            "traitDrift": { "pragmatic": 4 }
+          }
+        },
+        {
+          "id": "escalate_fight",
+          "label": "Balas dengan nada tinggi dan mengungkit masa lalu",
+          "outcomeText": "Rumah terasa dingin berhari-hari dan kepercayaan merosot tajam.",
+          "effects": {
+            "stats": { "happiness": -12, "stress": 12 },
+            "relationshipDelta": -18,
+            "traitDrift": { "volatile": 6, "detached": 4 }
+          }
+        }
+      ]
+    },
+    {
+      "id": "rf_divorce_reconcile",
+      "title": "Perceraian atau Kesempatan Rujuk",
+      "minAge": 25,
+      "maxAge": 75,
+      "weight": 6,
+      "prompt": "Retaknya pernikahan membawa dua jalan: mengakhiri dengan damai atau memberi kesempatan kedua untuk rujuk.",
+      "options": [
+        {
+          "id": "couple_counseling",
+          "label": "Coba mediasi & buka lembaran rujuk",
+          "outcomeText": "Luka lama dibicarakan perlahan; hubungan kembali mendapat napas baru.",
+          "effects": {
+            "cashDeltaPPU": -5,
+            "stats": { "happiness": 10, "stress": -4 },
+            "relationshipDelta": 22,
+            "traitDrift": { "loyal": 6, "empathetic": 5 }
+          }
+        },
+        {
+          "id": "amicable_divorce",
+          "label": "Berpisah baik-baik demi kesehatan mental & anak",
+          "outcomeText": "Harta dibagi adil dan komunikasi sebagai orang tua tetap terjaga.",
+          "effects": {
+            "cashDeltaPPU": -18,
+            "stats": { "happiness": 2, "stress": -6, "reputation": -3 },
+            "relationshipDelta": -15,
+            "traitDrift": { "calm": 4, "pragmatic": 5 },
+            "spawnFlag": {
+              "key": "divorce_chapter",
+              "label": "Perceraian Dewasa",
+              "description": "Memilih berpisah secara damai setelah mencoba bertahan.",
+              "category": "family",
+              "visibility": "public",
+              "intensity": 2,
+              "tags": ["divorce", "echo"]
+            }
+          }
+        },
+        {
+          "id": "bitter_court_battle",
+          "label": "Tarik urat di pengadilan soal harta gono-gini",
+          "outcomeText": "Biaya hukum menguras tabungan dan menyisakan trauma bagi anak-anak.",
+          "effects": {
+            "cashDeltaPPU": -32,
+            "stats": { "happiness": -16, "stress": 18, "reputation": -10 },
+            "relationshipDelta": -35,
+            "traitDrift": { "cynical": 6, "volatile": 5 },
+            "spawnFlag": {
+              "key": "harsh_upbringing",
+              "label": "Konflik Perceraian Pahit",
+              "description": "Pertikaian sengit orang tua membekas pada anak.",
+              "category": "family",
+              "visibility": "public",
+              "intensity": 3,
+              "tags": ["divorce", "trauma", "echo"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "rf_adoption_decision",
+      "title": "Membuka Pintu Rumah untuk Anak Adopsi",
+      "minAge": 26,
+      "maxAge": 58,
+      "weight": 7,
+      "prompt": "Sebuah panti asuhan memberi kabar bahwa ada anak sehat yang membutuhkan keluarga penuh kasih.",
+      "options": [
+        {
+          "id": "adopt_now",
+          "label": "Proses adopsi penuh & sambut anggota keluarga baru",
+          "outcomeText": "Rumah kembali ramai oleh tawa; silsilah dinasti bertambah dengan ikatan cinta sejati.",
+          "effects": {
+            "cashDeltaPPU": -12,
+            "stats": { "happiness": 18, "reputation": 14 },
+            "relationshipDelta": 20,
+            "traitDrift": { "altruistic": 8, "empathetic": 6 },
+            "spawnFlag": {
+              "key": "major_charity",
+              "label": "Orang Tua Angkat Penuh Kasih",
+              "description": "Mengangkat dan membesarkan anak adopsi sebagai ahli waris setara.",
+              "category": "family",
+              "visibility": "public",
+              "intensity": 2,
+              "tags": ["adoption", "legacy", "echo"]
+            }
+          }
+        },
+        {
+          "id": "sponsor_orphanage",
+          "label": "Jadi donatur tetap tanpa mengadopsi",
+          "outcomeText": "Bantuan rutinmu membiayai sekolah banyak anak sekaligus.",
+          "effects": {
+            "cashDeltaPPU": -6,
+            "stats": { "happiness": 9, "reputation": 9 },
+            "traitDrift": { "altruistic": 5 }
+          }
+        },
+        {
+          "id": "decline_politely",
+          "label": "Tunda karena kesiapan finansial belum cukup",
+          "outcomeText": "Keputusan realistis agar kondisi rumah tetap stabil.",
+          "effects": {
+            "stats": { "stress": -2 },
+            "traitDrift": { "cautious": 4, "frugal": 3 }
+          }
+        }
+      ]
+    },
+    {
+      "id": "rf_will_planning",
+      "title": "Menulis Surat Wasiat Dinasti",
+      "minAge": 45,
+      "maxAge": 95,
+      "weight": 8,
+      "prompt": "Usia semakin matang. Sudah waktunya mengatur pembagian aset pribadi, Kas Keluarga, dan siapa yang memimpin bisnis/slot Aktif berikutnya.",
+      "options": [
+        {
+          "id": "equal_split_children",
+          "label": "Bagi rata ke seluruh anak & pasangan",
+          "outcomeText": "Keadilan menjaga kerukunan antar-saudara setelah kamu tiada.",
+          "effects": {
+            "stats": { "happiness": 8, "reputation": 8 },
+            "relationshipDelta": 16,
+            "traitDrift": { "empathetic": 4, "loyal": 4 }
+          }
+        },
+        {
+          "id": "heir_merit_business",
+          "label": "Beri porsi besar ke ahli waris pengelola bisnis",
+          "outcomeText": "Bisnis keluarga lebih kokoh, meski saudara lain mungkin merasa kurang adil.",
+          "effects": {
+            "stats": { "reputation": 4, "stress": 4 },
+            "relationshipDelta": -6,
+            "traitDrift": { "pragmatic": 6, "ambitious": 3 }
+          }
+        },
+        {
+          "id": "include_charity_legacy",
+          "label": "Sisihkan 20% untuk Yayasan & amal pendidikan",
+          "outcomeText": "Namamu diukir abadi sebagai dermawan keluarga yang dikenang generasi mendatang.",
+          "effects": {
+            "stats": { "happiness": 12, "reputation": 18 },
+            "traitDrift": { "altruistic": 7 },
+            "spawnFlag": {
+              "key": "major_charity",
+              "label": "Wasiat Amal Lintas Generasi",
+              "description": "Mewariskan sebagian kekayaan untuk beasiswa dan kegiatan sosial.",
+              "category": "legacy",
+              "visibility": "public",
+              "intensity": 2,
+              "tags": ["will", "charity", "echo"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "rf_cross_character_reunion",
+      "title": "Pertemuan Silang Multi-Karakter Keluarga",
+      "minAge": 18,
+      "maxAge": 90,
+      "weight": 9,
+      "prompt": "Seluruh karakter Aktif dan anggota Pasif berkumpul saat Mudik Lebaran / Galungan / makan besar tahunan.",
+      "options": [
+        {
+          "id": "host_warm_gathering",
+          "label": "Tanggung biaya acara & satukan seluruh cabang keluarga",
+          "outcomeText": "Kehangatan lintas generasi memulihkan hubungan lama yang sempat renggang.",
+          "effects": {
+            "familyTreasuryDeltaPPU": -10,
+            "stats": { "happiness": 14, "reputation": 10 },
+            "relationshipDelta": 18,
+            "traitDrift": { "altruistic": 4, "loyal": 5 }
+          }
+        },
+        {
+          "id": "settle_old_debt",
+          "label": "Gunakan momen ini untuk berdamai atas konflik lama",
+          "outcomeText": "Salah satu rahasia atau kesalahpahaman keluarga akhirnya disembuhkan.",
+          "effects": {
+            "stats": { "happiness": 11, "stress": -10 },
+            "relationshipDelta": 22,
+            "traitDrift": { "calm": 5, "empathetic": 6 }
+          }
+        },
+        {
+          "id": "discuss_joint_investment",
+          "label": "Bahas patungan properti / bisnis keluarga",
+          "outcomeText": "Modal gabungan mempercepat pertumbuhan Kas Keluarga.",
+          "effects": {
+            "familyTreasuryDeltaPPU": 16,
+            "stats": { "smarts": 3, "stress": 4 },
+            "traitDrift": { "analytical": 4, "ambitious": 4 }
+          }
+        }
+      ]
+    }
+  ]
+}

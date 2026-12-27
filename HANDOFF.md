@@ -1,8 +1,8 @@
 # HANDOFF — Jejak Masa: Life Simulator
 
-> **Status Terakhir**: **SESI 2A SELESAI** (Data Inti `src/data/*.json`) — kode Sesi 1 utuh tidak diubah
-> **Build Terakhir**: `npm run build` (`tsc -b && vite build`) — **LULUS (0 error)**
-> **Smoke Test**: Simulasi headless Sesi 1 (1995 → 2160) lulus; validasi JSON Sesi 2A lulus (24 traits, 12 pasang, 8 jenjang pendidikan, 32 karier × 9 rumpun × 5 level termasuk 3 Underworld 18+, 17 instrumen pasar, 9 properti, 8 kendaraan, 6 Things with a Story, 4 Legacy Projects, 77 tahun inflasi 1950–2026).
+> **Status Terakhir**: **SESI 2B SELESAI** (Berita Sejarah, Bank Event Bercabang, Echoes, Future Templates, & `src/data/index.ts`) — kode Sesi 1 & JSON Sesi 2A utuh tidak diubah
+> **Build Terakhir**: `npm run build` (`tsc -b && vite build`) — **LULUS (0 error, 1.99s)**
+> **Validasi Data**: Sesi 2A & 2B lulus 100% — 77 tahun berita (`1950–2026`), 34 event bercabang (2–4 opsi, semua `traitId` valid, semua `underworld_18plus` wajib `minAge >= 18`), 15 `EchoRule` lintas generasi (hingga cucu/cicit, `parentEchoId` valid), 8 template berita / 4 event / 6 krisis / 10 profesi masa depan `2027+`.
 
 ---
 
@@ -49,16 +49,32 @@
 - `src/data/assets.json` — kebijakan properti tanpa batas 2 unit, 9 properti, 8 kendaraan, 6 *Things with a Story*, dan 4 *Legacy Projects* (Yayasan, Sekolah, RS, Menara Keluarga).
 - `src/data/inflation.json` — koefisien inflasi & `cpiIndex` historis Indonesia lengkap 77 tahun (`1950–2026`, termasuk sanering 1965 & Krismon 1998).
 
+### Berita, Bank Event & Loader (`src/data/` — Sesi 2B)
+- `src/data/news.json` — 77 tahun berita sejarah lengkap **1950–2026** (Indonesia Jawa & Bali + dunia, termasuk krisis 1965/1973/1998/2008/2020, mudik Lebaran, Nyepi, teknologi & budaya) lengkap dengan `economyTag` dan `illustrationCategory`.
+- `src/data/events/childhood_teen.json` — 8 event bercabang (balita, pola asuh, dilema ujian, cinta monyet, ciuman pertama, pemberontakan remaja, SMA vs SMK, ringkasan usia 18).
+- `src/data/events/career_crisis.json` — 10 event bercabang (dilema kerja lintas rumpun, promosi, PHK, krisis ekonomi, bisnis keluarga, FIRE/pensiun dini, Legacy Projects).
+- `src/data/events/romance_family.json` — 10 event bercabang (cara bertemu sesuai era, restu mertua, skala resepsi & marga, LGBT Mode Realistis Sejarah vs Bebas, poligami/poliamori & izin, konflik nafkah/waktu, cerai/rujuk, adopsi, surat wasiat, event silang multi-karakter).
+- `src/data/events/underworld_18plus.json` — 6 event khusus usia `18+` (Penari Klub Malam/Stripper, Mafia/Sindikat Kriminal, PSK/Escort, pencucian uang, penggerebekan & penjara, mode `'secret'` vs `'public'`, serta *exit strategy*).
+- `src/data/events/echoes.json` — 15 `EchoRule` lintas generasi (`generationOffset: 0..3`, termasuk rantai `parentEchoId` dari masa lalu ke anak/cucu/cicit).
+- `src/data/events/future_templates.json` — template prosedural `2027–∞` (8 berita, 4 event teknologi/sosial/krisis, 6 krisis, 10 profesi).
+- `src/data/index.ts` — loader bertipe TypeScript ketat:
+  - Dataset: `TRAITS_DATA`, `TRAIT_CATALOG`, `EDUCATION_DATA`, `CAREERS_DATA`, `CAREER_CATALOG`, `MARKETS_DATA`, `MARKET_INSTRUMENTS`, `ASSETS_DATA`, `LEGACY_PROJECT_TEMPLATES`, `INFLATION_DATA`, `INFLATION_YEARS`, `NEWS_DATA`, `HISTORICAL_NEWS`, `EVENT_MODULES`, `ALL_BRANCHED_EVENTS`, `ECHO_RULES_CATALOG`, `FUTURE_TEMPLATES`.
+  - Helper lookup: `getNewsForYear`, `getInflationForYear`, `getCareerById`, `getTraitCatalogEntry`, `getEventsByModule`, `getEligibleEventsForAge`, `getFutureNewsTemplatesByTheme`, `getEchoRulesByFlagKey`.
+
 ---
 
 ## Konvensi Wajib untuk Sesi Berikutnya
 - Gunakan **import ekstensi `.ts`** pada impor antar-modul TypeScript di `src/` agar kompatibel dengan `tsc -b` maupun Node `--experimental-strip-types`.
-- Jangan merombak skema `src/types/` dan engine `src/engine/` tanpa alasan kuat; tambahkan tipe baru secara aditif.
+- Jangan merombak skema `src/types/`, engine `src/engine/`, dan JSON Sesi 2A/2B tanpa alasan kuat; tambahkan fitur baru secara aditif.
 - Semua nilai ekonomi internal wajib dalam **PPU** (konversi ke mata uang lokal hanya lewat `formatPPUAsCurrency`).
 - Selalu akhiri sesi dengan `npm run build` (0 error), update `HANDOFF.md`, lalu commit & push ke `main`.
 
 ## Checklist Berikutnya
 - [x] **SESI 1**: Pondasi engine, skema TS, Zustand store 3-slot, & harness tes 2027+.
 - [x] **SESI 2A**: Data JSON inti (`traits.json`, `education.json`, `careers.json`, `markets.json`, `assets.json`, `inflation.json`).
-- [ ] **SESI 2B**: `src/data/news.json` (1950–2026), bank event bercabang (`src/data/events/`), `echoes.json`, `future_templates.json`, dan `src/data/index.ts`.
-- [ ] **SESI 3**: UI Risograph SVG Avatar Renderer (6 tahap usia + halftone) & layout mobile portrait 9:16 penuh.
+- [x] **SESI 2B**: `news.json` (1950–2026), bank event bercabang (`src/data/events/`), `echoes.json`, `future_templates.json`, dan `src/data/index.ts`.
+- [ ] **SESI 3 — UI Risograph SVG Avatar & Layout Mobile Portrait 9:16**:
+  - [ ] Komponen Risograph SVG Avatar Renderer modular membaca `AvatarDNA` + `resolveAvatarAppearance` (6 tahap usia, uban & garis halus 45+, hijab, kacamata, bold ink contour, duotone halftone, kontras WCAG >= 4.5:1).
+  - [ ] Hubungkan `src/data/index.ts` ke `turnProcessor` & `gameStore` (berita tahunan 1950–2026, modal event bercabang dengan 2–4 opsi, `ECHO_RULES_CATALOG`, dan `FUTURE_TEMPLATES` 2027+).
+  - [ ] Shell navigasi mobile portrait 9:16 (Beranda/Timeline, Karakter/Traits/Avatar, Karier/Pendidikan/Underworld 18+, Cinta & Pohon Keluarga 4 Slot Aktif + Tombol "Otomatis Tahun Ini", Investasi/Properti/Legacy/FIRE).
+  - [ ] Validasi kontras & nol overflow layar kecil, `npm run build` (0 error), commit & push ke `main`.

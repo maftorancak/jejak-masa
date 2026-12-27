@@ -1,0 +1,721 @@
+{
+  "schemaVersion": 1,
+  "coverage": { "startYear": 1950, "endYear": 2026, "totalYears": 77 },
+  "illustrationCategories": [
+    "politics",
+    "economy",
+    "crisis",
+    "tech",
+    "culture",
+    "tradition_jawa",
+    "tradition_bali",
+    "world",
+    "health",
+    "environment"
+  ],
+  "economyTags": [
+    "boom",
+    "stable",
+    "inflation_high",
+    "recession",
+    "crisis",
+    "recovery",
+    "tech_shift",
+    "policy_shock"
+  ],
+  "years": [
+    {
+      "year": 1950,
+      "indonesiaHeadline": "Gunting Syafruddin memotong nilai uang kertas demi meredam inflasi awal kemerdekaan.",
+      "regionalNote": "Pasar Beringharjo Yogyakarta dan pasar tradisional Denpasar mulai ramai kembali di era damai.",
+      "worldHeadline": "Perang Korea meletus dan mendorong lonjakan harga karet serta timah dunia.",
+      "economyTag": "policy_shock",
+      "illustrationCategory": "economy",
+      "culturalEvent": "Tradisi silaturahmi Lebaran dan upacara desa di Jawa-Bali bangkit pasca-perang."
+    },
+    {
+      "year": 1951,
+      "indonesiaHeadline": "Ledakan ekspor komoditas mendorong aktivitas pelabuhan Tanjung Priok dan Surabaya.",
+      "regionalNote": "Arus perantau Jawa ke kota-kota besar meningkat untuk bekerja di kantor pemerintahan.",
+      "worldHeadline": "Komputer komersial pertama UNIVAC mulai diperkenalkan di Amerika Serikat.",
+      "economyTag": "boom",
+      "illustrationCategory": "economy",
+      "culturalEvent": "Lagu keroncong dan siaran RRI menjadi hiburan utama ruang tamu keluarga."
+    },
+    {
+      "year": 1952,
+      "indonesiaHeadline": "Pemerintah memperluas sekolah rakyat dan mendorong program pemberantasan buta huruf.",
+      "regionalNote": "Di Bali, sanggar tari dan gamelan desa mulai menerima kunjungan peneliti budaya asing.",
+      "worldHeadline": "Ratu Elizabeth II naik takhta; televisi mulai masuk ke rumah tangga kelas menengah Barat.",
+      "economyTag": "stable",
+      "illustrationCategory": "culture",
+      "culturalEvent": "Musim mudik Lebaran mengandalkan kereta api uap dan bus antar-kota."
+    },
+    {
+      "year": 1953,
+      "indonesiaHeadline": "Bank Indonesia resmi berdiri sebagai bank sentral negara.",
+      "regionalNote": "Sektor kerajinan batik di Solo dan Pekalongan tumbuh pesat dengan pesanan dari luar daerah.",
+      "worldHeadline": "Struktur heliks ganda DNA diumumkan; puncak Everest berhasil didaki.",
+      "economyTag": "stable",
+      "illustrationCategory": "economy",
+      "culturalEvent": "Perayaan Nyepi di Bali berlangsung khidmat dengan ogoh-ogoh belum sepopuler era modern."
+    },
+    {
+      "year": 1954,
+      "indonesiaHeadline": "Pembangunan jalan dan jembatan penghubung antar-kabupaten Jawa dipercepat.",
+      "regionalNote": "Pelabuhan Benoa dan Buleleng di Bali menjadi simpul penting perdagangan hasil bumi.",
+      "worldHeadline": "Radio transistor portabel mulai dipasarkan dan mengubah cara remaja menikmati musik.",
+      "economyTag": "stable",
+      "illustrationCategory": "tech",
+      "culturalEvent": "Bioskop layar tancap di alun-alun kota menjadi ajang kencan remaja era 50-an."
+    },
+    {
+      "year": 1955,
+      "indonesiaHeadline": "Konferensi Asia-Afrika digelar di Bandung dan Pemilu pertama Indonesia terlaksana.",
+      "regionalNote": "Bandung dan Jawa Barat menjadi sorotan diplomasi dunia.",
+      "worldHeadline": "Vaksin polio karya Jonas Salk mulai digunakan secara luas.",
+      "economyTag": "inflation_high",
+      "illustrationCategory": "politics",
+      "culturalEvent": "Semangat kebangsaan dan diskusi kopi di warung memanas sepanjang musim kampanye."
+    },
+    {
+      "year": 1956,
+      "indonesiaHeadline": "Ekonomi domestik menghadapi tekanan fiskal dan kelangkaan barang impor tertentu.",
+      "regionalNote": "Koperasi desa di Jawa Tengah dan Bali menjadi tulang punggung simpan pinjam warga.",
+      "worldHeadline": "Krisis Suez mengguncang jalur pelayaran dan memicu kenaikan biaya angkut dunia.",
+      "economyTag": "inflation_high",
+      "illustrationCategory": "world",
+      "culturalEvent": "Surat cinta ditulis tangan dengan tinta biru dan dikirim lewat kantor pos."
+    },
+    {
+      "year": 1957,
+      "indonesiaHeadline": "Nasionalisasi perusahaan asing mengubah peta kepemilikan perkebunan dan perbankan.",
+      "regionalNote": "Arus urbanisasi ke Jakarta dan Surabaya mulai membentuk kampung-kampung padat baru.",
+      "worldHeadline": "Satelit Sputnik 1 diluncurkan, memulai Perlombaan Antariksa.",
+      "economyTag": "policy_shock",
+      "illustrationCategory": "politics",
+      "culturalEvent": "Musik rock and roll masuk ke kota pelabuhan lewat piringan hitam impor."
+    },
+    {
+      "year": 1958,
+      "indonesiaHeadline": "Defisit anggaran negara mendorong kenaikan harga beras dan kebutuhan pokok.",
+      "regionalNote": "Masyarakat Bali mempererat tradisi gotong royong banjar untuk menjaga ketahanan pangan.",
+      "worldHeadline": "NASA dibentuk dan maskapai jet komersial mulai beroperasi lintas Atlantik.",
+      "economyTag": "inflation_high",
+      "illustrationCategory": "economy",
+      "culturalEvent": "Tradisi halalbihalal saat Lebaran kian meluas di kantor dan kampung Jawa."
+    },
+    {
+      "year": 1959,
+      "indonesiaHeadline": "Pemotongan nilai uang kertas besar Rp 500 dan Rp 1.000 mengagetkan penabung.",
+      "regionalNote": "Banyak keluarga Jawa memilih menyimpan kekayaan dalam bentuk emas perhiasan dan tanah.",
+      "worldHeadline": "Sirkuit terpadu (microchip) mulai dipatenkan di Amerika Serikat.",
+      "economyTag": "policy_shock",
+      "illustrationCategory": "crisis",
+      "culturalEvent": "Kemeja batik lengan panjang dan rambut pompadour jadi gaya favorit pesta."
+    },
+    {
+      "year": 1960,
+      "indonesiaHeadline": "Transisi Demokrasi Terpimpin dan dimulainya proyek infrastruktur mercusuar di Jakarta.",
+      "regionalNote": "Persiapan gelanggang olahraga besar menyerap banyak tenaga kerja dari Jawa.",
+      "worldHeadline": "Laser pertama berhasil dioperasikan; gelombang kemerdekaan Afrika mencapai puncaknya.",
+      "economyTag": "inflation_high",
+      "illustrationCategory": "politics",
+      "culturalEvent": "Radio tabung di pos ronda menjadi pusat informasi malam hari."
+    },
+    {
+      "year": 1961,
+      "indonesiaHeadline": "Ekspansi uang beredar mempercepat laju kenaikan harga di pasar-pasar kota.",
+      "regionalNote": "Petani di Jawa Timur dan Tabanan mengandalkan sistem lumbung padi desa.",
+      "worldHeadline": "Yuri Gagarin menjadi manusia pertama yang mengorbit Bumi.",
+      "economyTag": "inflation_high",
+      "illustrationCategory": "world",
+      "culturalEvent": "Gerakan Pramuka mulai menyatukan kegiatan kepanduan pelajar Nusantara."
+    },
+    {
+      "year": 1962,
+      "indonesiaHeadline": "Asian Games IV digelar di Jakarta dan siaran televisi TVRI resmi mengudara.",
+      "regionalNote": "Satu pesawat televisi hitam-putih kerap ditonton beramai-ramai oleh satu RT.",
+      "worldHeadline": "Krisis Rudal Kuba membawa dunia ke ambang ketegangan Perang Dingin.",
+      "economyTag": "inflation_high",
+      "illustrationCategory": "tech",
+      "culturalEvent": "Demam olahraga dan siaran langsung menjadi perekat sosial baru."
+    },
+    {
+      "year": 1963,
+      "indonesiaHeadline": "Inflasi tinggi memaksa rumah tangga menata ulang belanja harian dengan ketat.",
+      "regionalNote": "Letusan Gunung Agung di Bali menguji solidaritas kemanusiaan dan tradisi pengungsian.",
+      "worldHeadline": "Pawai Hak Sipil di Washington menggema ke seluruh dunia.",
+      "economyTag": "crisis",
+      "illustrationCategory": "environment",
+      "culturalEvent": "Upacara adat dan doa bersama digelar luas di Bali pasca-erupsi."
+    },
+    {
+      "year": 1964,
+      "indonesiaHeadline": "Kelangkaan bahan pokok memicu antrean minyak tanah dan beras di kota besar.",
+      "regionalNote": "Keluarga di Jawa banyak memanfaatkan pekarangan rumah untuk menanam singkong dan sayur.",
+      "worldHeadline": "Gelombang musik pop Inggris (British Invasion) mendominasi radio global.",
+      "economyTag": "crisis",
+      "illustrationCategory": "economy",
+      "culturalEvent": "Pesta pernikahan berlangsung sederhana namun tetap hangat bersama kerabat besar."
+    },
+    {
+      "year": 1965,
+      "indonesiaHeadline": "Hiperinflasi mencapai puncak dan kebijakan Sanering memangkas Rp 1.000 lama menjadi Rp 1 baru.",
+      "regionalNote": "Tahun penuh gejolak sosial-politik di berbagai wilayah Jawa dan Bali.",
+      "worldHeadline": "Hukum Moore dirumuskan; industri semikonduktor tumbuh pesat.",
+      "economyTag": "crisis",
+      "illustrationCategory": "crisis",
+      "culturalEvent": "Keluarga menjaga keselamatan dan membatasi aktivitas malam hari."
+    },
+    {
+      "year": 1966,
+      "indonesiaHeadline": "Program stabilisasi ekonomi baru mulai membuka arus bantuan dan perdagangan luar negeri.",
+      "regionalNote": "Pasar rakyat perlahan kembali normal dengan pasokan beras dari lumbung desa.",
+      "worldHeadline": "Revolusi Kebudayaan dimulai di Tiongkok; satelit cuaca kian akurat.",
+      "economyTag": "crisis",
+      "illustrationCategory": "politics",
+      "culturalEvent": "Generasi mahasiswa aktif berdiskusi dan menjadi motor perubahan sosial."
+    },
+    {
+      "year": 1967,
+      "indonesiaHeadline": "Undang-undang penanaman modal asing dibuka dan ASEAN resmi didirikan.",
+      "regionalNote": "Bandara Ngurah Rai Bali mulai disiapkan untuk menerima wisatawan internasional.",
+      "worldHeadline": "Transplantasi jantung manusia pertama berhasil dilakukan.",
+      "economyTag": "recovery",
+      "illustrationCategory": "world",
+      "culturalEvent": "Kaset pita mulai menggantikan piringan hitam di toko musik kota."
+    },
+    {
+      "year": 1968,
+      "indonesiaHeadline": "Kepercayaan pasar mulai pulih dan laju inflasi turun tajam dari era hiperinflasi.",
+      "regionalNote": "Wisatawan ransel pertama mulai menemukan ketenangan Ubud dan pantai Kuta.",
+      "worldHeadline": "Misi Apollo 8 memotret 'Earthrise' dari orbit Bulan.",
+      "economyTag": "recovery",
+      "illustrationCategory": "economy",
+      "culturalEvent": "Sepeda motor Jepang mulai muncul di jalanan protokol Jakarta dan Surabaya."
+    },
+    {
+      "year": 1969,
+      "indonesiaHeadline": "Pelita I dimulai dengan fokus swasembada pangan, irigasi, dan infrastruktur dasar.",
+      "regionalNote": "Layanan bus antar-provinsi dan terminal mudik Lebaran di Jawa kian teratur.",
+      "worldHeadline": "Neil Armstrong menjejakkan kaki di Bulan; ARPANET mengirim pesan pertamanya.",
+      "economyTag": "recovery",
+      "illustrationCategory": "tech",
+      "culturalEvent": "Warga berkumpul di depan toko elektronik demi menyaksikan berita pendaratan Bulan."
+    },
+    {
+      "year": 1970,
+      "indonesiaHeadline": "Stabilitas harga mulai terjaga dan ekonomi tumbuh didorong sektor pertanian serta migas.",
+      "regionalNote": "Industri perakitan motor bebek membuka lapangan kerja baru bagi lulusan SMK/STM.",
+      "worldHeadline": "Hari Bumi pertama diperingati secara global; pesawat jumbo Boeing 747 beroperasi.",
+      "economyTag": "stable",
+      "illustrationCategory": "economy",
+      "culturalEvent": "Tradisi mudik naik motor dan bus malam mulai mewarnai akhir Ramadan."
+    },
+    {
+      "year": 1971,
+      "indonesiaHeadline": "Panen beras membaik dan laju inflasi nasional turun di bawah lima persen.",
+      "regionalNote": "Keluarga mulai menyekolahkan anak perempuan hingga jenjang SMA secara lebih merata.",
+      "worldHeadline": "Mikroprosesor komersial pertama Intel 4004 diluncurkan.",
+      "economyTag": "stable",
+      "illustrationCategory": "economy",
+      "culturalEvent": "Radio kaset dan celana cutbray menjadi simbol tren remaja awal 70-an."
+    },
+    {
+      "year": 1972,
+      "indonesiaHeadline": "Musim kemarau panjang sempat menekan produksi beras dan menguji ketahanan logistik.",
+      "regionalNote": "Kompleks wisata Nusa Dua di Bali mulai dirancang sebagai magnet devisa baru.",
+      "worldHeadline": "Konsol gim rumahan awal dan kalkulator saku mulai masuk pasaran.",
+      "economyTag": "stable",
+      "illustrationCategory": "environment",
+      "culturalEvent": "Pawai budaya dan pesta rakyat semakin sering digelar di kabupaten Jawa."
+    },
+    {
+      "year": 1973,
+      "indonesiaHeadline": "Embargo minyak dunia memicu inflasi tinggi sekaligus rezeki devisa migas Indonesia.",
+      "regionalNote": "Program pembangunan SD Inpres melesat dan membuka akses sekolah hingga pelosok.",
+      "worldHeadline": "Krisis Minyak Global 1973 menghentikan era energi murah di negara industri.",
+      "economyTag": "inflation_high",
+      "illustrationCategory": "crisis",
+      "culturalEvent": "Keluarga lebih hemat BBM sambil menikmati meningkatnya sekolah negeri di desa."
+    },
+    {
+      "year": 1974,
+      "indonesiaHeadline": "Lonjakan penerimaan minyak mempercepat proyek jalan, bendungan, dan pabrik pupuk.",
+      "regionalNote": "Kerajinan kayu Gianyar dan perak Celuk di Bali diburu turis mancanegara.",
+      "worldHeadline": "Kode batang (barcode) mulai dipakai di supermarket Barat.",
+      "economyTag": "boom",
+      "illustrationCategory": "economy",
+      "culturalEvent": "Koran cetak dan majalah remaja mingguan menjadi bacaan wajib pelajar kota."
+    },
+    {
+      "year": 1975,
+      "indonesiaHeadline": "Program perluasan telekomunikasi nasional mulai menghubungkan kota-kota utama.",
+      "regionalNote": "Perusahaan pariwisata lokal di Bali membuka banyak peluang karier perhotelan.",
+      "worldHeadline": "Perang Vietnam berakhir; Microsoft berdiri di tengah revolusi komputer mini.",
+      "economyTag": "inflation_high",
+      "illustrationCategory": "tech",
+      "culturalEvent": "Bioskop 21 awal dan film drama Indonesia meramaikan akhir pekan kota."
+    },
+    {
+      "year": 1976,
+      "indonesiaHeadline": "Satelit Palapa A1 diluncurkan dan mempersatukan siaran televisi serta telepon Nusantara.",
+      "regionalNote": "Desa-desa di Jawa dan Bali mulai menerima siaran TVRI secara jernih.",
+      "worldHeadline": "Apple I dirakit di garasi; pesawat supersonik Concorde mulai terbang.",
+      "economyTag": "stable",
+      "illustrationCategory": "tech",
+      "culturalEvent": "Layar TV berwarna perlahan menjadi simbol status keluarga kelas menengah."
+    },
+    {
+      "year": 1977,
+      "indonesiaHeadline": "Bursa Efek Jakarta diaktifkan kembali untuk membuka akses investasi publik.",
+      "regionalNote": "Keluarga pekerja kota mulai mengenal tabungan bank dan deposito berjangka.",
+      "worldHeadline": "Film Star Wars mengubah industri hiburan global; Voyager diluncurkan.",
+      "economyTag": "stable",
+      "illustrationCategory": "economy",
+      "culturalEvent": "Musik dangdut dan pop Indonesia merajai kaset di bus-bus mudik Lebaran."
+    },
+    {
+      "year": 1978,
+      "indonesiaHeadline": "Devaluasi Rupiah 15 November 1978 mendongkrak ekspor namun menaikkan harga barang impor.",
+      "regionalNote": "Pabrik tekstil di Bandung dan Solo meningkatkan kapasitas produksi ekspor.",
+      "worldHeadline": "Bayi tabung pertama lahir; kebijakan reformasi ekonomi Tiongkok dimulai.",
+      "economyTag": "policy_shock",
+      "illustrationCategory": "economy",
+      "culturalEvent": "Sepeda BMX dan sepatu kanvas jadi impian anak-anak sekolah dasar."
+    },
+    {
+      "year": 1979,
+      "indonesiaHeadline": "Guncangan harga minyak kedua kembali memicu inflasi global dan lonjakan pendapatan migas.",
+      "regionalNote": "Pembangunan rumah BTN mulai membuka akses kredit kepemilikan rumah bagi pegawai.",
+      "worldHeadline": "Sony Walkman lahir dan membuat musik bisa didengarkan secara pribadi di jalan.",
+      "economyTag": "inflation_high",
+      "illustrationCategory": "tech",
+      "culturalEvent": "Tradisi syukuran rumah baru (selamatan) di kompleks perumahan mulai marak."
+    },
+    {
+      "year": 1980,
+      "indonesiaHeadline": "Industri manufaktur ringan tumbuh pesat dan memperluas kelas pekerja perkotaan.",
+      "regionalNote": "Kawasan Kuta dan Sanur di Bali mengalami lonjakan pembangunan penginapan dan restoran.",
+      "worldHeadline": "WHO menyatakan cacar musnah; saluran berita 24 jam pertama mengudara.",
+      "economyTag": "boom",
+      "illustrationCategory": "economy",
+      "culturalEvent": "Pesta kebudayaan Bali (Pesta Kesenian Bali) kian mengukuhkan identitas seni."
+    },
+    {
+      "year": 1981,
+      "indonesiaHeadline": "Inflasi melandai dan proyek perumahan rakyat berkembang di pinggiran kota besar.",
+      "regionalNote": "Jaringan jalan tol awal di Jawa Barat mulai mengubah pola perjalanan warga.",
+      "worldHeadline": "IBM PC diluncurkan dan memulai era komputer pribadi di kantor.",
+      "economyTag": "stable",
+      "illustrationCategory": "tech",
+      "culturalEvent": "Taman hiburan dan mal awal mulai menarik keluarga pada hari libur."
+    },
+    {
+      "year": 1982,
+      "indonesiaHeadline": "Resesi dunia menekan ekspor migas dan mendorong Indonesia mencari sumber pendapatan baru.",
+      "regionalNote": "Abu letusan Gunung Galunggung menguji daya tahan petani Jawa Barat.",
+      "worldHeadline": "Compact Disc (CD) dirilis dan ekonomi Amerika mulai bangkit dari inflasi tinggi.",
+      "economyTag": "recession",
+      "illustrationCategory": "economy",
+      "culturalEvent": "Video kaset Betamax dan VHS menjadi hiburan populer di ruang keluarga."
+    },
+    {
+      "year": 1983,
+      "indonesiaHeadline": "Deregulasi perbankan awal dan devaluasi Rupiah mengubah strategi bisnis domestik.",
+      "regionalNote": "Tradisi Nyepi resmi menjadi hari libur nasional yang menghormati kesunyian Bali.",
+      "worldHeadline": "Protokol TCP/IP aktif di ARPANET; ponsel genggam komersial pertama hadir.",
+      "economyTag": "policy_shock",
+      "illustrationCategory": "tradition_bali",
+      "culturalEvent": "Nyepi di Bali dirayakan sebagai jeda hening yang semakin dikenal dunia."
+    },
+    {
+      "year": 1984,
+      "indonesiaHeadline": "Indonesia meraih swasembada beras nasional dan memperkuat stabilitas pangan.",
+      "regionalNote": "Lumbung dan koperasi unit desa di Jawa serta Bali mencatat panen melimpah.",
+      "worldHeadline": "Apple Macintosh diluncurkan; Olimpiade Los Angeles memecahkan rekor komersial.",
+      "economyTag": "boom",
+      "illustrationCategory": "tradition_jawa",
+      "culturalEvent": "Pemutar kaset portabel dan jaket denim mewarnai gaya remaja 80-an."
+    },
+    {
+      "year": 1985,
+      "indonesiaHeadline": "Harga minyak dunia mulai turun, memaksa diversifikasi industri non-migas.",
+      "regionalNote": "Bisnis garmen dan kerajinan ekspor berkembang pesat di Denpasar dan Yogyakarta.",
+      "worldHeadline": "Windows 1.0 diperkenalkan; Mikhail Gorbachev meluncurkan kebijakan Glasnost.",
+      "economyTag": "stable",
+      "illustrationCategory": "economy",
+      "culturalEvent": "Candi Borobudur kian ramai menjadi destinasi wisata studi sekolah."
+    },
+    {
+      "year": 1986,
+      "indonesiaHeadline": "Devaluasi Rupiah September 1986 mendorong daya saing ekspor manufaktur.",
+      "regionalNote": "Pariwisata Bali Selatan mulai menarik jaringan hotel internasional besar.",
+      "worldHeadline": "Tragedi Chernobyl memicu debat global soal keamanan energi nuklir.",
+      "economyTag": "policy_shock",
+      "illustrationCategory": "world",
+      "culturalEvent": "Klub senam pagi dan lomba sepeda santai menjamur di perumahan kota."
+    },
+    {
+      "year": 1987,
+      "indonesiaHeadline": "Ekspor tekstil, sepatu, dan kayu olahan tumbuh cepat di kawasan industri Jawa.",
+      "regionalNote": "Pengiriman wesel pos dari perantau desa ke kota masih menjadi andalan keluarga.",
+      "worldHeadline": "Senin Hitam (Black Monday) mengguncang bursa saham global dalam sehari.",
+      "economyTag": "stable",
+      "illustrationCategory": "economy",
+      "culturalEvent": "Majalah musik dan poster bintang film menghiasi dinding kamar remaja."
+    },
+    {
+      "year": 1988,
+      "indonesiaHeadline": "Paket deregulasi Pakto 88 memicu menjamurnya bank swasta dan kredit usaha.",
+      "regionalNote": "Iklan tabungan berhadiah rumah dan mobil menghiasi surat kabar lokal.",
+      "worldHeadline": "Komputer laptop awal dan mesin faks mempercepat arus komunikasi kantor.",
+      "economyTag": "boom",
+      "illustrationCategory": "economy",
+      "culturalEvent": "Televisi swasta pertama mulai bersiap mengudara untuk penonton kota."
+    },
+    {
+      "year": 1989,
+      "indonesiaHeadline": "Bursa saham Jakarta mengalami lonjakan minat investor ritel dan asing.",
+      "regionalNote": "Kelas menengah Jawa dan Bali kian gemar berbelanja di pusat perbelanjaan modern.",
+      "worldHeadline": "Tembok Berlin runtuh; Tim Berners-Lee mengusulkan konsep World Wide Web.",
+      "economyTag": "boom",
+      "illustrationCategory": "world",
+      "culturalEvent": "Telepon umum koin dan wartel menjadi tempat antre mahasiswa merantau."
+    },
+    {
+      "year": 1990,
+      "indonesiaHeadline": "Kredit konsumsi dan industri properti tumbuh agresif di kota-kota satelit.",
+      "regionalNote": "Ubud dan Seminyak mulai bertransformasi menjadi destinasi gaya hidup kreatif.",
+      "worldHeadline": "Teleskop Hubble diluncurkan; penyatuan kembali Jerman resmi terlaksana.",
+      "economyTag": "boom",
+      "illustrationCategory": "economy",
+      "culturalEvent": "Siaran RCTI dan televisi swasta lain mengubah kebiasaan malam keluarga."
+    },
+    {
+      "year": 1991,
+      "indonesiaHeadline": "Kebijakan uang ketat (TMP) diberlakukan demi mendinginkan suku bunga dan inflasi.",
+      "regionalNote": "Pengembang perumahan menunda beberapa proyek akibat mahalnya biaya kredit.",
+      "worldHeadline": "Uni Soviet bubar dan mengakhiri Perang Dingin; WWW dibuka untuk publik.",
+      "economyTag": "inflation_high",
+      "illustrationCategory": "world",
+      "culturalEvent": "Pawai ogoh-ogoh menjelang Nyepi di Bali mulai menarik ribuan penonton."
+    },
+    {
+      "year": 1992,
+      "indonesiaHeadline": "Pertumbuhan ekonomi kembali solid dengan masuknya investasi pabrik elektronik.",
+      "regionalNote": "Arus mudik Lebaran di jalur Pantura mulai mencatatkan kepadatan kendaraan pribadi.",
+      "worldHeadline": "KTT Bumi Rio de Janeiro membahas perubahan iklim; pesan SMS pertama dikirim.",
+      "economyTag": "stable",
+      "illustrationCategory": "tradition_jawa",
+      "culturalEvent": "Kartu Lebaran fisik dan telepon wartel menjadi jembatan rindu perantau."
+    },
+    {
+      "year": 1993,
+      "indonesiaHeadline": "Tarif transportasi dan energi naik seiring ekspansi kota dan kawasan industri.",
+      "regionalNote": "Sekolah swasta unggulan dan bimbingan belajar mulai ramai di kota besar.",
+      "worldHeadline": "Peramban web Mosaic membuka era internet visual bagi masyarakat umum.",
+      "economyTag": "inflation_high",
+      "illustrationCategory": "tech",
+      "culturalEvent": "Kafe kopi modern awal mulai muncul di kawasan kampus dan pusat kota."
+    },
+    {
+      "year": 1994,
+      "indonesiaHeadline": "Demam properti, gedung pencakar langit, dan IPO telekomunikasi mewarnai Jakarta.",
+      "regionalNote": "Warnet awal mulai bermunculan dekat kampus Yogyakarta, Bandung, dan Depok.",
+      "worldHeadline": "PlayStation dirilis; Nelson Mandela dilantik sebagai Presiden Afrika Selatan.",
+      "economyTag": "boom",
+      "illustrationCategory": "economy",
+      "culturalEvent": "Gaya rambut belah tengah dan band alternatif mendominasi panggung pensi."
+    },
+    {
+      "year": 1995,
+      "indonesiaHeadline": "Lima puluh tahun kemerdekaan dirayakan di tengah optimisme pertumbuhan ekonomi Asia.",
+      "regionalNote": "Reksa dana pertama diperkenalkan bagi investor ritel di Indonesia.",
+      "worldHeadline": "Windows 95 dan e-commerce awal memicu ledakan perusahaan dot-com.",
+      "economyTag": "boom",
+      "illustrationCategory": "tech",
+      "culturalEvent": "Pager (penyeranta) dan telepon rumah nirkabel jadi penanda gaya profesional muda."
+    },
+    {
+      "year": 1996,
+      "indonesiaHeadline": "Pembangunan mall dan apartemen berlanjut sementara utang swasta valas kian menumpuk.",
+      "regionalNote": "Pengguna email dan ruang obrolan mIRC mulai bertumbuh di kalangan mahasiswa.",
+      "worldHeadline": "Kloning domba Dolly mengejutkan dunia sains dan memicu debat bioetika.",
+      "economyTag": "stable",
+      "illustrationCategory": "tech",
+      "culturalEvent": "Keluarga urban mulai merencanakan liburan akhir tahun ke Bali dan Bandung."
+    },
+    {
+      "year": 1997,
+      "indonesiaHeadline": "Krisis finansial Asia menular ke Rupiah; nilai tukar melemah tajam di paruh kedua tahun.",
+      "regionalNote": "Banyak perusahaan mulai membekukan rekrutmen dan memangkas belanja.",
+      "worldHeadline": "Hong Kong kembali ke Tiongkok; komputer Deep Blue mengalahkan juara catur dunia.",
+      "economyTag": "crisis",
+      "illustrationCategory": "crisis",
+      "culturalEvent": "Pasar emas dan tabungan dolar ramai diburu warga yang cemas."
+    },
+    {
+      "year": 1998,
+      "indonesiaHeadline": "Krismon 1998: inflasi melonjak hingga 77,6%, banyak bank dilikuidasi, dan era Reformasi dimulai.",
+      "regionalNote": "Gelombang PHK menguji solidaritas keluarga; warung sembako dan usaha rumah tangga jadi penopang.",
+      "worldHeadline": "Google didirikan di California di tengah gejolak pasar negara berkembang.",
+      "economyTag": "crisis",
+      "illustrationCategory": "crisis",
+      "culturalEvent": "Mahasiswa dan masyarakat bersatu menyuarakan perubahan arah sejarah bangsa."
+    },
+    {
+      "year": 1999,
+      "indonesiaHeadline": "Pemilu demokratis pasca-Reformasi digelar; inflasi mulai jinak dan pasar perlahan pulih.",
+      "regionalNote": "Kantor media independen baru bermunculan dan ruang diskusi publik terbuka lebar.",
+      "worldHeadline": "Mata uang Euro mulai dipakai secara elektronik; kekhawatiran Y2K ramai dibahas.",
+      "economyTag": "recovery",
+      "illustrationCategory": "politics",
+      "culturalEvent": "SMS lewat ponsel GSM mulai menggeser kartu ucapan cetak saat Lebaran."
+    },
+    {
+      "year": 2000,
+      "indonesiaHeadline": "Memasuki milenium baru, konsumsi domestik dan industri telekomunikasi bangkit.",
+      "regionalNote": "Warnet dan rental PlayStation menjadi ruang berkumpul utama remaja awal 2000-an.",
+      "worldHeadline": "Gelembung dot-com pecah; draf pertama peta genom manusia diumumkan.",
+      "economyTag": "recovery",
+      "illustrationCategory": "tech",
+      "culturalEvent": "Musik pop-rock Indonesia dan acara MTV mewarnai pergaulan muda."
+    },
+    {
+      "year": 2001,
+      "indonesiaHeadline": "Otonomi daerah resmi berjalan dan mengubah distribusi pembangunan di Jawa-Bali.",
+      "regionalNote": "Pemerintah kota dan kabupaten mendapat kewenangan lebih luas mengelola layanan publik.",
+      "worldHeadline": "Tragedi 11 September mengubah geopolitik dan keamanan penerbangan global.",
+      "economyTag": "inflation_high",
+      "illustrationCategory": "world",
+      "culturalEvent": "Ponsel berlayar monokrom dengan nada dering polifonik menjadi simbol tren."
+    },
+    {
+      "year": 2002,
+      "indonesiaHeadline": "Konsolidasi perbankan membaik sementara Bali menghadapi ujian berat bagi sektor pariwisata.",
+      "regionalNote": "Masyarakat Bali bangkit dengan doa perdamaian dan solidaritas lintas budaya.",
+      "worldHeadline": "Uang kertas Euro beredar fisik; konektivitas Wi-Fi mulai masuk kampus dan kafe.",
+      "economyTag": "recovery",
+      "illustrationCategory": "tradition_bali",
+      "culturalEvent": "Aksi solidaritas budaya membantu memulihkan semangat pekerja wisata Bali."
+    },
+    {
+      "year": 2003,
+      "indonesiaHeadline": "Suku bunga menurun dan kredit kendaraan bermotor serta rumah kembali bergairah.",
+      "regionalNote": "Bisnis distro independen di Bandung dan Yogyakarta berkembang pesat.",
+      "worldHeadline": "Proyek Genom Manusia tuntas; wabah SARS meningkatkan kesadaran kesehatan global.",
+      "economyTag": "stable",
+      "illustrationCategory": "health",
+      "culturalEvent": "Warung kopi Wi-Fi awal dan blog pribadi mulai memikat generasi muda."
+    },
+    {
+      "year": 2004,
+      "indonesiaHeadline": "Pemilu Presiden langsung pertama terlaksana; tsunami Aceh menggugah solidaritas nasional.",
+      "regionalNote": "Aksi galang dana kemanusiaan digelar merata di sekolah, kampus, dan banjar Jawa-Bali.",
+      "worldHeadline": "Facebook diluncurkan di kampus Harvard, memicu gelombang media sosial baru.",
+      "economyTag": "stable",
+      "illustrationCategory": "politics",
+      "culturalEvent": "Koneksi persaudaraan Nusantara menguat lewat gerakan donasi massal."
+    },
+    {
+      "year": 2005,
+      "indonesiaHeadline": "Penyesuaian besar harga BBM memicu lonjakan inflasi tahunan di atas 17 persen.",
+      "regionalNote": "Penumpang kereta api dan motor untuk mudik Lebaran semakin membludak.",
+      "worldHeadline": "YouTube diluncurkan dan membuka era berbagi video secara global.",
+      "economyTag": "inflation_high",
+      "illustrationCategory": "economy",
+      "culturalEvent": "Friendster menjadi ajang mencari teman lama dan cinta monyet remaja."
+    },
+    {
+      "year": 2006,
+      "indonesiaHeadline": "Ekonomi kembali stabil setelah tekanan BBM mereda dan ekspor komoditas naik.",
+      "regionalNote": "Gempa Yogyakarta menguji ketangguhan warga dan memicu gelombang gotong royong.",
+      "worldHeadline": "Twitter diluncurkan; Pluto diklasifikasikan ulang sebagai planet katai.",
+      "economyTag": "recovery",
+      "illustrationCategory": "tradition_jawa",
+      "culturalEvent": "Rekonstruksi warga DIY menjadi teladan solidaritas sosial lintas daerah."
+    },
+    {
+      "year": 2007,
+      "indonesiaHeadline": "Ledakan harga komoditas energi dan sawit menopang pertumbuhan ekonomi daerah.",
+      "regionalNote": "Kantor pusat dan apartemen baru menjamur di Jakarta, Surabaya, dan Badung.",
+      "worldHeadline": "iPhone pertama diumumkan dan memicu revolusi ponsel pintar layar sentuh.",
+      "economyTag": "boom",
+      "illustrationCategory": "tech",
+      "culturalEvent": "Ponsel berkamera dan Bluetooth mulai mengubah kebiasaan dokumentasi keluarga."
+    },
+    {
+      "year": 2008,
+      "indonesiaHeadline": "Krisis Finansial Global 2008 menyeret IHSG jatuh tajam dan memperlambat ekspor.",
+      "regionalNote": "Konsumsi domestik membantu UMKM Jawa & Bali bertahan di tengah gejolak dunia.",
+      "worldHeadline": "Lehman Brothers runtuh, memicu resesi terburuk sejak Depresi Besar.",
+      "economyTag": "crisis",
+      "illustrationCategory": "crisis",
+      "culturalEvent": "Pengguna Facebook dan forum daring Indonesia meledak sangat cepat."
+    },
+    {
+      "year": 2009,
+      "indonesiaHeadline": "Ekonomi Indonesia tetap tumbuh positif di tengah pemulihan lambat negara maju.",
+      "regionalNote": "Kereta dan penerbangan bertarif rendah membuat mudik Lebaran semakin cepat.",
+      "worldHeadline": "Jaringan Bitcoin diluncurkan dan memperkenalkan konsep teknologi blockchain.",
+      "economyTag": "recovery",
+      "illustrationCategory": "economy",
+      "culturalEvent": "Ponsel BlackBerry dan grup pesan instan menjadi alat koordinasi keluarga besar."
+    },
+    {
+      "year": 2010,
+      "indonesiaHeadline": "Kelas menengah urban menguat diiringi pertumbuhan startup digital awal Nusantara.",
+      "regionalNote": "Kawasan Canggu dan Ubud mulai menarik pekerja jarak jauh internasional.",
+      "worldHeadline": "iPad dan Instagram hadir, menggeser fotografi keluarga ke dunia digital.",
+      "economyTag": "boom",
+      "illustrationCategory": "tech",
+      "culturalEvent": "Ojek pangkalan dan transportasi kota mulai bersentuhan dengan aplikasi awal."
+    },
+    {
+      "year": 2011,
+      "indonesiaHeadline": "Peringkat investasi Indonesia menguat dan arus modal masuk ke sektor konsumen serta properti.",
+      "regionalNote": "Tren kafe kopi spesialti dan ruang kerja bersama tumbuh di kota pelajar.",
+      "worldHeadline": "Musim Semi Arab mengguncang Timur Tengah; ponsel pintar Android merajai pasar.",
+      "economyTag": "boom",
+      "illustrationCategory": "economy",
+      "culturalEvent": "Media sosial mulai menjadi tempat berinteraksi sekaligus ruang tekanan sosial baru."
+    },
+    {
+      "year": 2012,
+      "indonesiaHeadline": "Ledakan belanja daring, marketplace lokal, dan modal ventura teknologi dimulai.",
+      "regionalNote": "UMKM batik, kuliner, dan kerajinan Bali mulai menjual produk langsung ke seluruh negeri.",
+      "worldHeadline": "Partikel Higgs Boson ditemukan di CERN; teknologi cetak 3D makin terjangkau.",
+      "economyTag": "tech_shift",
+      "illustrationCategory": "tech",
+      "culturalEvent": "Foto makanan di Instagram dan belanja online menjadi kebiasaan harian."
+    },
+    {
+      "year": 2013,
+      "indonesiaHeadline": "Taper tantrum global dan kenaikan BBM menekan nilai tukar serta menaikkan inflasi.",
+      "regionalNote": "Layanan pesan instan WhatsApp dan LINE mulai menggantikan SMS konvensional.",
+      "worldHeadline": "Ledakan data besar (big data) dan layanan komputasi awan tumbuh pesat.",
+      "economyTag": "inflation_high",
+      "illustrationCategory": "economy",
+      "culturalEvent": "Grup WhatsApp keluarga besar menjadi tradisi digital baru sepanjang tahun."
+    },
+    {
+      "year": 2014,
+      "indonesiaHeadline": "Pengalihan subsidi BBM membuka anggaran besar untuk tol Trans-Jawa, pelabuhan, dan listrik.",
+      "regionalNote": "Layanan ojek daring mulai merevolusi mobilitas harian dan penghasilan pekerja lepas.",
+      "worldHeadline": "Harga minyak jatuh tajam; minat pada kendaraan listrik mulai naik.",
+      "economyTag": "policy_shock",
+      "illustrationCategory": "economy",
+      "culturalEvent": "Swafoto (selfie) dan peta navigasi ponsel menemani setiap perjalanan mudik."
+    },
+    {
+      "year": 2015,
+      "indonesiaHeadline": "Era inflasi rendah dimulai; ekosistem ekonomi digital dan dompet elektronik bertumbuh.",
+      "regionalNote": "Pembayaran nontunai perlahan masuk ke kafe, minimarket, dan parkir kota.",
+      "worldHeadline": "Perjanjian Iklim Paris disepakati hampir seluruh negara dunia.",
+      "economyTag": "stable",
+      "illustrationCategory": "environment",
+      "culturalEvent": "Layanan pesan-antar makanan mengubah ritme makan malam keluarga kota."
+    },
+    {
+      "year": 2016,
+      "indonesiaHeadline": "Program amnesti pajak mendorong keterbukaan aset dan likuiditas keuangan nasional.",
+      "regionalNote": "Akses tol baru memangkas waktu tempuh perjalanan lintas kabupaten di Jawa.",
+      "worldHeadline": "AlphaGo mengalahkan juara dunia Go dan menandai lonjakan kecerdasan buatan modern.",
+      "economyTag": "stable",
+      "illustrationCategory": "tech",
+      "culturalEvent": "Gim augmented reality dan vlog harian memikat pelajar dan pekerja muda."
+    },
+    {
+      "year": 2017,
+      "indonesiaHeadline": "Minat investor ritel muda terhadap saham, reksa dana, dan kripto mulai melonjak.",
+      "regionalNote": "Bali dan Yogyakarta menjadi magnet utama pariwisata digital dan ekonomi kreatif.",
+      "worldHeadline": "Reli besar mata uang kripto menarik perhatian publik global; arsitektur Transformer lahir.",
+      "economyTag": "tech_shift",
+      "illustrationCategory": "economy",
+      "culturalEvent": "Konten video pendek dan festival musik independen meramaikan akhir pekan."
+    },
+    {
+      "year": 2018,
+      "indonesiaHeadline": "Asian Games Jakarta-Palembang sukses digelar di tengah tekanan suku bunga global.",
+      "regionalNote": "Rangkaian proyek infrastruktur jalan tol dan MRT Jakarta mendekati operasional.",
+      "worldHeadline": "Ketegangan perang dagang AS-Tiongkok mengguncang rantai pasok manufaktur.",
+      "economyTag": "stable",
+      "illustrationCategory": "culture",
+      "culturalEvent": "Euforia olahraga nasional dan siaran streaming meluas hingga pelosok."
+    },
+    {
+      "year": 2019,
+      "indonesiaHeadline": "MRT Jakarta resmi beroperasi dan inflasi nasional tercatat di level sangat rendah.",
+      "regionalNote": "Kereta listrik dan pembayaran QRIS mulai memudahkan transaksi harian di Jawa-Bali.",
+      "worldHeadline": "Komputer kuantum mendemonstrasikan tonggak komputasi awal; jaringan 5G mulai hadir.",
+      "economyTag": "stable",
+      "illustrationCategory": "tech",
+      "culturalEvent": "Pembayaran QRIS mulai menempel di warung makan, angkringan, dan toko oleh-oleh."
+    },
+    {
+      "year": 2020,
+      "indonesiaHeadline": "Pandemi Global COVID-19 menghentikan mobilitas, memicu kerja jarak jauh, dan mengguncang pariwisata Bali.",
+      "regionalNote": "Mudik Lebaran dibatasi dan Nyepi terasa lebih hening dari biasanya; solidaritas tetangga menguat.",
+      "worldHeadline": "Lockdown global menekan ekonomi namun mempercepat vaksin mRNA dan digitalisasi bertahun-tahun.",
+      "economyTag": "crisis",
+      "illustrationCategory": "health",
+      "culturalEvent": "Silaturahmi Lebaran berlangsung lewat panggilan video dari rumah masing-masing."
+    },
+    {
+      "year": 2021,
+      "indonesiaHeadline": "Program vaksinasi dan ledakan investor ritel mewarnai pemulihan bertahap ekonomi nasional.",
+      "regionalNote": "Kerja hybrid dan kafe outdoor menjadi pilihan baru pekerja kota serta perantau Bali.",
+      "worldHeadline": "Revolusi kerja jarak jauh global dan reli aset teknologi serta kripto mencapai puncak.",
+      "economyTag": "recovery",
+      "illustrationCategory": "tech",
+      "culturalEvent": "Podcast, berkebun di rumah, dan sepeda lipat menjadi hobi pelarian stres."
+    },
+    {
+      "year": 2022,
+      "indonesiaHeadline": "Inflasi energi dan pangan pasca-pandemi meningkat sementara pariwisata Bali mulai bangkit kuat.",
+      "regionalNote": "Pawai ogoh-ogoh dan tradisi mudik Lebaran kembali meriah setelah dua tahun terbatas.",
+      "worldHeadline": "AI generatif publik (ChatGPT) dirilis dan mengguncang dunia pendidikan serta perangkat lunak.",
+      "economyTag": "inflation_high",
+      "illustrationCategory": "tech",
+      "culturalEvent": "Kemacetan rindu di jalur mudik Trans-Jawa kembali terasa hangat bagi keluarga."
+    },
+    {
+      "year": 2023,
+      "indonesiaHeadline": "Inflasi mereda dan Kereta Cepat Jakarta-Bandung mulai membuka babak baru transportasi.",
+      "regionalNote": "Kendaraan listrik dan panel surya rumahan kian sering terlihat di Jawa dan Bali.",
+      "worldHeadline": "Perlombaan model AI multimodal memicu investasi semikonduktor raksasa.",
+      "economyTag": "stable",
+      "illustrationCategory": "tech",
+      "culturalEvent": "Kelas malam daring dan sertifikasi digital diminati untuk reskilling karier."
+    },
+    {
+      "year": 2024,
+      "indonesiaHeadline": "Transisi kepemimpinan nasional berlangsung damai dengan fokus ekonomi digital dan hijau.",
+      "regionalNote": "Penggunaan QRIS lintas negara memudahkan wisatawan dan UMKM di Bali serta Jawa.",
+      "worldHeadline": "Pemilu serentak terbesar di dunia berlangsung di lebih dari 60 negara.",
+      "economyTag": "stable",
+      "illustrationCategory": "politics",
+      "culturalEvent": "Gaya hidup mindful, lari pagi komunitas, dan literasi finansial FIRE makin populer."
+    },
+    {
+      "year": 2025,
+      "indonesiaHeadline": "Otomasi AI mulai merambah layanan pelanggan, pemrograman, desain, dan analisis keuangan.",
+      "regionalNote": "Pariwisata berkualitas dan ekonomi kreatif berkelanjutan menjadi tulang punggung baru Bali.",
+      "worldHeadline": "Agen AI otonom dan terobosan baterai padat mulai masuk pasar komersial.",
+      "economyTag": "tech_shift",
+      "illustrationCategory": "tech",
+      "culturalEvent": "Generasi muda menyeimbangkan ambisi karier dengan ketenangan mental dan keluarga."
+    },
+    {
+      "year": 2026,
+      "indonesiaHeadline": "Akhir bab historis 1950–2026: fondasi digital, energi transisi, dan demografi bersiap menuju era masa depan.",
+      "regionalNote": "Keluarga lintas generasi di Jawa & Bali menata aset, pendidikan, dan warisan menuju dekade baru.",
+      "worldHeadline": "Dunia berada di ambang gelombang teknologi baru menjelang 2027 dan seterusnya.",
+      "economyTag": "tech_shift",
+      "illustrationCategory": "world",
+      "culturalEvent": "Tradisi mudik, Nyepi, dan catatan sejarah keluarga diwariskan sebagai kompas masa depan."
+    }
+  ]
+}

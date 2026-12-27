@@ -1,0 +1,141 @@
+{
+  "schemaVersion": 1,
+  "module": "future_templates",
+  "startYear": 2027,
+  "newsTemplates": [
+    { "id": "ft_news_ai_work", "theme": "ai_symbiosis", "headline": "Tahun {year}: Agen otonom resmi membantu {pct}% keputusan administrasi dan riset di {eraName}.", "economyTag": "tech_shift", "illustrationCategory": "tech" },
+    { "id": "ft_news_climate_wall", "theme": "climate_restoration", "headline": "Tahun {year}: Kota pesisir Jawa & Bali meresmikan tanggul hijau dan kredit karbon warga pada {eraName}.", "economyTag": "policy_shock", "illustrationCategory": "environment" },
+    { "id": "ft_news_longevity", "theme": "biotech_longevity", "headline": "Tahun {year}: Terapi regeneratif generasi baru memperpanjang usia produktif manusia di {eraName}.", "economyTag": "boom", "illustrationCategory": "health" },
+    { "id": "ft_news_orbit", "theme": "orbital_frontier", "headline": "Tahun {year}: Penerbangan logistik orbit mencatat rekor biaya terendah selama {eraName}.", "economyTag": "boom", "illustrationCategory": "world" },
+    { "id": "ft_news_quantum", "theme": "quantum_post_scarcity", "headline": "Tahun {year}: Perbankan global beralih penuh ke enkripsi pasca-kuantum di {eraName}.", "economyTag": "tech_shift", "illustrationCategory": "tech" },
+    { "id": "ft_news_ocean", "theme": "oceanic_arcologies", "headline": "Tahun {year}: Distrik terapung percontohan di Bali & Kepulauan Seribu dihuni ribuan keluarga.", "economyTag": "recovery", "illustrationCategory": "environment" },
+    { "id": "ft_news_neural", "theme": "neural_commons", "headline": "Tahun {year}: Kurikulum belajar berbasis antarmuka saraf memicu debat privasi global.", "economyTag": "tech_shift", "illustrationCategory": "culture" },
+    { "id": "ft_news_synth", "theme": "synthetic_renaissance", "headline": "Tahun {year}: Kerajinan tangan manusia, batik asli, dan gamelan hidup naik daun lagi di tengah dunia serba otomatis.", "economyTag": "stable", "illustrationCategory": "culture" }
+  ],
+  "eventTemplates": [
+    {
+      "id": "ft_evt_tech_upgrade",
+      "theme": "ai_symbiosis",
+      "title": "Re-skilling di Era Otomasi ({year})",
+      "prompt": "Perangkat baru di {eraName} membuat sebagian tugas lama usang, namun membuka lonjakan pendapatan bagi yang mau beradaptasi.",
+      "options": [
+        {
+          "id": "adopt_early",
+          "label": "Investasi kursus & adopsi teknologi lebih awal",
+          "outcomeText": "Produktivitas dan daya saing kariermu melonjak.",
+          "effects": { "cashDeltaPPU": -10, "stats": { "smarts": 8, "reputation": 6 }, "traitDrift": { "progressive": 6, "ambitious": 4 } }
+        },
+        {
+          "id": "stay_analog_niche",
+          "label": "Pertahankan sentuhan manusia & keahlian klasik",
+          "outcomeText": "Pasar khusus tetap menghargai kehangatan dan keaslian karyamu.",
+          "effects": { "stats": { "happiness": 7, "stress": -5 }, "traitDrift": { "traditional": 5, "calm": 4 } }
+        }
+      ]
+    },
+    {
+      "id": "ft_evt_longevity_treatment",
+      "theme": "biotech_longevity",
+      "title": "Akses Terapi Regeneratif ({year})",
+      "prompt": "Klinik bioteknologi menawarkan paket peremajaan sel berbiaya mahal untuk menambah tahun sehat.",
+      "options": [
+        {
+          "id": "buy_longevity_pack",
+          "label": "Ambil terapi penuh dari tabungan pribadi",
+          "outcomeText": "Tubuh terasa jauh lebih bugar dan semangat kerja meningkat.",
+          "effects": { "cashDeltaPPU": -32, "stats": { "health": 16, "looks": 8, "happiness": 10 }, "personalLifeExpectancyBonus": 4 }
+        },
+        {
+          "id": "fund_family_clinic",
+          "label": "Patungan lewat Kas Keluarga untuk orang tua & pasangan",
+          "outcomeText": "Seluruh keluarga merasakan manfaat kesehatan bersama.",
+          "effects": { "familyTreasuryDeltaPPU": -45, "stats": { "health": 10, "happiness": 12 }, "relationshipDelta": 16 }
+        },
+        {
+          "id": "skip_natural_aging",
+          "label": "Jalani penuaan alami dengan gaya hidup sehat",
+          "outcomeText": "Kas tetap utuh dan hatimu damai menerima siklus kehidupan.",
+          "effects": { "stats": { "health": 4, "happiness": 4 }, "traitDrift": { "frugal": 5, "content": 5 } }
+        }
+      ]
+    },
+    {
+      "id": "ft_evt_social_ethics",
+      "theme": "neural_commons",
+      "title": "Dilema Privasi Memori Digital ({year})",
+      "prompt": "Sebuah platform menawarkan bayaran tinggi untuk melisensikan arsip kenangan dan suara keluargamu sebagai data latih.",
+      "options": [
+        {
+          "id": "sell_archive_license",
+          "label": "Jual lisensi demi dana segar dinasti",
+          "outcomeText": "Kas Keluarga bertambah besar, meski beberapa kerabat merasa terganggu.",
+          "effects": { "familyTreasuryDeltaPPU": 48, "relationshipDelta": -10, "stats": { "reputation": -6, "stigma": 6 }, "traitDrift": { "pragmatic": 6 } }
+        },
+        {
+          "id": "lock_family_privacy",
+          "label": "Tolak dan enkripsi seluruh arsip keluarga",
+          "outcomeText": "Privasi leluhur dan anak cucu tetap terlindungi sepenuhnya.",
+          "effects": { "stats": { "reputation": 8, "happiness": 6 }, "traitDrift": { "loyal": 5, "cautious": 5 } }
+        }
+      ]
+    },
+    {
+      "id": "ft_evt_future_crisis",
+      "theme": "any",
+      "title": "Guncangan Krisis Era: {crisisName}",
+      "prompt": "Pada tahun {year}, {crisisName} menggoyahkan pasar investasi, menaikkan inflasi, dan menguji ketahanan Kas Keluarga.",
+      "options": [
+        {
+          "id": "hunker_down_cash",
+          "label": "Amankan likuiditas & tunda ekspansi",
+          "outcomeText": "Dinasti berhasil bertahan melewati tahun paling sulit dengan aman.",
+          "effects": { "stats": { "stress": 4, "happiness": -3 }, "traitDrift": { "cautious": 6, "frugal": 5 } }
+        },
+        {
+          "id": "opportunistic_future_buy",
+          "label": "Serok aset era masa depan saat terkoreksi tajam",
+          "outcomeText": "Jika pasar bangkit nanti, taruhan berani ini akan mengangkat posisi dinasti.",
+          "effects": { "cashDeltaPPU": -18, "stats": { "stress": 10 }, "traitDrift": { "brave": 6, "analytical": 4 } }
+        },
+        {
+          "id": "community_mutual_aid",
+          "label": "Gunakan Kas Keluarga untuk membantu warga sekitar",
+          "outcomeText": "Kepercayaan komunitas menguat dan meninggalkan Echoes baik lintas generasi.",
+          "effects": {
+            "familyTreasuryDeltaPPU": -16,
+            "stats": { "reputation": 14, "happiness": 9 },
+            "spawnFlag": {
+              "key": "major_charity",
+              "label": "Penolong Komunitas Era {year}",
+              "description": "Membantu masyarakat lokal melewati {crisisName}.",
+              "category": "crisis",
+              "visibility": "public",
+              "intensity": 2,
+              "tags": ["future", "charity", "echo"]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "crisisTemplates": [
+    { "id": "fc_ai_dislocation", "name": "Krisis Dislokasi Kerja AI", "marketShock": -0.22, "inflationShock": 0.03, "layoffRiskDelta": 0.18, "happinessDelta": -6 },
+    { "id": "fc_climate_heat", "name": "Gelombang Panas & Pangan Iklim", "marketShock": -0.17, "inflationShock": 0.08, "layoffRiskDelta": 0.1, "happinessDelta": -7 },
+    { "id": "fc_biotech_divide", "name": "Polemik Ketimpangan Terapi Usia", "marketShock": -0.14, "inflationShock": 0.04, "layoffRiskDelta": 0.08, "happinessDelta": -5 },
+    { "id": "fc_kessler_mini", "name": "Sindrom Kessler & Gangguan Satelit", "marketShock": -0.26, "inflationShock": 0.05, "layoffRiskDelta": 0.14, "happinessDelta": -6 },
+    { "id": "fc_quantum_breach", "name": "Krisis Enkripsi Pasca-Kuantum", "marketShock": -0.24, "inflationShock": 0.02, "layoffRiskDelta": 0.12, "happinessDelta": -5 },
+    { "id": "fc_cognitive_leak", "name": "Kebocoran Data Memori Massal", "marketShock": -0.19, "inflationShock": 0.02, "layoffRiskDelta": 0.1, "happinessDelta": -8 }
+  ],
+  "professionTemplates": [
+    { "id": "fp_autonomy_architect", "title": "Arsitek Agen Otonom", "clusterId": 2, "baseIncomePPU": 32, "automationRisk": 0.05 },
+    { "id": "fp_algo_ethicist", "title": "Auditor Etika Algoritma", "clusterId": 1, "baseIncomePPU": 26, "automationRisk": 0.07 },
+    { "id": "fp_carbon_engineer", "title": "Insinyur Tangkap Karbon", "clusterId": 3, "baseIncomePPU": 28, "automationRisk": 0.09 },
+    { "id": "fp_regen_doctor", "title": "Spesialis Terapi Regeneratif", "clusterId": 3, "baseIncomePPU": 40, "automationRisk": 0.04 },
+    { "id": "fp_orbit_captain", "title": "Operator Logistik Orbit", "clusterId": 8, "baseIncomePPU": 44, "automationRisk": 0.1 },
+    { "id": "fp_space_counsel", "title": "Pengacara Hukum Antariksa", "clusterId": 1, "baseIncomePPU": 36, "automationRisk": 0.05 },
+    { "id": "fp_quantum_sec", "title": "Kriptografer Pasca-Kuantum", "clusterId": 2, "baseIncomePPU": 38, "automationRisk": 0.04 },
+    { "id": "fp_arco_designer", "title": "Arsitek Arkologi Terapung", "clusterId": 7, "baseIncomePPU": 30, "automationRisk": 0.08 },
+    { "id": "fp_memory_curator", "title": "Desainer Pengalaman Memori", "clusterId": 6, "baseIncomePPU": 33, "automationRisk": 0.1 },
+    { "id": "fp_heritage_master", "title": "Kurator Budaya & Kerajinan Fisik", "clusterId": 6, "baseIncomePPU": 24, "automationRisk": 0.03 }
+  ]
+}

@@ -1,0 +1,327 @@
+{
+  "schemaVersion": 1,
+  "module": "underworld_18plus",
+  "minAgeStrict": 18,
+  "events": [
+    {
+      "id": "uw_dancer_vip_tip",
+      "title": "Tawaran Ruang VIP Klub Malam",
+      "minAge": 18,
+      "maxAge": 45,
+      "underworldProfession": "nightclub_dancer",
+      "weight": 12,
+      "prompt": "Pelanggan VIP menawarkan tip besar jika kamu tampil ekstra lama malam ini — namun risiko kamera tersembunyi dan penggerebekan ikut naik.",
+      "options": [
+        {
+          "id": "accept_secret_vip",
+          "label": "Terima secara diam-diam (mode 'secret')",
+          "outcomeText": "Uang tunai tebal di tangan, tetapi rasa cemas identitas terbongkar menghantui.",
+          "effects": {
+            "cashDeltaPPU": 22,
+            "heatDelta": 10,
+            "stats": { "stress": 12, "health": -3 },
+            "spawnFlag": {
+              "key": "underworld_activity",
+              "label": "Aktivitas Malam Klub VIP",
+              "description": "Menjadi penampil VIP malam secara rahasia demi uang cepat.",
+              "category": "underworld",
+              "visibility": "secret",
+              "intensity": 2,
+              "tags": ["dancer", "secret", "echo"]
+            }
+          }
+        },
+        {
+          "id": "stay_main_stage",
+          "label": "Tolak VIP & fokus tampil profesional di panggung utama",
+          "outcomeText": "Penghasilan lebih kecil, namun keamanan fisik dan reputasimu lebih terjaga.",
+          "effects": {
+            "cashDeltaPPU": 9,
+            "heatDelta": -4,
+            "stats": { "happiness": 3, "stress": 2 },
+            "traitDrift": { "cautious": 5, "disciplined": 4 }
+          }
+        },
+        {
+          "id": "go_public_brand",
+          "label": "Akui pekerjaan secara terbuka (mode 'public')",
+          "outcomeText": "Tak ada lagi ancaman pemerasan, meski stigma sosial langsung meningkat tajam.",
+          "effects": {
+            "cashDeltaPPU": 16,
+            "heatDelta": -8,
+            "stats": { "stigma": 16, "reputation": -10, "stress": -6 },
+            "traitDrift": { "brave": 7, "progressive": 5 },
+            "spawnFlag": {
+              "key": "underworld_activity",
+              "label": "Karier Hiburan Malam Terbuka",
+              "description": "Memilih tidak menyembunyikan profesi penari klub malam dari keluarga.",
+              "category": "underworld",
+              "visibility": "public",
+              "intensity": 2,
+              "tags": ["dancer", "public"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "uw_mafia_territory_deal",
+      "title": "Operasi Gudang Malam Sindikat",
+      "minAge": 18,
+      "maxAge": 65,
+      "underworldProfession": "syndicate_mafia",
+      "weight": 12,
+      "prompt": "Atasan sindikat memintamu mengamankan kiriman ilegal bernilai besar. Patroli polisi sedang ketat pekan ini.",
+      "options": [
+        {
+          "id": "lead_heist_personally",
+          "label": "Pimpin langsung demi jatah besar",
+          "outcomeText": "Keuntungan kotor melonjak tajam, namun nama aslimu makin dekat ke radar penyidik.",
+          "effects": {
+            "dirtyCashDeltaPPU": 65,
+            "heatDelta": 22,
+            "stats": { "stress": 18, "health": -6 },
+            "traitDrift": { "brave": 6, "pragmatic": 5 },
+            "spawnFlag": {
+              "key": "underworld_activity",
+              "label": "Operasi Gelap Sindikat",
+              "description": "Terlibat langsung dalam pengiriman ilegal jaringan bawah tanah.",
+              "category": "underworld",
+              "visibility": "secret",
+              "intensity": 3,
+              "tags": ["mafia", "crime", "echo"]
+            }
+          }
+        },
+        {
+          "id": "bribe_checkpoint",
+          "label": "Sisihkan uang untuk mengamankan jalur",
+          "outcomeText": "Risiko penjara turun drastis, meski margin keuntungan berkurang.",
+          "effects": {
+            "dirtyCashDeltaPPU": 32,
+            "cashDeltaPPU": -14,
+            "heatDelta": 6,
+            "stats": { "stress": 8 },
+            "traitDrift": { "opportunistic": 6, "cautious": 4 }
+          }
+        },
+        {
+          "id": "refuse_operation",
+          "label": "Tolak dengan alasan terlalu panas",
+          "outcomeText": "Aman dari borgol malam ini, namun kepercayaan bos sindikat menurun.",
+          "effects": {
+            "heatDelta": -6,
+            "stats": { "happiness": -3, "stress": 10 },
+            "relationshipDelta": -12,
+            "traitDrift": { "cautious": 6 }
+          }
+        }
+      ]
+    },
+    {
+      "id": "uw_escort_health_scare",
+      "title": "Risiko Kesehatan & Klien Tak Dikenal",
+      "minAge": 18,
+      "maxAge": 50,
+      "underworldProfession": "escort_worker",
+      "weight": 12,
+      "prompt": "Klien baru bersedia membayar sangat tinggi tanpa verifikasi identitas dan mengabaikan prosedur keamanan.",
+      "options": [
+        {
+          "id": "reject_unsafe_client",
+          "label": "Tolak tegas & periksa kesehatan rutin",
+          "outcomeText": "Kesehatan dan keselamatanmu terlindungi. Kamu kehilangan bayaran besar tapi tetap aman.",
+          "effects": {
+            "cashDeltaPPU": -3,
+            "heatDelta": -5,
+            "stats": { "health": 6, "stress": -6 },
+            "traitDrift": { "cautious": 6, "disciplined": 4 }
+          }
+        },
+        {
+          "id": "accept_high_risk",
+          "label": "Ambil bayaran tinggi meski berisiko besar",
+          "outcomeText": "Uang cair cepat, tetapi kesehatan fisik dan mentalmu terpukul berat.",
+          "effects": {
+            "cashDeltaPPU": 36,
+            "heatDelta": 14,
+            "stats": { "health": -14, "stress": 18, "happiness": -8 },
+            "spawnFlag": {
+              "key": "underworld_activity",
+              "label": "Transaksi Berisiko Tinggi",
+              "description": "Mengambil klien berbahaya demi mengejar kebutuhan finansial cepat.",
+              "category": "underworld",
+              "visibility": "secret",
+              "intensity": 3,
+              "tags": ["escort", "health", "echo"]
+            }
+          }
+        },
+        {
+          "id": "confide_close_friend",
+          "label": "Minta bantuan teman dekat untuk keluar sementara",
+          "outcomeText": "Beban batin berkurang drastis dan kamu mulai merencanakan masa depan yang lebih aman.",
+          "effects": {
+            "exitProgressDelta": 25,
+            "stats": { "happiness": 7, "stress": -10 },
+            "relationshipDelta": 10,
+            "traitDrift": { "loyal": 4, "empathetic": 4 }
+          }
+        }
+      ]
+    },
+    {
+      "id": "uw_money_laundering",
+      "title": "Pencucian Uang Melalui Usaha Depan",
+      "minAge": 18,
+      "maxAge": 75,
+      "weight": 10,
+      "prompt": "Uang kotor tidak aman disimpan di bawah kasur. Kamu mempertimbangkan menyamarkannya lewat usaha cuci mobil, kafe, atau properti.",
+      "options": [
+        {
+          "id": "launder_small_business",
+          "label": "Cuci bertahap lewat kafe/usaha kecil (efisiensi ~70%)",
+          "outcomeText": "Sebagian besar dana berubah menjadi kas sah yang bisa dipakai investasi properti atau sekolah.",
+          "effects": {
+            "dirtyCashDeltaPPU": -40,
+            "cashDeltaPPU": 28,
+            "heatDelta": 6,
+            "stats": { "stress": 8 },
+            "spawnFlag": {
+              "key": "money_laundering",
+              "label": "Skema Pencucian Uang Usaha Depan",
+              "description": "Menyamarkan dana ilegal lewat bisnis tunai lokal.",
+              "category": "underworld",
+              "visibility": "secret",
+              "intensity": 2,
+              "tags": ["laundering", "audit", "echo"]
+            }
+          }
+        },
+        {
+          "id": "launder_shell_company",
+          "label": "Skema agresif lintas perusahaan cangkang",
+          "outcomeText": "Jumlah besar langsung bersih, namun risiko audit pajak retrospektif melonjak drastis.",
+          "effects": {
+            "dirtyCashDeltaPPU": -90,
+            "cashDeltaPPU": 72,
+            "heatDelta": 18,
+            "stats": { "stress": 16 },
+            "spawnFlag": {
+              "key": "money_laundering",
+              "label": "Jaringan Perusahaan Cangkang",
+              "description": "Mencuci dana bernilai besar melalui transaksi fiktif berlapis.",
+              "category": "underworld",
+              "visibility": "secret",
+              "intensity": 3,
+              "tags": ["laundering", "tax", "echo"]
+            }
+          }
+        },
+        {
+          "id": "keep_cash_hidden",
+          "label": "Tunda pencucian & biarkan tersimpan rahasia",
+          "outcomeText": "Tidak memicu jejak bank baru, tetapi nilainya tidak berkembang dan rawan disita.",
+          "effects": {
+            "heatDelta": -2,
+            "stats": { "stress": 4 },
+            "traitDrift": { "cautious": 4 }
+          }
+        }
+      ]
+    },
+    {
+      "id": "uw_police_raid_exposure",
+      "title": "Penggerebekan & Risiko Terbongkar",
+      "minAge": 18,
+      "maxAge": 75,
+      "weight": 9,
+      "prompt": "Petugas berwajib mendatangi lokasi saat malam puncak. Satu foto saja bisa mengubah reputasi seluruh keluargamu.",
+      "options": [
+        {
+          "id": "hire_top_lawyer",
+          "label": "Sewa pengacara papan atas untuk meredam perkara",
+          "outcomeText": "Biaya besar terkuras, tetapi hukuman penjara bisa dihindari.",
+          "effects": {
+            "cashDeltaPPU": -35,
+            "heatDelta": -18,
+            "stats": { "stress": 12, "reputation": -6 }
+          }
+        },
+        {
+          "id": "plea_prison_short",
+          "label": "Terima proses hukum & jalani hukuman singkat",
+          "outcomeText": "Kamu masuk penjara sementara, namun beban kebohongan akhirnya berakhir.",
+          "effects": {
+            "prisonYearsDelta": 2,
+            "heatDelta": -40,
+            "stats": { "stigma": 24, "reputation": -18, "happiness": -14 }
+          }
+        },
+        {
+          "id": "escape_quietly",
+          "label": "Menghilang lewat pintu belakang & pindah kota",
+          "outcomeText": "Lolos malam ini, tapi surat panggilan hukum terus membayangi bertahun-tahun.",
+          "effects": {
+            "cashDeltaPPU": -12,
+            "heatDelta": 15,
+            "stats": { "stress": 20, "health": -4 }
+          }
+        }
+      ]
+    },
+    {
+      "id": "uw_exit_strategy",
+      "title": "Exit Strategy — Kembali ke Kehidupan Sah",
+      "minAge": 20,
+      "maxAge": 70,
+      "weight": 10,
+      "prompt": "Kamu lelah hidup dalam bayang-bayang stigma, heat hukum, dan ketakutan akan keselamatan anak-cucu. Inilah kesempatan keluar dari dunia bawah.",
+      "options": [
+        {
+          "id": "clean_pivot_blk",
+          "label": "Hentikan aktivitas & daftar BLK/kursus usaha sah",
+          "outcomeText": "Pendapatan turun drastis di awal, namun tidurmu jauh lebih nyenyak dan masa depan keluarga aman.",
+          "effects": {
+            "cashDeltaPPU": -15,
+            "exitProgressDelta": 60,
+            "heatDelta": -35,
+            "stats": { "happiness": 14, "stress": -22, "stigma": -10 },
+            "traitDrift": { "disciplined": 6, "loyal": 5 }
+          }
+        },
+        {
+          "id": "buy_legit_franchise",
+          "label": "Gunakan modal bersih buka kafe/properti keluarga",
+          "outcomeText": "Transisi elegan menuju kehidupan warga terhormat dan pebisnis sah.",
+          "effects": {
+            "cashDeltaPPU": -45,
+            "exitProgressDelta": 100,
+            "heatDelta": -50,
+            "stats": { "happiness": 18, "reputation": 14, "stress": -25, "stigma": -12 },
+            "spawnFlag": {
+              "key": "underworld_redeemed",
+              "label": "Hijrah dari Dunia Bawah",
+              "description": "Berhasil meninggalkan kehidupan gelap dan membangun usaha sah bagi keluarga.",
+              "category": "underworld",
+              "visibility": "public",
+              "intensity": 2,
+              "tags": ["exit", "redemption", "echo"]
+            }
+          }
+        },
+        {
+          "id": "one_last_job",
+          "label": "Tunda keluar — ambil satu misi terakhir dulu",
+          "outcomeText": "Harta bertambah, namun sejarah membuktikan 'satu misi terakhir' hampir selalu berujung petaka.",
+          "effects": {
+            "dirtyCashDeltaPPU": 50,
+            "heatDelta": 24,
+            "exitProgressDelta": -25,
+            "stats": { "stress": 16 }
+          }
+        }
+      ]
+    }
+  ]
+}

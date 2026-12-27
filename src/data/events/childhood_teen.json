@@ -1,0 +1,401 @@
+{
+  "schemaVersion": 1,
+  "module": "childhood_teen",
+  "events": [
+    {
+      "id": "ct_toddler_curiosity",
+      "title": "Rasa Ingin Tahu di Rumah",
+      "stage": "toddler",
+      "minAge": 3,
+      "maxAge": 5,
+      "weight": 10,
+      "prompt": "Si kecil membongkar radio/jam tua milik ayah karena penasaran melihat roda gigi di dalamnya.",
+      "options": [
+        {
+          "id": "guide_gently",
+          "label": "Ajak merakit bersama dengan sabar",
+          "outcomeText": "Rasa ingin tahu tumbuh sehat; kedekatan dengan orang tua makin erat.",
+          "effects": {
+            "stats": { "smarts": 6, "happiness": 7 },
+            "relationshipDelta": 10,
+            "traitDrift": { "analytical": 5, "optimistic": 4 },
+            "parentingHint": "warm"
+          }
+        },
+        {
+          "id": "scold_firmly",
+          "label": "Tegur keras dan sita barang itu",
+          "outcomeText": "Anak berhenti menyentuh barang orang dewasa, tapi mulai menyimpan rasa takut gagal.",
+          "effects": {
+            "stats": { "happiness": -6, "stress": 5 },
+            "relationshipDelta": -8,
+            "traitDrift": { "cautious": 6, "detached": 4 },
+            "spawnFlag": {
+              "key": "harsh_upbringing",
+              "label": "Didikan Keras Masa Kecil",
+              "description": "Teguran keras sejak balita membentuk kepekaan emosional yang panjang.",
+              "category": "childhood",
+              "visibility": "secret",
+              "intensity": 1,
+              "tags": ["parenting", "childhood"]
+            }
+          }
+        },
+        {
+          "id": "buy_toy_kit",
+          "label": "Belikan mainan edukatif pengganti",
+          "outcomeText": "Anak girang dan makin betah mengutak-atik pola.",
+          "effects": {
+            "cashDeltaPPU": -1.2,
+            "stats": { "smarts": 5, "happiness": 9 },
+            "traitDrift": { "intuitive": 4, "extravagant": 3 }
+          }
+        }
+      ]
+    },
+    {
+      "id": "ct_parenting_dinner",
+      "title": "Ritual Makan Malam Keluarga",
+      "stage": "child",
+      "minAge": 6,
+      "maxAge": 12,
+      "weight": 10,
+      "prompt": "Pola asuh di meja makan menentukan bagaimana kamu memandang aturan, uang, dan perasaan orang lain.",
+      "options": [
+        {
+          "id": "warm_talk",
+          "label": "Cerita santai & saling mendengarkan",
+          "outcomeText": "Kamu tumbuh merasa aman mengungkapkan pendapat di depan keluarga.",
+          "effects": {
+            "stats": { "happiness": 8, "reputation": 2 },
+            "relationshipDelta": 9,
+            "traitDrift": { "empathetic": 6, "calm": 4 },
+            "parentingHint": "warm"
+          }
+        },
+        {
+          "id": "authoritative_review",
+          "label": "Evaluasi nilai sekolah & jadwal belajar",
+          "outcomeText": "Kebiasaan disiplin terbentuk kuat sejak SD.",
+          "effects": {
+            "stats": { "smarts": 8, "stress": 4 },
+            "traitDrift": { "disciplined": 7, "ambitious": 4 },
+            "parentingHint": "authoritative"
+          }
+        },
+        {
+          "id": "silent_phone_tv",
+          "label": "Masing-masing diam menghadap TV/buku",
+          "outcomeText": "Kamu belajar mandiri sejak dini, meski terasa agak sepi.",
+          "effects": {
+            "stats": { "happiness": -5, "smarts": 2 },
+            "relationshipDelta": -6,
+            "traitDrift": { "introvert": 5, "detached": 5 },
+            "spawnFlag": {
+              "key": "harsh_upbringing",
+              "label": "Jarak Emosional Keluarga",
+              "description": "Kurangnya kehangatan di masa kecil membekas hingga dewasa.",
+              "category": "childhood",
+              "visibility": "secret",
+              "intensity": 2,
+              "tags": ["parenting", "echo"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "ct_school_cheating",
+      "title": "Dilema Ujian Sekolah",
+      "stage": "child",
+      "minAge": 10,
+      "maxAge": 15,
+      "weight": 9,
+      "prompt": "Teman sebangku menawarkan contekan jawaban ujian akhir yang sulit.",
+      "options": [
+        {
+          "id": "refuse_honest",
+          "label": "Tolak dan kerjakan semampunya",
+          "outcomeText": "Nilaimu tidak sempurna, tetapi hati tenang dan guru menghargai kejujuranmu.",
+          "effects": {
+            "stats": { "smarts": 4, "reputation": 6, "happiness": 2 },
+            "traitDrift": { "loyal": 5, "disciplined": 4 }
+          }
+        },
+        {
+          "id": "accept_cheat",
+          "label": "Salin diam-diam agar nilai tinggi",
+          "outcomeText": "Nilaimu melesat, tapi ada rasa cemas bila suatu hari rahasia ini ketahuan.",
+          "effects": {
+            "stats": { "happiness": 3, "stress": 7 },
+            "traitDrift": { "opportunistic": 6, "impulsive": 3 },
+            "spawnFlag": {
+              "key": "school_cheating_secret",
+              "label": "Skandal Contekan Ujian",
+              "description": "Meraih nilai tinggi lewat jalan pintas saat sekolah.",
+              "category": "education",
+              "visibility": "secret",
+              "intensity": 1,
+              "tags": ["school", "dishonesty"]
+            }
+          }
+        },
+        {
+          "id": "report_teacher",
+          "label": "Lapor ke guru pengawas",
+          "outcomeText": "Guru memujimu, namun suasana pertemanan kelas menjadi tegang.",
+          "effects": {
+            "stats": { "reputation": 4, "happiness": -5 },
+            "relationshipDelta": -10,
+            "traitDrift": { "traditional": 4, "cautious": 5 }
+          }
+        }
+      ]
+    },
+    {
+      "id": "ct_puppy_love",
+      "title": "Cinta Monyet di Bangku Sekolah",
+      "stage": "teen",
+      "minAge": 13,
+      "maxAge": 16,
+      "weight": 12,
+      "prompt": "Seorang teman sekelas yang kamu kagumi menyelipkan surat/pesan rahasia di sela buku catatanmu.",
+      "options": [
+        {
+          "id": "reply_sweet",
+          "label": "Balas dengan tulus & pulang sekolah bareng",
+          "outcomeText": "Masa remaja terasa jauh lebih berwarna dengan cerita cinta monyet pertama.",
+          "effects": {
+            "stats": { "happiness": 12, "looks": 2 },
+            "relationshipDelta": 15,
+            "traitDrift": { "optimistic": 5, "extrovert": 4 },
+            "spawnFlag": {
+              "key": "first_puppy_love",
+              "label": "Cinta Monyet Masa Remaja",
+              "description": "Kisah manis surat rahasia dan jalan pulang sekolah bersama.",
+              "category": "romance",
+              "visibility": "public",
+              "intensity": 1,
+              "tags": ["teen", "nostalgia"]
+            }
+          }
+        },
+        {
+          "id": "focus_study",
+          "label": "Simpan suratnya dan fokus mengejar ranking",
+          "outcomeText": "Prestasi akademikmu menanjak, walau kadang kamu penasaran 'bagaimana jika'.",
+          "effects": {
+            "stats": { "smarts": 7, "happiness": -2 },
+            "traitDrift": { "ambitious": 6, "cautious": 3 }
+          }
+        },
+        {
+          "id": "tease_awkward",
+          "label": "Gugup dan malah menghindar",
+          "outcomeText": "Kalian canggung beberapa minggu sebelum perlahan kembali biasa.",
+          "effects": {
+            "stats": { "happiness": -4, "stress": 4 },
+            "traitDrift": { "introvert": 6, "cautious": 3 }
+          }
+        }
+      ]
+    },
+    {
+      "id": "ct_first_kiss",
+      "title": "Ciuman Pertama",
+      "stage": "teen",
+      "minAge": 14,
+      "maxAge": 17,
+      "weight": 11,
+      "prompt": "Usai hujan reda di teras belakang/taman sekolah, suasana mendadak hening berdua bersama gebetan.",
+      "options": [
+        {
+          "id": "share_moment",
+          "label": "Beranikan diri dan jalani momen itu",
+          "outcomeText": "Ciuman pertama yang canggung namun hangat menjadi kenangan tak terlupakan.",
+          "effects": {
+            "stats": { "happiness": 14, "looks": 2 },
+            "relationshipDelta": 18,
+            "traitDrift": { "brave": 5, "extrovert": 3 },
+            "spawnFlag": {
+              "key": "first_kiss_memory",
+              "label": "Ciuman Pertama di Bawah Hujan",
+              "description": "Momen romantis pertama yang kelak mungkin teringat saat bertemu cinta lama.",
+              "category": "romance",
+              "visibility": "secret",
+              "intensity": 1,
+              "tags": ["teen", "romance", "echo"]
+            }
+          }
+        },
+        {
+          "id": "keep_respectful",
+          "label": "Tersenyum dan genggam tangan saja",
+          "outcomeText": "Hubungan berkembang perlahan dengan rasa saling menghormati.",
+          "effects": {
+            "stats": { "happiness": 9, "reputation": 2 },
+            "relationshipDelta": 12,
+            "traitDrift": { "calm": 4, "traditional": 4 }
+          }
+        },
+        {
+          "id": "say_not_ready",
+          "label": "Jujur mengaku belum siap",
+          "outcomeText": "Kedewasaan emosionalmu diuji dan kamu belajar menetapkan batas diri.",
+          "effects": {
+            "stats": { "happiness": 3, "smarts": 3 },
+            "traitDrift": { "cautious": 5, "disciplined": 3 }
+          }
+        }
+      ]
+    },
+    {
+      "id": "ct_teen_rebellion",
+      "title": "Pemberontakan Remaja",
+      "stage": "teen",
+      "minAge": 14,
+      "maxAge": 17,
+      "weight": 10,
+      "prompt": "Orang tua melarangmu ikut nongkrong/konser malam minggu bersama teman-teman sebaya.",
+      "options": [
+        {
+          "id": "sneak_out",
+          "label": "Menyelinap keluar lewat jendela",
+          "outcomeText": "Malam itu seru luar biasa, tapi kepercayaan orang tua tercoreng jika ketahuan.",
+          "effects": {
+            "stats": { "happiness": 9, "stress": 8, "reputation": -4 },
+            "relationshipDelta": -14,
+            "traitDrift": { "brave": 6, "impulsive": 6, "progressive": 4 },
+            "spawnFlag": {
+              "key": "teen_rebellion_run",
+              "label": "Malam Kabur Remaja",
+              "description": "Menyelinap keluar malam menentang aturan rumah demi kebebasan.",
+              "category": "childhood",
+              "visibility": "secret",
+              "intensity": 2,
+              "tags": ["teen", "rebellion"]
+            }
+          }
+        },
+        {
+          "id": "negotiate_curfew",
+          "label": "Negosiasi jam pulang yang adil",
+          "outcomeText": "Orang tua menghargai argumenmu yang dewasa dan mengizinkan sampai jam 9 malam.",
+          "effects": {
+            "stats": { "happiness": 6, "smarts": 4 },
+            "relationshipDelta": 6,
+            "traitDrift": { "calm": 5, "pragmatic": 4 }
+          }
+        },
+        {
+          "id": "obey_bitterly",
+          "label": "Turuti saja meski kesal di kamar",
+          "outcomeText": "Tidak ada masalah rumah, tapi ada rasa terkekang yang menumpuk.",
+          "effects": {
+            "stats": { "happiness": -6, "stress": 5 },
+            "traitDrift": { "cynical": 4, "traditional": 3 }
+          }
+        },
+        {
+          "id": "open_argument",
+          "label": "Debat keras membela kebebasanmu",
+          "outcomeText": "Rumah sempat panas, namun orang tua akhirnya tahu kamu bukan anak kecil lagi.",
+          "effects": {
+            "stats": { "happiness": -2, "stress": 10 },
+            "relationshipDelta": -10,
+            "traitDrift": { "volatile": 5, "progressive": 5 }
+          }
+        }
+      ]
+    },
+    {
+      "id": "ct_school_track_choice",
+      "title": "Persimpangan SMA vs SMK",
+      "stage": "teen",
+      "minAge": 15,
+      "maxAge": 16,
+      "weight": 15,
+      "prompt": "Waktunya memilih jalur pendidikan menengah yang akan membentuk peluang karier pertamamu.",
+      "options": [
+        {
+          "id": "choose_sma_ipa",
+          "label": "SMA IPA — Bidik Kedokteran/Teknik",
+          "outcomeText": "Materi berat menuntut disiplin tinggi namun membuka jalan ke rumpun sains dan teknologi.",
+          "effects": {
+            "stats": { "smarts": 8, "stress": 6 },
+            "traitDrift": { "analytical": 6, "disciplined": 4 }
+          }
+        },
+        {
+          "id": "choose_sma_ips",
+          "label": "SMA IPS/Bahasa — Bidik Hukum, Bisnis, Kreatif",
+          "outcomeText": "Jaringan sosial dan pemahaman budaya terasa makin matang.",
+          "effects": {
+            "stats": { "smarts": 5, "happiness": 5 },
+            "traitDrift": { "extrovert": 5, "intuitive": 4 }
+          }
+        },
+        {
+          "id": "choose_smk",
+          "label": "SMK Kejuruan — Cepat Siap Kerja",
+          "outcomeText": "Keterampilan praktik langsung membuatmu siap meniti karier atau membuka usaha lebih awal.",
+          "effects": {
+            "stats": { "smarts": 4, "happiness": 4 },
+            "cashDeltaPPU": 2.0,
+            "traitDrift": { "pragmatic": 6, "frugal": 3 }
+          }
+        }
+      ]
+    },
+    {
+      "id": "ct_age_18_summary",
+      "title": "Cermin Kedewasaan — Usia 18",
+      "stage": "young_adult",
+      "minAge": 18,
+      "maxAge": 18,
+      "weight": 100,
+      "oneTime": true,
+      "prompt": "Di usia 18, semua kenangan masa kecil dan pola asuh merangkum siapa dirimu: apa yang jadi keunggulanmu ('Your thing') dan apa tantangan terberatmu ('Hard going').",
+      "options": [
+        {
+          "id": "embrace_ambition",
+          "label": "Fokus kejar pendidikan tinggi & karier besar",
+          "outcomeText": "Kamu melangkah ke dunia dewasa dengan rencana panjang dan tekad kuat.",
+          "effects": {
+            "stats": { "smarts": 4, "happiness": 5, "reputation": 4 },
+            "traitDrift": { "ambitious": 6, "disciplined": 4 },
+            "spawnFlag": {
+              "key": "age18_turning_point",
+              "label": "Janji Usia 18: Mengejar Puncak",
+              "description": "Bertekad membangun nama besar dari nol saat genap 18 tahun.",
+              "category": "childhood",
+              "visibility": "public",
+              "intensity": 1,
+              "tags": ["age18", "milestone"]
+            }
+          }
+        },
+        {
+          "id": "embrace_freedom",
+          "label": "Prioritaskan pengalaman hidup & kebebasan",
+          "outcomeText": "Kamu memilih belajar langsung dari keras dan indahnya dunia nyata.",
+          "effects": {
+            "stats": { "happiness": 9, "looks": 2 },
+            "traitDrift": { "brave": 5, "progressive": 5 }
+          }
+        },
+        {
+          "id": "embrace_family_duty",
+          "label": "Bantu keluarga dulu & mulai menabung",
+          "outcomeText": "Langkahmu membumi; keluarga bangga melihat rasa tanggung jawabmu.",
+          "effects": {
+            "cashDeltaPPU": 3.0,
+            "relationshipDelta": 12,
+            "stats": { "reputation": 6, "happiness": 3 },
+            "traitDrift": { "loyal": 6, "frugal": 5 }
+          }
+        }
+      ]
+    }
+  ]
+}

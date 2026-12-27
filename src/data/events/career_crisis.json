@@ -1,0 +1,457 @@
+{
+  "schemaVersion": 1,
+  "module": "career_crisis",
+  "events": [
+    {
+      "id": "cc_cluster1_integrity",
+      "title": "Amplop di Balik Meja Birokrasi",
+      "clusterIds": [1],
+      "minAge": 22,
+      "maxAge": 65,
+      "weight": 10,
+      "prompt": "Seorang kontraktor menyelipkan amplop tebal agar berkas izinnya dipercepat tanpa antre.",
+      "options": [
+        {
+          "id": "reject_envelope",
+          "label": "Tolak tegas dan proses sesuai aturan",
+          "outcomeText": "Prosedur tetap bersih; rekan kerjamu yang jujur menaruh hormat besar.",
+          "effects": {
+            "stats": { "reputation": 10, "happiness": 4 },
+            "traitDrift": { "loyal": 5, "altruistic": 4 }
+          }
+        },
+        {
+          "id": "accept_bribe",
+          "label": "Terima diam-diam untuk tambahan kas",
+          "outcomeText": "Dompet menebal cepat, namun satu nama saksi tetap tercatat dalam arsip.",
+          "effects": {
+            "cashDeltaPPU": 24,
+            "stats": { "stress": 12 },
+            "traitDrift": { "opportunistic": 7, "pragmatic": 4 },
+            "spawnFlag": {
+              "key": "bribery_scandal",
+              "label": "Suap Perizinan Proyek",
+              "description": "Menerima uang pelicin saat menangani berkas proyek penting.",
+              "category": "career",
+              "visibility": "secret",
+              "intensity": 3,
+              "tags": ["corruption", "legal", "echo"]
+            }
+          }
+        },
+        {
+          "id": "report_ethics",
+          "label": "Laporkan ke komisi etik",
+          "outcomeText": "Kamu dipuji publik, meski beberapa senior mulai menjaga jarak.",
+          "effects": {
+            "stats": { "reputation": 16, "stress": 10 },
+            "traitDrift": { "brave": 6, "disciplined": 4 }
+          }
+        }
+      ]
+    },
+    {
+      "id": "cc_cluster2_ai_crunch",
+      "title": "Dilema Lembur & Otomasi Kode",
+      "clusterIds": [2],
+      "minAge": 21,
+      "maxAge": 62,
+      "weight": 10,
+      "prompt": "Tenggat peluncuran produk makin mepet sementara manajemen mempertimbangkan memotong tim dengan otomasi.",
+      "options": [
+        {
+          "id": "lead_automation",
+          "label": "Pimpin integrasi otomasi & lindungi tim",
+          "outcomeText": "Kinerja tim melesat dan namamu masuk daftar kandidat promosi.",
+          "effects": {
+            "cashDeltaPPU": 10,
+            "stats": { "smarts": 5, "reputation": 8, "stress": 8 },
+            "traitDrift": { "progressive": 5, "ambitious": 5 }
+          }
+        },
+        {
+          "id": "push_overtime",
+          "label": "Lembur maraton sendirian demi bonus",
+          "outcomeText": "Bonus cair, tetapi kesehatan dan waktu istirahatmu tergerus.",
+          "effects": {
+            "cashDeltaPPU": 16,
+            "stats": { "health": -7, "stress": 14 },
+            "traitDrift": { "disciplined": 4, "pragmatic": 4 }
+          }
+        },
+        {
+          "id": "set_boundary",
+          "label": "Pertahankan jam kerja sehat & tolak burnout",
+          "outcomeText": "Promosi tertunda sebentar, namun keluargamu sangat mengapresiasi kehadiranmu.",
+          "effects": {
+            "stats": { "health": 5, "happiness": 8, "stress": -10 },
+            "traitDrift": { "content": 5, "calm": 4 }
+          }
+        }
+      ]
+    },
+    {
+      "id": "cc_cluster3_medical_ethic",
+      "title": "Pasien Kurang Mampu di Ujung Malam",
+      "clusterIds": [3],
+      "minAge": 22,
+      "maxAge": 65,
+      "weight": 10,
+      "prompt": "Pasien membutuhkan penanganan segera namun tidak sanggup menanggung biaya ruang perawatan khusus.",
+      "options": [
+        {
+          "id": "sponsor_patient",
+          "label": "Bantu subsidi biaya dari tabungan pribadi",
+          "outcomeText": "Pasien pulih dan kisahnya membekas baik di hati warga sekitar.",
+          "effects": {
+            "cashDeltaPPU": -8,
+            "stats": { "happiness": 10, "reputation": 14 },
+            "traitDrift": { "altruistic": 7, "empathetic": 6 },
+            "spawnFlag": {
+              "key": "major_charity",
+              "label": "Menyelamatkan Pasien Tanpa Pamrih",
+              "description": "Menanggung biaya pengobatan warga kurang mampu di saat genting.",
+              "category": "health",
+              "visibility": "public",
+              "intensity": 2,
+              "tags": ["charity", "echo"]
+            }
+          }
+        },
+        {
+          "id": "refer_public_care",
+          "label": "Bantu rujuk ke program jaminan publik",
+          "outcomeText": "Penanganan berjalan sedikit lebih lambat, namun finansialmu tetap aman.",
+          "effects": {
+            "stats": { "smarts": 2, "reputation": 3, "stress": 4 },
+            "traitDrift": { "pragmatic": 5 }
+          }
+        }
+      ]
+    },
+    {
+      "id": "cc_cluster4_promotion_offer",
+      "title": "Tawaran Promosi ke Kota Besar",
+      "clusterIds": [1, 2, 3, 4, 5, 6, 7, 8],
+      "minAge": 24,
+      "maxAge": 58,
+      "weight": 12,
+      "prompt": "Perusahaan menawarimu naik jabatan dengan gaji lebih tinggi, namun menuntut jam kerja lebih panjang dan dinas luar kota.",
+      "options": [
+        {
+          "id": "accept_promotion",
+          "label": "Terima promosi & gas penuh",
+          "outcomeText": "Pendapatan tahunan dan prestise kariermu melonjak signifikan.",
+          "effects": {
+            "cashDeltaPPU": 14,
+            "salaryMultiplier": 1.22,
+            "stats": { "reputation": 9, "stress": 10 },
+            "relationshipDelta": -4,
+            "traitDrift": { "ambitious": 6, "pragmatic": 3 }
+          }
+        },
+        {
+          "id": "negotiate_hybrid",
+          "label": "Negosiasi kerja fleksibel / jarak jauh",
+          "outcomeText": "Gaji naik moderat dan keseimbangan keluarga tetap terjaga.",
+          "effects": {
+            "cashDeltaPPU": 7,
+            "salaryMultiplier": 1.12,
+            "stats": { "happiness": 6, "stress": 2 },
+            "traitDrift": { "calm": 4, "analytical": 3 }
+          }
+        },
+        {
+          "id": "decline_for_family",
+          "label": "Tolak demi waktu bersama keluarga",
+          "outcomeText": "Atasan agak kecewa, tetapi rumah terasa hangat dan penuh syukur.",
+          "effects": {
+            "stats": { "happiness": 9, "stress": -6 },
+            "relationshipDelta": 10,
+            "traitDrift": { "content": 6, "loyal": 4 }
+          }
+        }
+      ]
+    },
+    {
+      "id": "cc_layoff_wave",
+      "title": "Gelombang PHK Mendadak",
+      "clusterIds": [2, 4, 6, 7],
+      "minAge": 22,
+      "maxAge": 60,
+      "weight": 8,
+      "prompt": "Perusahaan memangkas 25% staf demi efisiensi. Namamu masuk daftar evaluasi terakhir.",
+      "options": [
+        {
+          "id": "take_severance_pivot",
+          "label": "Ambil pesangon & ikut sertifikasi/BLK",
+          "outcomeText": "Transisi sempat berat, namun keahlian barumu membuka pintu yang lebih cerah.",
+          "effects": {
+            "cashDeltaPPU": 12,
+            "stats": { "smarts": 6, "stress": 6, "happiness": -3 },
+            "traitDrift": { "brave": 5, "progressive": 4 }
+          }
+        },
+        {
+          "id": "start_side_business",
+          "label": "Gunakan pesangon untuk merintis usaha",
+          "outcomeText": "Kamu tak lagi bergantung pada gaji bos, meski arus kas awal berfluktuasi.",
+          "effects": {
+            "cashDeltaPPU": 6,
+            "stats": { "stress": 12, "reputation": 4 },
+            "traitDrift": { "ambitious": 6, "brave": 5 },
+            "spawnFlag": {
+              "key": "crisis_entrepreneur",
+              "label": "Bangkit dari PHK Jadi Pengusaha",
+              "description": "Membalik musibah PHK menjadi titik awal usaha keluarga.",
+              "category": "career",
+              "visibility": "public",
+              "intensity": 2,
+              "tags": ["layoff", "business"]
+            }
+          }
+        },
+        {
+          "id": "fight_to_stay",
+          "label": "Ambil beban kerja ganda demi bertahan",
+          "outcomeText": "Pekerjaan terselamatkan, namun tingkat stres melonjak tajam.",
+          "effects": {
+            "stats": { "health": -5, "stress": 16 },
+            "traitDrift": { "cautious": 5, "loyal": 3 }
+          }
+        }
+      ]
+    },
+    {
+      "id": "cc_krismon_1998",
+      "title": "Ujian Krisis Ekonomi Besar",
+      "yearRange": [1997, 2021],
+      "crisisOnly": true,
+      "minAge": 18,
+      "maxAge": 85,
+      "weight": 20,
+      "prompt": "Harga melonjak, bunga kredit mencekik, dan banyak bisnis gulung tikar. Bagaimana kamu mengelola aset keluarga?",
+      "options": [
+        {
+          "id": "buy_gold_defensive",
+          "label": "Pindahkan kas ke emas & pangkas gaya hidup",
+          "outcomeText": "Daya beli keluarga tetap terlindungi melewati badai terburuk.",
+          "effects": {
+            "cashDeltaPPU": 6,
+            "stats": { "stress": -2, "happiness": -2 },
+            "traitDrift": { "frugal": 7, "cautious": 5 }
+          }
+        },
+        {
+          "id": "buy_the_dip",
+          "label": "Beli aset/properti diskon saat orang panik",
+          "outcomeText": "Risiko jangka pendek tinggi, tetapi langkah ini bisa melipatgandakan kekayaan saat pulih.",
+          "effects": {
+            "cashDeltaPPU": -12,
+            "stats": { "stress": 12, "reputation": 4 },
+            "traitDrift": { "brave": 7, "analytical": 5 },
+            "spawnFlag": {
+              "key": "crisis_opportunist",
+              "label": "Pemborong Aset Saat Krisis",
+              "description": "Berani masuk ke pasar saat hampir semua orang ketakutan.",
+              "category": "finance",
+              "visibility": "public",
+              "intensity": 2,
+              "tags": ["crisis", "wealth", "echo"]
+            }
+          }
+        },
+        {
+          "id": "help_neighbors",
+          "label": "Sisihkan dana untuk dapur umum & keluarga besar",
+          "outcomeText": "Tabungan berkurang sedikit, tapi solidaritas dan reputasimu dikenang puluhan tahun.",
+          "effects": {
+            "cashDeltaPPU": -9,
+            "stats": { "happiness": 9, "reputation": 15 },
+            "relationshipDelta": 14,
+            "traitDrift": { "altruistic": 8, "empathetic": 5 },
+            "spawnFlag": {
+              "key": "major_charity",
+              "label": "Solidaritas di Tahun Krisis",
+              "description": "Membuka dapur umum dan menolong kerabat saat krisis melanda.",
+              "category": "crisis",
+              "visibility": "public",
+              "intensity": 2,
+              "tags": ["charity", "crisis", "echo"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "cc_family_business_handover",
+      "title": "Ekspansi atau Jual Bisnis Keluarga",
+      "minAge": 28,
+      "maxAge": 75,
+      "weight": 9,
+      "prompt": "Investor luar menawarkan akuisisi menarik terhadap bisnis keluarga, sementara generasi muda ingin ekspansi besar.",
+      "options": [
+        {
+          "id": "expand_family_way",
+          "label": "Pertahankan & ekspansi bersama kerabat",
+          "outcomeText": "Kendali dinasti tetap utuh, membuka peluang kerja bagi anak dan keponakan.",
+          "effects": {
+            "familyTreasuryDeltaPPU": -25,
+            "stats": { "reputation": 10, "stress": 9 },
+            "traitDrift": { "loyal": 5, "ambitious": 5 }
+          }
+        },
+        {
+          "id": "sell_minority_stake",
+          "label": "Jual 30% saham untuk modal segar",
+          "outcomeText": "Kas Keluarga penuh sementara nama keluarga tetap menjadi pengendali utama.",
+          "effects": {
+            "familyTreasuryDeltaPPU": 55,
+            "stats": { "happiness": 6, "reputation": 6 },
+            "traitDrift": { "pragmatic": 6, "analytical": 4 }
+          }
+        },
+        {
+          "id": "full_exit_cash",
+          "label": "Jual seluruhnya & amankan kekayaan",
+          "outcomeText": "Kas cair melimpah, tetapi sebagian kerabat merasa kehilangan warisan leluhur.",
+          "effects": {
+            "familyTreasuryDeltaPPU": 130,
+            "relationshipDelta": -10,
+            "stats": { "stress": -10, "happiness": 5 },
+            "spawnFlag": {
+              "key": "sold_family_business",
+              "label": "Penjualan Bisnis Leluhur",
+              "description": "Melepas usaha turun-temurun demi keamanan finansial jangka panjang.",
+              "category": "finance",
+              "visibility": "public",
+              "intensity": 2,
+              "tags": ["dynasty", "business", "echo"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "cc_early_retirement_fire",
+      "title": "Ambang Kemerdekaan Finansial (FIRE)",
+      "minAge": 32,
+      "maxAge": 65,
+      "weight": 8,
+      "prompt": "Pendapatan pasif dari dividen, sewa properti, dan tabungan kini mulai menyaingi biaya hidup tahunanmu.",
+      "options": [
+        {
+          "id": "retire_early_now",
+          "label": "Pensiun dini & nikmati waktu bersama keluarga",
+          "outcomeText": "Stres kerja menghilang dan kebahagiaan harian melambung tinggi.",
+          "effects": {
+            "stats": { "health": 8, "happiness": 16, "stress": -22 },
+            "relationshipDelta": 12,
+            "traitDrift": { "content": 7, "frugal": 3 }
+          }
+        },
+        {
+          "id": "coast_fire_mentor",
+          "label": "Beralih jadi mentor / konsultan paruh waktu",
+          "outcomeText": "Pikiran tetap tajam, pemasukan ringan tetap mengalir, hidup jauh lebih santai.",
+          "effects": {
+            "cashDeltaPPU": 12,
+            "stats": { "smarts": 3, "happiness": 12, "stress": -14 },
+            "traitDrift": { "calm": 5, "altruistic": 4 }
+          }
+        },
+        {
+          "id": "keep_building_empire",
+          "label": "Terus bekerja demi proyek Legacy Keluarga",
+          "outcomeText": "Kekayaan terus menumpuk untuk membangun Yayasan, Sekolah, RS, atau Menara Keluarga.",
+          "effects": {
+            "cashDeltaPPU": 28,
+            "stats": { "reputation": 10, "stress": 8 },
+            "traitDrift": { "ambitious": 7, "pragmatic": 3 }
+          }
+        }
+      ]
+    },
+    {
+      "id": "cc_legacy_project_groundbreaking",
+      "title": "Peletakan Batu Pertama Legacy Project",
+      "minAge": 38,
+      "maxAge": 90,
+      "weight": 7,
+      "prompt": "Kas Keluarga cukup kuat untuk meninggalkan monumen abadi atas nama dinastimu.",
+      "options": [
+        {
+          "id": "build_foundation_school",
+          "label": "Bangun Yayasan / Sekolah Terpadu",
+          "outcomeText": "Ratusan anak muda mendapat beasiswa dan nama keluargamu dikenang sepanjang generasi.",
+          "effects": {
+            "familyTreasuryDeltaPPU": -60,
+            "stats": { "happiness": 12, "reputation": 22 },
+            "traitDrift": { "altruistic": 8 },
+            "spawnFlag": {
+              "key": "major_charity",
+              "label": "Pendiri Sekolah & Yayasan Keluarga",
+              "description": "Mewariskan fasilitas pendidikan bagi generasi penerus.",
+              "category": "legacy",
+              "visibility": "public",
+              "intensity": 3,
+              "tags": ["legacy", "education", "echo"]
+            }
+          }
+        },
+        {
+          "id": "build_hospital",
+          "label": "Dirikan Rumah Sakit Harapan Keluarga",
+          "outcomeText": "Akses kesehatan membaik drastis dan menambah harapan hidup anggota dinasti.",
+          "effects": {
+            "familyTreasuryDeltaPPU": -85,
+            "stats": { "health": 6, "reputation": 26, "happiness": 10 },
+            "traitDrift": { "empathetic": 6, "altruistic": 6 }
+          }
+        },
+        {
+          "id": "build_family_tower",
+          "label": "Bangun Menara Dinasti & Arsip Keluarga",
+          "outcomeText": "Simbol puncak kejayaan keluarga berdiri megah di jantung kota.",
+          "effects": {
+            "familyTreasuryDeltaPPU": -110,
+            "stats": { "reputation": 34, "happiness": 9 },
+            "traitDrift": { "ambitious": 6, "traditional": 4 }
+          }
+        }
+      ]
+    },
+    {
+      "id": "cc_cluster5_6_7_8_craft",
+      "title": "Undangan Panggung & Karya Utama",
+      "clusterIds": [5, 6, 7, 8],
+      "minAge": 22,
+      "maxAge": 65,
+      "weight": 9,
+      "prompt": "Karya/pengabdianmu bertahun-tahun mendapat sorotan tingkat nasional.",
+      "options": [
+        {
+          "id": "take_spotlight",
+          "label": "Tampil penuh & manfaatkan momentum",
+          "outcomeText": "Popularitas dan nilai tawar profesimu naik pesat.",
+          "effects": {
+            "cashDeltaPPU": 15,
+            "stats": { "reputation": 14, "happiness": 8, "stress": 7 },
+            "traitDrift": { "extrovert": 5, "brave": 4 }
+          }
+        },
+        {
+          "id": "share_credit_team",
+          "label": "Bagikan panggung bersama murid/rekan",
+          "outcomeText": "Loyalitas tim dan rasa hormat komunitas berlipat ganda.",
+          "effects": {
+            "cashDeltaPPU": 6,
+            "stats": { "reputation": 10, "happiness": 10 },
+            "relationshipDelta": 10,
+            "traitDrift": { "altruistic": 6, "loyal": 5 }
+          }
+        }
+      ]
+    }
+  ]
+}
