@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "unlimitedPropertiesPolicy": {
+    "maxPropertiesPerCharacter": null,
+    "allowMultiplePerType": true,
+    "note": "Pemain dapat memiliki properti dan kendaraan tanpa batas 2 unit."
+  },
+  "properties": [
+    { "id": "prop_kost_sederhana", "symbol": "KOST", "name": "Rumah Kos 6 Pintu", "regionHint": "jawa", "pricePPU": 52, "annualYieldRate": 0.075, "appreciationRate": 0.042, "upkeepRate": 0.012, "launchYear": 1950 },
+    { "id": "prop_rumah_kampung", "symbol": "RMHK", "name": "Rumah Tinggal Keluarga", "regionHint": "jawa", "pricePPU": 65, "annualYieldRate": 0.045, "appreciationRate": 0.048, "upkeepRate": 0.01, "launchYear": 1950 },
+    { "id": "prop_ruko_strategis", "symbol": "RUKO", "name": "Ruko 2 Lantai Pinggir Jalan", "regionHint": "jawa", "pricePPU": 115, "annualYieldRate": 0.072, "appreciationRate": 0.052, "upkeepRate": 0.014, "launchYear": 1965 },
+    { "id": "prop_villa_ubud", "symbol": "VILA", "name": "Villa Tropis Ubud / Canggu", "regionHint": "bali", "pricePPU": 148, "annualYieldRate": 0.085, "appreciationRate": 0.064, "upkeepRate": 0.018, "launchYear": 1972 },
+    { "id": "prop_tanah_sawah", "symbol": "SAWH", "name": "Lahan Sawah & Kebun Produktif", "regionHint": "jawa", "pricePPU": 82, "annualYieldRate": 0.052, "appreciationRate": 0.055, "upkeepRate": 0.008, "launchYear": 1950 },
+    { "id": "prop_apartemen_kota", "symbol": "APRT", "name": "Apartemen Pusat Bisnis", "regionHint": "jawa", "pricePPU": 96, "annualYieldRate": 0.06, "appreciationRate": 0.038, "upkeepRate": 0.016, "launchYear": 1994 },
+    { "id": "prop_homestay_pantai", "symbol": "HSTY", "name": "Homestay Pesisir Bali Selatan", "regionHint": "bali", "pricePPU": 185, "annualYieldRate": 0.092, "appreciationRate": 0.06, "upkeepRate": 0.02, "launchYear": 1985 },
+    { "id": "prop_rumah_mewah", "symbol": "MNSN", "name": "Rumah Gedongan / Mansion Dinasti", "regionHint": "jawa", "pricePPU": 340, "annualYieldRate": 0.035, "appreciationRate": 0.058, "upkeepRate": 0.022, "launchYear": 1950 },
+    { "id": "prop_pod_maritim_2035", "symbol": "APOD", "name": "Hunian Arkologi Terapung", "regionHint": "bali", "pricePPU": 260, "annualYieldRate": 0.07, "appreciationRate": 0.068, "upkeepRate": 0.019, "launchYear": 2035 }
+  ],
+  "vehicles": [
+    { "id": "veh_sepeda_onthel", "name": "Sepeda Onthel Klasik", "pricePPU": 2.2, "upkeepPPU": 0.1, "happinessBonus": 2, "looksBonus": 1, "launchYear": 1950, "depreciationRate": 0.04 },
+    { "id": "veh_motor_bebek", "name": "Motor Bebek Harian", "pricePPU": 6.5, "upkeepPPU": 0.45, "happinessBonus": 4, "looksBonus": 2, "launchYear": 1970, "depreciationRate": 0.09 },
+    { "id": "veh_vespa_klasik", "name": "Skuter Vespa Vintage", "pricePPU": 11.0, "upkeepPPU": 0.6, "happinessBonus": 6, "looksBonus": 5, "launchYear": 1962, "depreciationRate": 0.03 },
+    { "id": "veh_sedan_keluarga", "name": "Sedan / MPV Keluarga", "pricePPU": 28.0, "upkeepPPU": 1.8, "happinessBonus": 8, "looksBonus": 5, "launchYear": 1965, "depreciationRate": 0.1 },
+    { "id": "veh_suv_tangguh", "name": "SUV Tangguh Lintas Kota", "pricePPU": 48.0, "upkeepPPU": 2.8, "happinessBonus": 10, "looksBonus": 7, "launchYear": 1990, "depreciationRate": 0.11 },
+    { "id": "veh_ev_modern", "name": "Mobil Listrik Cerdas (EV)", "pricePPU": 58.0, "upkeepPPU": 1.4, "happinessBonus": 12, "looksBonus": 9, "launchYear": 2019, "depreciationRate": 0.12 },
+    { "id": "veh_mobil_sport", "name": "Coupe Sport Kolektor", "pricePPU": 145.0, "upkeepPPU": 7.5, "happinessBonus": 16, "looksBonus": 14, "launchYear": 1975, "depreciationRate": 0.07 },
+    { "id": "veh_evtol_2035", "name": "Kendaraan Terbang eVTOL Pribadi", "pricePPU": 290.0, "upkeepPPU": 12.0, "happinessBonus": 20, "looksBonus": 16, "launchYear": 2035, "depreciationRate": 0.13 }
+  ],
+  "thingsWithAStory": [
+    { "id": "story_keris_leluhur", "name": "Keris Pusaka Pamor Lama", "origin": "jawa", "pricePPU": 9.0, "prestigeBonus": 14, "echoFlagKey": "family_heirloom_keris", "description": "Diwariskan lintas generasi; menjaga cerita asal-usul leluhur dan meningkatkan reputasi adat." },
+    { "id": "story_kamera_analog", "name": "Kamera Film Rangefinder 1964", "origin": "global", "pricePPU": 5.5, "prestigeBonus": 7, "echoFlagKey": "family_photo_archive", "description": "Merekam wajah-wajah muda kakek nenek yang suatu hari ditemukan cucu saat membuka gudang." },
+    { "id": "story_kain_endek_bali", "name": "Kain Tenun Endek Upacara Bali", "origin": "bali", "pricePPU": 6.0, "prestigeBonus": 10, "echoFlagKey": "bali_ceremonial_cloth", "description": "Ditenun tangan untuk pernikahan dan upacara penting keluarga di Bali." },
+    { "id": "story_radio_tabung", "name": "Radio Tabung 1958", "origin": "global", "pricePPU": 4.2, "prestigeBonus": 6, "echoFlagKey": "nostalgia_radio", "description": "Pernah menemani malam-malam penuh berita sejarah dan lagu kroncong." },
+    { "id": "story_jam_saku", "name": "Jam Saku Emas Ayah", "origin": "global", "pricePPU": 12.5, "prestigeBonus": 12, "echoFlagKey": "fathers_pocket_watch", "description": "Penanda waktu yang tak ternilai; membuka dialog emosional saat dibaca di surat wasiat." },
+    { "id": "story_lukisan_ubud", "name": "Lukisan Aliran Ubud Asli", "origin": "bali", "pricePPU": 24.0, "prestigeBonus": 18, "echoFlagKey": "ubud_masterpiece", "description": "Nilainya kerap melonjak puluhan tahun kemudian sebagai aset seni langka." }
+  ],
+  "legacyProjects": [
+    {
+      "id": "legacy_foundation",
+      "type": "foundation",
+      "name": "Yayasan Beasiswa & Amal Keluarga",
+      "targetCostPPU": 220,
+      "prestigeBonus": 95,
+      "lifeExpectancyBonus": 0,
+      "educationBonus": 8,
+      "description": "Memberikan beasiswa bagi keturunan & warga lokal, serta memicu Echoes kebaikan lintas generasi."
+    },
+    {
+      "id": "legacy_school",
+      "type": "school",
+      "name": "Sekolah Nusantara Terpadu",
+      "targetCostPPU": 380,
+      "prestigeBonus": 140,
+      "lifeExpectancyBonus": 0,
+      "educationBonus": 14,
+      "description": "Meningkatkan kecerdasan dasar anak-anak dinasti dan memperkuat reputasi di seluruh wilayah."
+    },
+    {
+      "id": "legacy_hospital",
+      "type": "hospital",
+      "name": "Rumah Sakit Harapan Keluarga",
+      "targetCostPPU": 560,
+      "prestigeBonus": 195,
+      "lifeExpectancyBonus": 5,
+      "educationBonus": 2,
+      "description": "Menambah harapan hidup seluruh anggota dinasti (+5 tahun) dan melindungi dari krisis kesehatan."
+    },
+    {
+      "id": "legacy_family_tower",
+      "type": "family_tower",
+      "name": "Menara Dinasti & Arsip Keluarga",
+      "targetCostPPU": 850,
+      "prestigeBonus": 320,
+      "lifeExpectancyBonus": 1,
+      "educationBonus": 5,
+      "description": "Monumen puncak dinasti yang meningkatkan nilai properti sekitar dan melestarikan nama keluarga selamanya."
+    }
+  ]
+}

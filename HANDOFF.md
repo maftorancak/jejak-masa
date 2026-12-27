@@ -1,8 +1,8 @@
 # HANDOFF — Jejak Masa: Life Simulator
 
-> **Status Terakhir**: **SESI 1 SELESAI** (Pondasi Engine & Validasi State)
+> **Status Terakhir**: **SESI 2A SELESAI** (Data Inti `src/data/*.json`) — kode Sesi 1 utuh tidak diubah
 > **Build Terakhir**: `npm run build` (`tsc -b && vite build`) — **LULUS (0 error)**
-> **Smoke Test**: Simulasi headless 1995 → 2160 (165 tahun) lulus — 7 `FutureEra`, 2x redenominasi Rupiah (`denomExponent: 6`), krisis 1998/2020 aktif, ringkasan usia 18 terpicu, eksposur `MemoryFlag` rahasia terpicu, properti > 2 unit berhasil, `IntegrityReport.isValid === true`.
+> **Smoke Test**: Simulasi headless Sesi 1 (1995 → 2160) lulus; validasi JSON Sesi 2A lulus (24 traits, 12 pasang, 8 jenjang pendidikan, 32 karier × 9 rumpun × 5 level termasuk 3 Underworld 18+, 17 instrumen pasar, 9 properti, 8 kendaraan, 6 Things with a Story, 4 Legacy Projects, 77 tahun inflasi 1950–2026).
 
 ---
 
@@ -41,6 +41,14 @@
 - `src/store/gameStore.ts` — Zustand store (`useGameStore`) dengan auto-save `localStorage` **3 slot** (`jejak_masa_save_slot_1..3`), `exportSaveJSON`, `importSaveJSON`, aksi uji cepat.
 - `src/App.tsx` — Harness tes minimal (mobile portrait 9:16) untuk membuat karakter, memajukan tahun melewati `2027+`, beli aset, tambah secret flag, cek `IntegrityReport`, kelola 3 slot simpan & Export/Import JSON.
 
+### Data Inti (`src/data/` — Sesi 2A)
+- `src/data/traits.json` — 24 traits (4 kategori, 12 pasang lawan), teks `'Your thing'`/`'Hard going'`, dampak ke karier, investasi, & relasi.
+- `src/data/education.json` — SD/SMP/SMA (IPA/IPS/Bahasa)/SMK berjurusan/D3/S1/S2/S3, beasiswa, aturan kelas malam, 8 BLK/sertifikasi, dan 7 jurusan masa depan `2027+`.
+- `src/data/careers.json` — **32 jalur karier** dalam 9 rumpun × 5 level (termasuk Rumpun 9 usia 18+: `underworld_nightclub_dancer`, `underworld_syndicate_mafia`, `underworld_escort_worker` dengan mode rahasia/terbuka, pencucian uang, risiko kesehatan/hukum/stigma, dan `exitStrategy`) + 10 `futureCareerTemplates`.
+- `src/data/markets.json` — 17 instrumen investasi lintas era (emas, deposito, koperasi, obligasi, saham sektor, reksa dana, kripto, startup, obligasi iklim/biotek/AI/antariksa).
+- `src/data/assets.json` — kebijakan properti tanpa batas 2 unit, 9 properti, 8 kendaraan, 6 *Things with a Story*, dan 4 *Legacy Projects* (Yayasan, Sekolah, RS, Menara Keluarga).
+- `src/data/inflation.json` — koefisien inflasi & `cpiIndex` historis Indonesia lengkap 77 tahun (`1950–2026`, termasuk sanering 1965 & Krismon 1998).
+
 ---
 
 ## Konvensi Wajib untuk Sesi Berikutnya
@@ -50,6 +58,7 @@
 - Selalu akhiri sesi dengan `npm run build` (0 error), update `HANDOFF.md`, lalu commit & push ke `main`.
 
 ## Checklist Berikutnya
-- [ ] **SESI 2A**: Data JSON katalog nama/budaya (ID Jawa/Bali, US, DE, USSR, BR), 32 karier (9 rumpun × 5 level termasuk Underworld 18+), jurusan pendidikan/BLK/sertifikasi, dan aset pasar.
+- [x] **SESI 1**: Pondasi engine, skema TS, Zustand store 3-slot, & harness tes 2027+.
+- [x] **SESI 2A**: Data JSON inti (`traits.json`, `education.json`, `careers.json`, `markets.json`, `assets.json`, `inflation.json`).
 - [ ] **SESI 2B**: `src/data/news.json` (1950–2026), bank event bercabang (`src/data/events/`), `echoes.json`, `future_templates.json`, dan `src/data/index.ts`.
 - [ ] **SESI 3**: UI Risograph SVG Avatar Renderer (6 tahap usia + halftone) & layout mobile portrait 9:16 penuh.

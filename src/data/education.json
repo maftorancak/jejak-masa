@@ -1,0 +1,159 @@
+{
+  "schemaVersion": 1,
+  "levels": [
+    {
+      "id": "elementary",
+      "label": "SD (Sekolah Dasar)",
+      "minAge": 6,
+      "durationYears": 6,
+      "annualTuitionPPU": 0.4,
+      "nightClassAvailable": false,
+      "scholarshipAvailable": true,
+      "tracks": [
+        { "id": "sd_umum", "name": "Kurikulum Umum", "smartsBonus": 4, "careerClusters": [7] }
+      ]
+    },
+    {
+      "id": "junior_high",
+      "label": "SMP (Sekolah Menengah Pertama)",
+      "minAge": 12,
+      "durationYears": 3,
+      "annualTuitionPPU": 0.9,
+      "nightClassAvailable": true,
+      "scholarshipAvailable": true,
+      "tracks": [
+        { "id": "smp_umum", "name": "Kurikulum Umum", "smartsBonus": 5, "careerClusters": [7, 8] }
+      ]
+    },
+    {
+      "id": "high_school",
+      "label": "SMA (Sekolah Menengah Atas)",
+      "minAge": 15,
+      "durationYears": 3,
+      "annualTuitionPPU": 1.8,
+      "nightClassAvailable": true,
+      "scholarshipAvailable": true,
+      "tracks": [
+        { "id": "sma_ipa", "name": "Jurusan IPA", "smartsBonus": 8, "careerClusters": [2, 3, 5] },
+        { "id": "sma_ips", "name": "Jurusan IPS", "smartsBonus": 7, "careerClusters": [1, 4, 5] },
+        { "id": "sma_bahasa", "name": "Jurusan Bahasa & Budaya", "smartsBonus": 7, "careerClusters": [5, 6, 1] }
+      ]
+    },
+    {
+      "id": "vocational_hs",
+      "label": "SMK (Sekolah Menengah Kejuruan)",
+      "minAge": 15,
+      "durationYears": 3,
+      "annualTuitionPPU": 1.6,
+      "nightClassAvailable": true,
+      "scholarshipAvailable": true,
+      "tracks": [
+        { "id": "smk_tkj", "name": "Teknik Komputer & Jaringan", "smartsBonus": 6, "careerClusters": [2] },
+        { "id": "smk_mesin", "name": "Teknik Mesin & Otomotif", "smartsBonus": 5, "careerClusters": [7, 8] },
+        { "id": "smk_akuntansi", "name": "Akuntansi & Keuangan Lembaga", "smartsBonus": 6, "careerClusters": [4] },
+        { "id": "smk_pariwisata", "name": "Perhotelan & Tata Boga", "smartsBonus": 5, "careerClusters": [6, 7] },
+        { "id": "smk_farmasi", "name": "Asisten Keperawatan & Farmasi", "smartsBonus": 6, "careerClusters": [3] }
+      ]
+    },
+    {
+      "id": "diploma_d3",
+      "label": "Diploma III (D3)",
+      "minAge": 18,
+      "durationYears": 3,
+      "annualTuitionPPU": 4.2,
+      "nightClassAvailable": true,
+      "scholarshipAvailable": true,
+      "majors": [
+        { "id": "d3_keperawatan", "name": "Keperawatan", "careerClusters": [3], "incomeBoost": 1.15, "minStartYear": 1950 },
+        { "id": "d3_akuntansi", "name": "Akuntansi Terapan", "careerClusters": [4], "incomeBoost": 1.14, "minStartYear": 1950 },
+        { "id": "d3_pariwisata", "name": "Perhotelan & Pariwisata Bali/Jawa", "careerClusters": [6, 7], "incomeBoost": 1.16, "minStartYear": 1965 },
+        { "id": "d3_manajemen_info", "name": "Manajemen Informatika", "careerClusters": [2], "incomeBoost": 1.2, "minStartYear": 1990 }
+      ]
+    },
+    {
+      "id": "bachelor_s1",
+      "label": "Sarjana (S1)",
+      "minAge": 18,
+      "durationYears": 4,
+      "annualTuitionPPU": 6.8,
+      "nightClassAvailable": true,
+      "scholarshipAvailable": true,
+      "majors": [
+        { "id": "s1_hukum", "name": "Ilmu Hukum", "careerClusters": [1], "incomeBoost": 1.28, "minStartYear": 1950 },
+        { "id": "s1_ilmu_pemerintahan", "name": "Ilmu Pemerintahan & HI", "careerClusters": [1], "incomeBoost": 1.24, "minStartYear": 1950 },
+        { "id": "s1_informatika", "name": "Teknik Informatika & Ilmu Komputer", "careerClusters": [2], "incomeBoost": 1.42, "minStartYear": 1982 },
+        { "id": "s1_sipil", "name": "Teknik Sipil & Arsitektur", "careerClusters": [2, 7], "incomeBoost": 1.32, "minStartYear": 1950 },
+        { "id": "s1_elektro", "name": "Teknik Elektro & Telekomunikasi", "careerClusters": [2], "incomeBoost": 1.35, "minStartYear": 1950 },
+        { "id": "s1_kedokteran", "name": "Kedokteran Umum", "careerClusters": [3], "incomeBoost": 1.55, "minStartYear": 1950 },
+        { "id": "s1_farmasi", "name": "Farmasi & Bioteknologi Dasar", "careerClusters": [3], "incomeBoost": 1.32, "minStartYear": 1955 },
+        { "id": "s1_manajemen", "name": "Manajemen & Bisnis", "careerClusters": [4], "incomeBoost": 1.28, "minStartYear": 1950 },
+        { "id": "s1_ekonomi", "name": "Ilmu Ekonomi & Keuangan", "careerClusters": [4, 1], "incomeBoost": 1.33, "minStartYear": 1950 },
+        { "id": "s1_pendidikan", "name": "Pendidikan & Keguruan", "careerClusters": [5], "incomeBoost": 1.18, "minStartYear": 1950 },
+        { "id": "s1_dkv", "name": "Desain Komunikasi Visual & Film", "careerClusters": [6], "incomeBoost": 1.24, "minStartYear": 1978 },
+        { "id": "s1_agribisnis", "name": "Pertanian & Agribisnis", "careerClusters": [7], "incomeBoost": 1.2, "minStartYear": 1950 },
+        { "id": "s1_olahraga", "name": "Ilmu Keolahragaan", "careerClusters": [8], "incomeBoost": 1.16, "minStartYear": 1965 }
+      ]
+    },
+    {
+      "id": "master_s2",
+      "label": "Magister (S2)",
+      "minAge": 22,
+      "durationYears": 2,
+      "annualTuitionPPU": 11.5,
+      "nightClassAvailable": true,
+      "scholarshipAvailable": true,
+      "majors": [
+        { "id": "s2_mba", "name": "Magister Manajemen (MBA)", "careerClusters": [4], "incomeBoost": 1.48, "minStartYear": 1965 },
+        { "id": "s2_kenotariatan", "name": "Magister Kenotariatan & Hukum Bisnis", "careerClusters": [1], "incomeBoost": 1.45, "minStartYear": 1960 },
+        { "id": "s2_data_ai", "name": "Magister Sains Data & AI", "careerClusters": [2, 3], "incomeBoost": 1.58, "minStartYear": 2012 },
+        { "id": "s2_spesialis_medis", "name": "Pendidikan Dokter Spesialis", "careerClusters": [3], "incomeBoost": 1.72, "minStartYear": 1955 },
+        { "id": "s2_kebijakan_publik", "name": "Magister Kebijakan Publik", "careerClusters": [1, 5], "incomeBoost": 1.38, "minStartYear": 1970 },
+        { "id": "s2_seni_media", "name": "Magister Kajian Budaya & Media", "careerClusters": [6, 5], "incomeBoost": 1.3, "minStartYear": 1985 }
+      ]
+    },
+    {
+      "id": "doctorate_s3",
+      "label": "Doktor (S3)",
+      "minAge": 24,
+      "durationYears": 4,
+      "annualTuitionPPU": 14.0,
+      "nightClassAvailable": false,
+      "scholarshipAvailable": true,
+      "majors": [
+        { "id": "s3_sains_rekayasa", "name": "Doktor Sains & Rekayasa", "careerClusters": [2, 3, 5], "incomeBoost": 1.65, "minStartYear": 1960 },
+        { "id": "s3_ekonomi_kebijakan", "name": "Doktor Ekonomi & Tata Negara", "careerClusters": [1, 4, 5], "incomeBoost": 1.58, "minStartYear": 1960 },
+        { "id": "s3_biomedis", "name": "Doktor Biomedis & Genetika", "careerClusters": [3, 5], "incomeBoost": 1.75, "minStartYear": 1990 }
+      ]
+    }
+  ],
+  "scholarships": [
+    { "id": "beasiswa_prestasi", "name": "Beasiswa Prestasi Akademik", "minGpa": 3.5, "minSmarts": 72, "tuitionCoveragePct": 80, "monthlyStipendPPU": 1.2 },
+    { "id": "beasiswa_afirmasi", "name": "Beasiswa Afirmasi Daerah", "minGpa": 3.0, "minSmarts": 58, "tuitionCoveragePct": 100, "monthlyStipendPPU": 1.5 },
+    { "id": "beasiswa_ln", "name": "Beasiswa Luar Negeri (LPDP-Style)", "minGpa": 3.4, "minSmarts": 75, "tuitionCoveragePct": 100, "monthlyStipendPPU": 3.4, "minStartYear": 1975 }
+  ],
+  "nightClassRules": {
+    "durationMultiplier": 1.25,
+    "workAllowedSimultaneously": true,
+    "annualStressDelta": 14,
+    "tuitionDiscountPct": 10
+  },
+  "blkAndCertifications": [
+    { "id": "blk_las", "name": "Sertifikat BLK Teknik Las & Fabrikasi", "provider": "BLK", "costPPU": 1.4, "durationYears": 1, "incomeBoostPct": 12, "minStartYear": 1965, "clusters": [7] },
+    { "id": "blk_listrik", "name": "Sertifikat BLK Instalasi Listrik & Surya", "provider": "BLK", "costPPU": 1.6, "durationYears": 1, "incomeBoostPct": 14, "minStartYear": 1970, "clusters": [7, 2] },
+    { "id": "blk_tata_boga", "name": "Sertifikat BLK Tata Boga & Barista", "provider": "BLK", "costPPU": 1.2, "durationYears": 1, "incomeBoostPct": 11, "minStartYear": 1975, "clusters": [7, 6] },
+    { "id": "cert_akuntan", "name": "Sertifikasi Akuntan Publik (CPA)", "provider": "professional_board", "costPPU": 4.5, "durationYears": 1, "incomeBoostPct": 22, "minStartYear": 1980, "clusters": [4] },
+    { "id": "cert_advokat", "name": "Lisensi Advokat / PKPA", "provider": "professional_board", "costPPU": 5.0, "durationYears": 1, "incomeBoostPct": 24, "minStartYear": 1960, "clusters": [1] },
+    { "id": "cert_cloud", "name": "Sertifikasi Cloud & Keamanan Siber", "provider": "online_academy", "costPPU": 3.2, "durationYears": 1, "incomeBoostPct": 20, "minStartYear": 2012, "clusters": [2] },
+    { "id": "cert_maritim", "name": "Lisensi Kepelautan & K3 Migas", "provider": "professional_board", "costPPU": 4.8, "durationYears": 1, "incomeBoostPct": 26, "minStartYear": 1970, "clusters": [8, 7] },
+    { "id": "cert_ai_audit", "name": "Sertifikasi Tata Kelola Agen AI", "provider": "future_guild", "costPPU": 6.0, "durationYears": 1, "incomeBoostPct": 28, "minStartYear": 2027, "clusters": [1, 2] }
+  ],
+  "futureMajors2027Plus": [
+    { "id": "fm_ai_symbiosis", "name": "Tata Kelola & Simbiosis AI", "minStartYear": 2027, "tuitionPPU": 16, "incomeBoost": 1.48, "careerClusters": [2, 1] },
+    { "id": "fm_geo_ecology", "name": "Rekayasa Geo-Ekologi & Tangkap Karbon", "minStartYear": 2029, "tuitionPPU": 15, "incomeBoost": 1.38, "careerClusters": [3, 7] },
+    { "id": "fm_biogerontology", "name": "Biogerontologi & Terapi Regeneratif", "minStartYear": 2032, "tuitionPPU": 22, "incomeBoost": 1.62, "careerClusters": [3, 5] },
+    { "id": "fm_orbital_econ", "name": "Ekonomi & Rekayasa Orbit", "minStartYear": 2036, "tuitionPPU": 25, "incomeBoost": 1.68, "careerClusters": [2, 8, 1] },
+    { "id": "fm_quantum_sys", "name": "Kriptografi & Sistem Kuantum", "minStartYear": 2034, "tuitionPPU": 23, "incomeBoost": 1.6, "careerClusters": [2] },
+    { "id": "fm_maritime_arco", "name": "Arsitektur Arkologi & Kota Terapung", "minStartYear": 2038, "tuitionPPU": 18, "incomeBoost": 1.44, "careerClusters": [7, 6] },
+    { "id": "fm_neuro_design", "name": "Neuro-Desain & Etika Privasi Saraf", "minStartYear": 2042, "tuitionPPU": 20, "incomeBoost": 1.5, "careerClusters": [6, 2] }
+  ]
+}
