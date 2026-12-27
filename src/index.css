@@ -1,0 +1,29 @@
+@import "tailwindcss";
+
+:root {
+  --ink: #1a1614;
+  --paper: #f6f1e7;
+  --paper-card: #fffcf5;
+  --riso-red: #c83e37;
+  --riso-teal: #156064;
+  --riso-ochre: #b5651d;
+}
+
+body {
+  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--paper);
+  color: var(--ink);
+}
+
+.halftone-bg {
+  background-image: radial-gradient(rgba(26, 22, 20, 0.14) 1px, transparent 1px);
+  background-size: 8px 8px;
+}
+
+.riso-shadow {
+  box-shadow: 4px 4px 0 0 var(--ink);
+}
+
+.riso-shadow-sm {
+  box-shadow: 2px 2px 0 0 var(--ink);
+}
