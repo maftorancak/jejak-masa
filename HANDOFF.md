@@ -1,8 +1,8 @@
 # HANDOFF — Jejak Masa: Life Simulator
 
-> **Status Terakhir**: **SESI 2B SELESAI** (Berita Sejarah, Bank Event Bercabang, Echoes, Future Templates, & `src/data/index.ts`) — kode Sesi 1 & JSON Sesi 2A utuh tidak diubah
-> **Build Terakhir**: `npm run build` (`tsc -b && vite build`) — **LULUS (0 error, 1.99s)**
-> **Validasi Data**: Sesi 2A & 2B lulus 100% — 77 tahun berita (`1950–2026`), 34 event bercabang (2–4 opsi, semua `traitId` valid, semua `underworld_18plus` wajib `minAge >= 18`), 15 `EchoRule` lintas generasi (hingga cucu/cicit, `parentEchoId` valid), 8 template berita / 4 event / 6 krisis / 10 profesi masa depan `2027+`.
+> **Status Terakhir**: **SESI 3 SELESAI** (Visual Risograph SVG Avatar, Ilustrasi, Stempel, Tema Dekade + Dark Mode WCAG AA, Web Audio SFX, & UI Card Stack Mobile 9:16) — engine Sesi 1 (`src/types/`, `src/engine/`) & JSON Sesi 2A/2B (`src/data/`) utuh tidak diubah
+> **Build Terakhir**: `npm run build` (`tsc -b && vite build`) — **LULUS (0 error, 1.45s)** · `npm run typecheck` **LULUS (0 error)**
+> **Validasi Kontras**: 48/48 pasangan teks & tombol pada 6 tema dekade × Light/Dark lulus **WCAG AA (>= 4.5:1, min teks 8.35:1)**.
 
 ---
 
@@ -63,6 +63,20 @@
 
 ---
 
+### Visual Risograph, Tema Dekade & UI Mobile 9:16 (Sesi 3)
+- `src/components/avatar/`:
+  - `ModularAvatarSVG.tsx` — renderer SVG modular dari `AvatarDNA` (kontur tinta tegas, bayangan offset duotone risograph, halftone, seluruh bentuk wajah/mata/alis/hidung/mulut/ciri khas, hijab/non-hijab, kacamata/holo_lens, rambut wajah, gaya rambut dekade 1950–2040+, uban & garis halus 45+).
+  - `outfitResolver.ts` — 6 tahap usia (melambat di `biotech_longevity` / bonus harapan hidup era masa depan) & seragam profesi (SD/SMP/SMA/SMK/kampus, ASN/PNS, dokter/perawat, TNI/Polisi, ojol, klub malam, mafia, escort, tahanan, teknologi/future).
+  - `expressionResolver.ts` — ekspresi mood/kesehatan/stres/penjara/rahasia.
+- `src/components/illustrations/`:
+  - `HeaderEventSVG.tsx`, `AssetSilhouetteSVG.tsx`, `StampOverlay.tsx` (`KRISIS`, `LUCKY YEAR`, `RAHASIA`, `ECHO`, `ERA BARU`, `TERBONGKAR`, `FIRE`, `LUNAS`).
+- `src/utils/decadeTheme.ts` & `src/index.css` — 6 tema reaktif dekade (`1950–60an` sepia, `70an` zaitun, `80an` mustard/teal/bata, `90an` pop-retro, `2000–2029` editorial bersih, `2030+` retro-futurism) + halftone CSS + Dark Mode otomatis/manual (`auto`/`light`/`dark`) lulus kontras WCAG AA (48/48 pasangan).
+- `src/utils/soundEngine.ts` — sintesis efek suara halus Web Audio API dengan tombol mute tersimpan di `localStorage`.
+- `src/store/uiHelpers.ts` & tambahan aditif `src/store/gameStore.ts` — metadata UI tersimpan per slot (`jejak_masa_meta_slot_1..3` + ikut Export/Import JSON) & aksi penuh untuk event bercabang, aksi cepat gratis, pendidikan/sertifikasi, 32 karier/underworld/bisnis/side hustle, kencan 3 kandidat/poligami/anak/adopsi/wasiat, pasar lengkap/properti tanpa batas/kendaraan/pusaka/Legacy Projects/Kas Keluarga.
+- `src/components/ui/`: `CharacterCreator.tsx`, `TopBar.tsx`, `ActiveCharacterStrip.tsx`, `BottomNav.tsx`, `TabYear.tsx`, `TabCareer.tsx`, `TabFamily.tsx`, `TabArchive.tsx`, `SaveDrawer.tsx`, dan `src/App.tsx`.
+
+---
+
 ## Konvensi Wajib untuk Sesi Berikutnya
 - Gunakan **import ekstensi `.ts`** pada impor antar-modul TypeScript di `src/` agar kompatibel dengan `tsc -b` maupun Node `--experimental-strip-types`.
 - Jangan merombak skema `src/types/`, engine `src/engine/`, dan JSON Sesi 2A/2B tanpa alasan kuat; tambahkan fitur baru secara aditif.
@@ -73,8 +87,9 @@
 - [x] **SESI 1**: Pondasi engine, skema TS, Zustand store 3-slot, & harness tes 2027+.
 - [x] **SESI 2A**: Data JSON inti (`traits.json`, `education.json`, `careers.json`, `markets.json`, `assets.json`, `inflation.json`).
 - [x] **SESI 2B**: `news.json` (1950–2026), bank event bercabang (`src/data/events/`), `echoes.json`, `future_templates.json`, dan `src/data/index.ts`.
-- [ ] **SESI 3 — UI Risograph SVG Avatar & Layout Mobile Portrait 9:16**:
-  - [ ] Komponen Risograph SVG Avatar Renderer modular membaca `AvatarDNA` + `resolveAvatarAppearance` (6 tahap usia, uban & garis halus 45+, hijab, kacamata, bold ink contour, duotone halftone, kontras WCAG >= 4.5:1).
-  - [ ] Hubungkan `src/data/index.ts` ke `turnProcessor` & `gameStore` (berita tahunan 1950–2026, modal event bercabang dengan 2–4 opsi, `ECHO_RULES_CATALOG`, dan `FUTURE_TEMPLATES` 2027+).
-  - [ ] Shell navigasi mobile portrait 9:16 (Beranda/Timeline, Karakter/Traits/Avatar, Karier/Pendidikan/Underworld 18+, Cinta & Pohon Keluarga 4 Slot Aktif + Tombol "Otomatis Tahun Ini", Investasi/Properti/Legacy/FIRE).
-  - [ ] Validasi kontras & nol overflow layar kecil, `npm run build` (0 error), commit & push ke `main`.
+- [x] **SESI 3**: Visual Risograph SVG Avatar, Ilustrasi & Stempel, Tema Dekade + Dark Mode WCAG AA, Web Audio SFX, & UI Card Stack Mobile Portrait 9:16 lengkap (4 tab + CharacterCreator + SaveDrawer).
+- [ ] **SESI 4 — QA Visual Browser, PWA Offline, Balancing & Polish Akhir**:
+  - [ ] Uji end-to-end di browser mobile viewport `390×844` (pembuatan karakter → 1950s–2030s+ → event bercabang → 18+ Underworld → pohon keluarga & poligami → investasi & properti > 2 unit → wafat & transisi generasi).
+  - [ ] Integrasi manifest PWA (`vite-plugin-pwa` / service worker offline 100%) & ikon aplikasi.
+  - [ ] Code-splitting Vite (`manualChunks` untuk dataset JSON agar chunk utama < 500 kB) & balancing ekonomi/echoes.
+  - [ ] Audit aksesibilitas akhir, `npm run build` (0 error), commit & push ke `main`.

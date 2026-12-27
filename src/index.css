@@ -1,23 +1,218 @@
 @import "tailwindcss";
 
-:root {
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Default Light — Editorial Modern (2000–2029) */
+:root,
+[data-era-theme="editorial_00_20"] {
   --ink: #1a1614;
-  --paper: #f6f1e7;
-  --paper-card: #fffcf5;
-  --riso-red: #c83e37;
-  --riso-teal: #156064;
-  --riso-ochre: #b5651d;
+  --ink-muted: #4b433d;
+  --paper: #f4f1ea;
+  --paper-card: #fffdf8;
+  --paper-tint: #eae4d8;
+  --riso-accent: #c83e37;
+  --riso-accent-text: #ffffff;
+  --riso-secondary: #156064;
+  --riso-secondary-text: #ffffff;
+  --riso-gold: #a15c07;
+  --riso-danger: #b42318;
+  --halftone-alpha: 0.085;
+  --border-subtle: rgba(26, 22, 20, 0.16);
 }
 
+/* 1950–1969: Sepia cetak lawas */
+[data-era-theme="sepia_50_60"] {
+  --ink: #241911;
+  --ink-muted: #524133;
+  --paper: #efe4cf;
+  --paper-card: #faf3e4;
+  --paper-tint: #e2d1b2;
+  --riso-accent: #8c3b2b;
+  --riso-accent-text: #fff9f0;
+  --riso-secondary: #5c5333;
+  --riso-secondary-text: #fff9f0;
+  --riso-gold: #8a5612;
+  --riso-danger: #99251b;
+  --halftone-alpha: 0.11;
+}
+
+/* 1970–1979: Zaitun & krem retro */
+[data-era-theme="olive_70"] {
+  --ink: #1e2116;
+  --ink-muted: #484c3a;
+  --paper: #f1ebd8;
+  --paper-card: #fcf8ed;
+  --paper-tint: #e1dbc1;
+  --riso-accent: #a65124;
+  --riso-accent-text: #fffdf7;
+  --riso-secondary: #435733;
+  --riso-secondary-text: #fffdf7;
+  --riso-gold: #8f5c0c;
+  --riso-danger: #a62b1f;
+  --halftone-alpha: 0.1;
+}
+
+/* 1980–1989: Mustard / Teal / Bata */
+[data-era-theme="mustard_80"] {
+  --ink: #1a1714;
+  --ink-muted: #4a4033;
+  --paper: #f4e6c3;
+  --paper-card: #fff8e6;
+  --paper-tint: #e8d39f;
+  --riso-accent: #b83d25;
+  --riso-accent-text: #fffdf7;
+  --riso-secondary: #0f5f63;
+  --riso-secondary-text: #fffdf7;
+  --riso-gold: #8c5206;
+  --riso-danger: #a8201a;
+  --halftone-alpha: 0.115;
+}
+
+/* 1990–1999: Pop-Retro */
+[data-era-theme="pop_90"] {
+  --ink: #191523;
+  --ink-muted: #474059;
+  --paper: #f2eef7;
+  --paper-card: #fdfbff;
+  --paper-tint: #e2daed;
+  --riso-accent: #9f1f63;
+  --riso-accent-text: #ffffff;
+  --riso-secondary: #1b5494;
+  --riso-secondary-text: #ffffff;
+  --riso-gold: #965a04;
+  --riso-danger: #b42318;
+  --halftone-alpha: 0.095;
+}
+
+/* 2030+: Retro-Futurism */
+[data-era-theme="retro_future_30plus"] {
+  --ink: #111c21;
+  --ink-muted: #394e57;
+  --paper: #e8f0f0;
+  --paper-card: #f7fbfb;
+  --paper-tint: #d2e3e3;
+  --riso-accent: #b83e1f;
+  --riso-accent-text: #ffffff;
+  --riso-secondary: #0b6b6e;
+  --riso-secondary-text: #ffffff;
+  --riso-gold: #8f5608;
+  --riso-danger: #b42318;
+  --halftone-alpha: 0.09;
+}
+
+/* Dark Mode — semua dekade >= 4.5:1 WCAG AA */
+.dark,
+.dark[data-era-theme="editorial_00_20"] {
+  --ink: #f4efe6;
+  --ink-muted: #c7beb2;
+  --paper: #171412;
+  --paper-card: #221d1a;
+  --paper-tint: #2d2622;
+  --riso-accent: #e55b52;
+  --riso-accent-text: #140f0d;
+  --riso-secondary: #3eb4b8;
+  --riso-secondary-text: #0f1718;
+  --riso-gold: #f0b44c;
+  --riso-danger: #f97066;
+  --halftone-alpha: 0.09;
+  --border-subtle: rgba(244, 239, 230, 0.18);
+}
+
+.dark[data-era-theme="sepia_50_60"] {
+  --ink: #f5ebd8;
+  --ink-muted: #cbbba0;
+  --paper: #1a140f;
+  --paper-card: #261e16;
+  --paper-tint: #33271d;
+  --riso-accent: #e07b63;
+  --riso-accent-text: #1a120d;
+  --riso-secondary: #c9b57a;
+  --riso-secondary-text: #1a160c;
+}
+
+.dark[data-era-theme="olive_70"] {
+  --ink: #f2eddb;
+  --ink-muted: #c4bfa8;
+  --paper: #161810;
+  --paper-card: #222519;
+  --paper-tint: #2d3221;
+  --riso-accent: #e68a50;
+  --riso-accent-text: #17120c;
+  --riso-secondary: #98bc6e;
+  --riso-secondary-text: #131a0d;
+}
+
+.dark[data-era-theme="mustard_80"] {
+  --ink: #f9ecd2;
+  --ink-muted: #d1be98;
+  --paper: #19140e;
+  --paper-card: #261f16;
+  --paper-tint: #33291c;
+  --riso-accent: #eb7357;
+  --riso-accent-text: #18100c;
+  --riso-secondary: #43c2c6;
+  --riso-secondary-text: #0e1a1b;
+}
+
+.dark[data-era-theme="pop_90"] {
+  --ink: #f3eff9;
+  --ink-muted: #c5bcd4;
+  --paper: #161321;
+  --paper-card: #211c30;
+  --paper-tint: #2c2540;
+  --riso-accent: #f06ba8;
+  --riso-accent-text: #190d14;
+  --riso-secondary: #68aef5;
+  --riso-secondary-text: #0d1621;
+}
+
+.dark[data-era-theme="retro_future_30plus"] {
+  --ink: #eaf6f6;
+  --ink-muted: #acc5c7;
+  --paper: #0e161a;
+  --paper-card: #162228;
+  --paper-tint: #1f3038;
+  --riso-accent: #f27c57;
+  --riso-accent-text: #170e0b;
+  --riso-secondary: #3ddbd2;
+  --riso-secondary-text: #0a1817;
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
 body {
-  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   background-color: var(--paper);
   color: var(--ink);
+  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  transition: background-color 280ms ease, color 280ms ease;
 }
 
 .halftone-bg {
-  background-image: radial-gradient(rgba(26, 22, 20, 0.14) 1px, transparent 1px);
-  background-size: 8px 8px;
+  background-color: var(--paper);
+  background-image: radial-gradient(color-mix(in srgb, var(--ink) calc(var(--halftone-alpha) * 100%), transparent) 1px, transparent 1.15px);
+  background-size: 9px 9px;
+}
+
+.halftone-card {
+  background-image: radial-gradient(color-mix(in srgb, var(--riso-secondary) 14%, transparent) 1px, transparent 1px);
+  background-size: 7px 7px;
+}
+
+.riso-card {
+  background-color: var(--paper-card);
+  color: var(--ink);
+  border: 2.5px solid var(--ink);
+  box-shadow: 4px 4px 0 0 var(--ink);
+}
+
+.riso-card-sm {
+  background-color: var(--paper-card);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  box-shadow: 2.5px 2.5px 0 0 var(--ink);
 }
 
 .riso-shadow {
@@ -26,4 +221,48 @@ body {
 
 .riso-shadow-sm {
   box-shadow: 2px 2px 0 0 var(--ink);
+}
+
+.riso-btn {
+  min-height: 48px;
+  border: 2.5px solid var(--ink);
+  box-shadow: 3px 3px 0 0 var(--ink);
+  transition: transform 90ms ease, box-shadow 90ms ease;
+}
+
+.riso-btn:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 0 var(--ink);
+}
+
+.stamp-ink {
+  letter-spacing: 0.1em;
+  box-shadow: inset 0 0 0 1px currentColor;
+  opacity: 0.94;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes cardIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.animate-card-in {
+  animation: cardIn 220ms ease-out both;
+}
+
+.font-editorial {
+  font-family: Georgia, "Times New Roman", Cambria, serif;
 }
