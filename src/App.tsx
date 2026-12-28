@@ -10,6 +10,8 @@ import {
   TabFamily,
   type MainTabId,
 } from './components/ui/index.ts';
+import { FamilyTree } from './components/ui/FamilyTree.tsx';
+import { IntroScreen } from './components/ui/IntroScreen.tsx';
 import { StoryStage } from './components/ui/StoryStage.tsx';
 import { ModularAvatarSVG } from './components/avatar/index.ts';
 import { formatPPUAsCurrency } from './engine/marketEngine.ts';
@@ -20,34 +22,39 @@ export function App() {
   const store = useGameStore();
   const { game, uiMeta, lastNotice, clearNotice, themeMode, setThemeMode, audioMuted, toggleMute } = store;
 
-  const [activeTab, setActiveTab] = useState<MainTabId>('year');
+  const [activeTab, setActiveTab] = useState<MainTabId>('story');
   const [saveDrawerOpen, setSaveDrawerOpen] = useState(false);
   const [showCreator, setShowCreator] = useState(!game);
-  const [sheetOpen, setSheetOpen] = useState(false);
+  const [intro, setIntro] = useState(true);
+  const [sub, setSub] = useState('harian');
+  const [playing, setPlaying] = useState(false);
+  useEffect(() => {
+    const t = window.setInterval(() => setPlaying(soundEngine.isPlaying()), 700);
+    return () => window.clearInterval(t);
+  }, []);
   const year = game?.currentYear ?? 1975;
   const crisis = Boolean(game?.activeCrisisName);
 
   useEffect(() => soundEngine.setMood(year, crisis), [year, crisis]);
   useEffect(() => {
     const press = (e: Event) => {
-      soundEngine.startMusic();
+      soundEngine.unlock();
       if ((e.target as Element).closest?.('button')) {
         soundEngine.play('tap');
         navigator.vibrate?.(12);
       }
     };
     const hide = () => soundEngine.setHidden(document.hidden);
+    const unlock = () => soundEngine.unlock();
     document.addEventListener('pointerdown', press);
+    document.addEventListener('click', unlock);
     document.addEventListener('visibilitychange', hide);
     return () => {
       document.removeEventListener('pointerdown', press);
+      document.removeEventListener('click', unlock);
       document.removeEventListener('visibilitychange', hide);
     };
   }, []);
-  const toggleSheet = (open: boolean) => {
-    soundEngine.play(open ? 'open' : 'close');
-    setSheetOpen(open);
-  };
 
   const eraTheme = getDecadeThemeForYear(game?.currentYear ?? 1975);
 
@@ -82,12 +89,21 @@ export function App() {
     setThemeMode(next);
   };
 
+  if (intro) {
+    const enter = (fresh: boolean) => {
+      soundEngine.unlock();
+      if (fresh) setShowCreator(true);
+      setIntro(false);
+    };
+    return <IntroScreen canContinue={Boolean(game)} onStart={() => enter(true)} onContinue={() => enter(false)} />;
+  }
+
   if (!game || showCreator) {
     return (
       <CharacterCreator
         onStarted={() => {
           setShowCreator(false);
-          setActiveTab('year');
+          setActiveTab('story');
         }}
       />
     );
@@ -102,14 +118,28 @@ export function App() {
     return <CharacterCreator onStarted={() => setShowCreator(false)} />;
   }
 
+  const tabs = ['story', 'actions', 'tree', 'profile'] as const;
   const openTab = (tab: MainTabId) => {
+    soundEngine.play('open');
     setActiveTab(tab);
-    toggleSheet(tab !== 'year');
+    if (tab === 'actions') setSub('harian');
+    if (tab === 'profile') setSub('ringkas');
   };
+  const pill = 'min-h-11 rounded-xl border-2 border-[var(--ink)] text-sm font-bold active:scale-95';
+  const subTabs = (items: string[][]) => (
+    <div className="grid shrink-0 grid-cols-3 gap-1 p-2">
+      {items.map(([id, name]) => (
+        <button key={id} type="button" onClick={() => setSub(id)}
+          className={`${pill} ${sub === id ? 'bg-[var(--riso-accent)] text-[var(--riso-accent-text)]' : ''}`}>{name}</button>
+      ))}
+    </div>
+  );
+  const notice = lastNotice && <p role="status" className="mx-2 shrink-0 rounded-lg border-2 border-[var(--ink)] p-2 text-xs font-bold">{lastNotice}</p>;
+  const page = (id: MainTabId) => ({ inert: activeTab !== id, className: 'flex h-full w-1/4 min-h-0 shrink-0 flex-col' });
 
   return (
-    <div data-era-theme={eraTheme.id} className="h-dvh w-screen overflow-hidden flex justify-center halftone-bg">
-      <div className="relative w-full max-w-[430px] h-full flex flex-col overflow-hidden bg-[var(--paper)]">
+    <div data-era-theme={eraTheme.id} className="h-dvh w-screen overflow-hidden flex justify-center">
+      <div className="relative w-full max-w-[430px] h-full flex flex-col overflow-hidden bg-[var(--paper)] text-[var(--ink)]">
         <header className="shrink-0 border-b-2 border-[var(--ink)] px-3 pb-1.5 pt-[max(0.4rem,env(safe-area-inset-top))] text-[var(--ink)]">
           <div className="flex items-center justify-between gap-2">
             <div className="min-w-0">
@@ -120,7 +150,7 @@ export function App() {
             </div>
             <button type="button" onClick={toggleMute} aria-label={audioMuted ? 'Aktifkan suara' : 'Bisukan suara'}
               className="h-10 w-10 shrink-0 rounded-xl border-2 border-[var(--ink)] active:scale-95">
-              {audioMuted ? '🔇' : '🔊'}
+              {audioMuted ? '🔇' : playing ? '🔊♪' : '🔈'}
             </button>
           </div>
           <div className="flex gap-1.5 overflow-x-auto pt-1">
@@ -133,52 +163,36 @@ export function App() {
           </div>
         </header>
 
-        <StoryStage game={game} focused={focused} uiMeta={uiMeta} onResolve={store.resolveActiveEvent}
-          onNextYear={() => store.advanceYear(1, true)}>
-          {({ label, disabled, onNext }) => (
-            <div className="shrink-0 grid grid-cols-[1fr_2fr] gap-2 px-3 pb-2">
-              <button type="button" onClick={() => toggleSheet(true)}
-                className="min-h-12 rounded-xl border-2 border-[var(--ink)] font-black text-[var(--ink)] active:scale-95">
-                Aksi
-              </button>
-              <button type="button" onClick={onNext} disabled={disabled}
-                className="min-h-12 rounded-xl border-2 border-[var(--ink)] bg-[var(--riso-accent)] font-black text-[var(--riso-accent-text)] active:scale-95 disabled:opacity-40">
-                {disabled ? 'Pilih dulu' : label}
-              </button>
-            </div>
-          )}
-        </StoryStage>
-
-        <BottomNav activeTab={activeTab} onChangeTab={openTab} />
-
-        {sheetOpen && (
-          <div role="dialog" aria-modal="true" aria-label="Aksi" className="absolute inset-0 z-40 flex flex-col justify-end bg-black/50">
-            <button type="button" aria-label="Tutup" className="flex-1" onClick={() => toggleSheet(false)} />
-            <div className="story-in max-h-[85%] flex flex-col rounded-t-2xl border-t-2 border-[var(--ink)] bg-[var(--paper)] text-[var(--ink)]">
-              <div className="grid grid-cols-5 gap-1 p-2 text-[11px] font-black">
-                {([['year', 'Harian'], ['career', 'Kerja'], ['family', 'Keluarga'], ['archive', 'Aset']] as const).map(([id, name]) => (
-                  <button key={id} type="button" onClick={() => setActiveTab(id)}
-                    className={`min-h-10 rounded-lg border-2 border-[var(--ink)] ${activeTab === id ? 'bg-[var(--riso-accent)] text-[var(--riso-accent-text)]' : ''}`}>
-                    {name}
-                  </button>
-                ))}
-                <button type="button" onClick={() => toggleSheet(false)} className="min-h-10">✕ Tutup</button>
-              </div>
-              <div className="min-h-0 overflow-y-auto px-3 pb-4">
-                {lastNotice && <p role="status" className="mb-2 rounded-lg border-2 border-[var(--ink)] p-2 text-xs font-bold">{lastNotice}</p>}
-                {activeTab === 'year' && (
-                  <div className="flex flex-col gap-2">
-                    {QUICK_ACTIONS.map((a) => (
-                      <button key={a.id} type="button" onClick={() => store.performQuickAction(focused.id, a.id)}
-                        className="min-h-11 rounded-xl border-2 border-[var(--ink)] text-sm font-bold active:scale-95">
-                        {a.label}
-                      </button>
-                    ))}
-                    <button type="button" onClick={() => setSaveDrawerOpen(true)} className="min-h-11 rounded-xl border-2 border-[var(--ink)] text-sm font-bold">Simpan / Muat</button>
-                    <button type="button" onClick={cycleTheme} className="min-h-11 rounded-xl border-2 border-[var(--ink)] text-sm font-bold">Tema: {themeMode}</button>
+        <div className="min-h-0 flex-1 overflow-hidden">
+          <div className="flex h-full w-[400%] transition-transform duration-300 motion-reduce:transition-none"
+            style={{ transform: `translateX(-${tabs.indexOf(activeTab) * 25}%)` }}>
+            <section {...page('story')}>
+              <StoryStage game={game} focused={focused} uiMeta={uiMeta} onResolve={store.resolveActiveEvent}
+                onNextYear={() => store.advanceYear(1, true)}>
+                {({ label, disabled, onNext }) => (
+                  <div className="shrink-0 px-3 pb-2">
+                    <button type="button" onClick={onNext} disabled={disabled}
+                      className="min-h-12 w-full rounded-xl border-2 border-[var(--ink)] bg-[var(--riso-accent)] font-black text-[var(--riso-accent-text)] active:scale-95 disabled:opacity-40">
+                      {disabled ? 'Pilih dulu' : label}
+                    </button>
                   </div>
                 )}
-          {activeTab === 'career' && (
+              </StoryStage>
+            </section>
+
+            <section {...page('actions')}>
+              {activeTab === 'actions' && (<>
+                {subTabs([['harian', 'Harian'], ['kerja', 'Belajar & Kerja'], ['relasi', 'Relasi']])}
+                {notice}
+                <div className="min-h-0 flex-1 overflow-y-auto px-3 pb-3">
+                  {sub === 'harian' && (
+                    <div className="grid grid-cols-2 gap-2">
+                      {QUICK_ACTIONS.map((a) => (
+                        <button key={a.id} type="button" onClick={() => store.performQuickAction(focused.id, a.id)} className={pill}>{a.label}</button>
+                      ))}
+                    </div>
+                  )}
+{sub === 'kerja' && (
             <TabCareer
               game={game}
               focused={focused}
@@ -196,8 +210,7 @@ export function App() {
               onRecruitCeo={store.recruitCeoToBusiness}
             />
           )}
-
-          {activeTab === 'family' && (
+{sub === 'relasi' && (
             <TabFamily
               game={game}
               focused={focused}
@@ -212,8 +225,29 @@ export function App() {
               onSaveWill={store.updateWill}
             />
           )}
+                </div>
+              </>)}
+            </section>
 
-          {activeTab === 'archive' && (
+            <section {...page('tree')}>
+              {activeTab === 'tree' && <FamilyTree game={game} focused={focused} onFocus={(id) => { store.focusCharacter(id); setActiveTab('story'); }} />}
+            </section>
+
+            <section {...page('profile')}>
+              {activeTab === 'profile' && (<>
+                {subTabs([['ringkas', 'Profil'], ['aset', 'Aset'], ['atur', 'Pengaturan']])}
+                {notice}
+                <div className="min-h-0 flex-1 overflow-y-auto px-3 pb-3">
+                  {sub === 'ringkas' && (
+                    <dl className="riso-card grid grid-cols-2 gap-1 rounded-xl p-3 text-sm">
+                      {[['Sehat', focused.stats.health], ['Bahagia', focused.stats.happiness], ['Cerdas', focused.stats.smarts], ['Reputasi', focused.stats.reputation],
+                        ['Stres', focused.stats.stress], ['Karier', focused.career?.title ?? '–'], ['Pola asuh', focused.parentingReceived],
+                        ['Sifat menonjol', Object.entries(focused.traits).sort((x, y) => y[1] - x[1]).slice(0, 3).map(([k]) => k).join(', ')]].map(([k, v]) => (
+                        <div key={k} className="contents"><dt className="font-black">{k}</dt><dd>{v}</dd></div>
+                      ))}
+                    </dl>
+                  )}
+{sub === 'aset' && (
             <TabArchive
               game={game}
               focused={focused}
@@ -229,16 +263,24 @@ export function App() {
               onOpenSaveDrawer={() => setSaveDrawerOpen(true)}
             />
           )}
-              </div>
-            </div>
+                  {sub === 'atur' && (
+                    <div className="flex flex-col gap-3">
+                      <label className="text-sm font-bold">Volume musik
+                        <input type="range" min="0" max="1" step="0.1" defaultValue={soundEngine.getVolume()}
+                          onChange={(e) => soundEngine.setVolume(Number(e.target.value))} className="block w-full" />
+                      </label>
+                      <button type="button" onClick={() => setSaveDrawerOpen(true)} className={pill}>Simpan / Muat</button>
+                      <button type="button" onClick={cycleTheme} className={pill}>Tema: {themeMode}</button>
+                    </div>
+                  )}
+                </div>
+              </>)}
+            </section>
           </div>
-        )}
+        </div>
 
-        <SaveDrawer
-          open={saveDrawerOpen}
-          onClose={() => setSaveDrawerOpen(false)}
-          onReturnToCreator={() => { setSheetOpen(false); setShowCreator(true); }}
-        />
+        <BottomNav activeTab={activeTab} onChangeTab={openTab} />
+        <SaveDrawer open={saveDrawerOpen} onClose={() => setSaveDrawerOpen(false)} onReturnToCreator={() => setShowCreator(true)} />
       </div>
     </div>
   );

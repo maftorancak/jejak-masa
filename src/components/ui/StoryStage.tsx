@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import type { Character, GameState } from '../../types/index.ts';
 import { getEventById, type GameUIMeta } from '../../store/uiHelpers.ts';
+import { EventIllustration } from './EventIllustration.tsx';
 import { buildYearCards } from '../../store/story.ts';
 import { formatPPUAsCurrency } from '../../engine/marketEngine.ts';
 import { soundEngine } from '../../utils/soundEngine.ts';
@@ -65,6 +66,8 @@ export function StoryStage({ game, focused, uiMeta, onResolve, onNextYear, child
           aria-live="polite"
           className={`riso-card story-in rounded-2xl p-4 flex-1 min-h-0 overflow-y-auto flex flex-col gap-3 text-[var(--ink)] ${card?.tone === 'big' ? 'story-glow' : ''}`}
         >
+          <EventIllustration key={choiceNow ? (event?.id ?? outcome?.eventId) : card?.title}
+            text={choiceNow ? `${event?.id ?? outcome?.eventId} ${event?.title ?? outcome?.title} ${event?.prompt ?? ''}` : `${card?.title} ${card?.text.split('Kabar')[0]}`} />
           <h2 className="font-editorial text-xl font-black leading-tight">{choiceNow ? (event?.title ?? outcome?.title) : card?.title}</h2>
           <p className="text-sm leading-relaxed">
             {card ? card.text : event ? event.prompt : `Kamu menahan napas sejenak. ${outcome?.outcomeText}`}

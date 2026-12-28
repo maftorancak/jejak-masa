@@ -14,41 +14,94 @@ export type SoundCue =
   | 'decade';
 
 const MUTE_KEY = 'jejak_masa_audio_muted';
+const VOLUME_KEY = 'jejak_masa_music_volume';
+
+function readVolume(): number {
+  try {
+    const v = Number(window.localStorage.getItem(VOLUME_KEY) ?? 0.8);
+    return Number.isFinite(v) ? Math.min(1, Math.max(0, v)) : 0.8;
+  } catch {
+    return 0.8;
+  }
+}
 
 class SoundEngine {
   private ctx: AudioContext | null = null;
   private muted = false;
   private music: ReturnType<typeof setInterval> | null = null;
-  private root = 220;
+  private root = 262;
   private beat = 0;
+  private bus: GainNode | null = null;
+  private volume = readVolume();
 
-  /** Musik ambient prosedural: nada dasar mengikuti era, lebih rendah saat krisis. */
+  /** Nada dasar mengikuti era; sedikit turun saat krisis (tetap terdengar di speaker HP). */
   public setMood(year: number, crisis: boolean): void {
-    const era = year < 1980 ? 196 : year < 2000 ? 220 : year < 2027 ? 247 : 277;
-    this.root = crisis ? era * 0.75 : era;
+    const era = year < 1980 ? 262 : year < 2000 ? 294 : year < 2027 ? 330 : 349;
+    this.root = crisis ? era * 0.85 : era;
   }
 
+  public unlock(): void {
+    const ctx = this.getContext();
+    if (ctx?.state === 'suspended') void ctx.resume().catch(() => {});
+    this.startMusic();
+  }
+
+  public isPlaying(): boolean {
+    return !this.muted && this.volume > 0 && this.music !== null && this.ctx?.state === 'running';
+  }
+
+  public getVolume(): number {
+    return this.volume;
+  }
+
+  public setVolume(v: number): void {
+    this.volume = v;
+    if (this.bus) this.bus.gain.value = v;
+    try {
+      window.localStorage.setItem(VOLUME_KEY, String(v));
+    } catch {
+      // abaikan
+    }
+  }
+
+  private pluck(freq: number, at: number, peak: number, length: number, type: OscillatorType = 'sine'): void {
+    if (!this.ctx || !this.bus) return;
+    const osc = this.ctx.createOscillator();
+    const gain = this.ctx.createGain();
+    osc.type = type;
+    osc.frequency.value = freq;
+    gain.gain.setValueAtTime(0.0001, at);
+    gain.gain.linearRampToValueAtTime(peak, at + 0.03);
+    gain.gain.exponentialRampToValueAtTime(0.0001, at + length);
+    osc.connect(gain).connect(this.bus);
+    osc.start(at);
+    osc.stop(at + length);
+  }
+
+  /** Loop kalimba + pad bertangga nada pentatonis. */
   public startMusic(): void {
     if (this.music || this.muted) return;
     const step = () => {
       const ctx = this.getContext();
-      if (!ctx) return;
-      const ratio = [1, 1.25, 1.5, 1.125][this.beat++ % 4];
-      for (const mult of [0.5, 1]) {
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        const now = ctx.currentTime;
-        osc.frequency.value = this.root * ratio * mult;
-        gain.gain.setValueAtTime(0.0001, now);
-        gain.gain.linearRampToValueAtTime(0.016, now + 1.5);
-        gain.gain.linearRampToValueAtTime(0.0001, now + 4);
-        osc.connect(gain).connect(ctx.destination);
-        osc.start(now);
-        osc.stop(now + 4);
+      if (!ctx || ctx.state !== 'running') return;
+      if (!this.bus) {
+        this.bus = ctx.createGain();
+        this.bus.gain.value = this.volume;
+        this.bus.connect(ctx.destination);
       }
+      const scale = [0, 2, 4, 7, 9, 12, 14];
+      const phrase = [[0, 2, 3, 2], [4, 3, 2, 1], [2, 3, 5, 4], [3, 1, 2, 0]][this.beat++ % 4];
+      const t = ctx.currentTime + 0.05;
+      phrase.forEach((n, i) => {
+        const f = this.root * 2 ** (scale[n] / 12);
+        this.pluck(f, t + i * 0.8, 0.22, 1.6);
+        this.pluck(f * 3, t + i * 0.8, 0.03, 0.35);
+      });
+      this.pluck(this.root, t, 0.09, 3.4, 'triangle');
+      this.pluck(this.root * 1.5, t, 0.05, 3.4, 'triangle');
     };
+    this.music = setInterval(step, 3200);
     step();
-    this.music = setInterval(step, 3500);
   }
 
   private stopMusic(): void {

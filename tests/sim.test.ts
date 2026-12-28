@@ -152,3 +152,19 @@ describe('mulai dari bayi', () => {
     }
   });
 });
+
+describe('silsilah', () => {
+  it('bayi punya orang tua; anak terhubung ke orang tua', async () => {
+    const { getAncestors } = await import('../src/store/ancestors.ts');
+    start(12);
+    const founder = game().characters[game().dynasty.focusedCharacterId];
+    const family = getAncestors(founder);
+    expect(family.slice(0, 2).map((a) => a.role)).toEqual(['Ayah', 'Ibu']);
+    expect(getAncestors(founder).map((a) => a.name)).toEqual(family.map((a) => a.name));
+    store.getState().haveOrAdoptChild(founder.id, 'bio');
+    const parent = game().characters[founder.id];
+    const child = game().characters[parent.childrenIds[0]];
+    expect(child.parentIds).toContain(founder.id);
+    expect(getAncestors(child)).toEqual([]);
+  });
+});

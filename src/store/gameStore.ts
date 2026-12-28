@@ -1501,7 +1501,7 @@ export const useGameStore = create<GameStore>((set, get) => ({
       underworld: { isActive: false, mode: 'secret', heatLevel: 0, exposureRiskAnnual: 0, launderedPPU: 0, dirtyCashPPU: 0, yearsActive: 0, exitStrategyProgress: 0, isInPrison: false, prisonYearsRemaining: 0, hasCriminalRecord: false },
       parentIds: partner ? [parent.id, partner.id] : [parent.id],
       childrenIds: [],
-      relationships: [{ targetCharacterId: parent.id, role: 'parent', closeness: 90, trust: 90, sinceYear: current.currentYear }],
+      relationships: [parent, ...(partner ? [partner] : [])].map((p) => ({ targetCharacterId: p.id, role: 'parent' as const, closeness: 90, trust: 90, sinceYear: current.currentYear })),
       polyHarmony: { harmonyScore: 100, isActive: false, partnerCount: 0, arrangement: 'together' },
       will: { lastUpdatedYear: current.currentYear, allocations: [], charityDonationPct: 0, notes: '' },
       memoryFlagIds: [],

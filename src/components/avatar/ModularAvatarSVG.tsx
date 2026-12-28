@@ -687,7 +687,7 @@ export function ModularAvatarSVG({
     },
   );
 
-  const ink = dna.palette.inkHex;
+  const ink = '#3A2D28';
   const sig1 = dna.palette.primaryHex;
   const sig2 = dna.palette.secondaryHex;
   const paper = dna.palette.paperHex;
@@ -906,10 +906,10 @@ export function ModularAvatarSVG({
             )}
 
             {/* Blush */}
-            {expression.showBlush && (
+            {(expression.showBlush || age < 60) && (
               <>
-                <ellipse cx="58" cy="87" rx="7" ry="4" fill={skin.blush} opacity="0.55" />
-                <ellipse cx="102" cy="87" rx="7" ry="4" fill={skin.blush} opacity="0.55" />
+                <ellipse cx="58" cy="87" rx="7" ry="4" fill={skin.blush} opacity="0.75" />
+                <ellipse cx="102" cy="87" rx="7" ry="4" fill={skin.blush} opacity="0.75" />
               </>
             )}
 
