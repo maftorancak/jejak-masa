@@ -1,3 +1,6 @@
+import { ModularAvatarSVG } from '../avatar/ModularAvatarSVG.tsx';
+import { relationCard } from '../../store/relations.ts';
+import { rp } from '../../store/rp.ts';
 import { doTask, pendingRequired, tasksFor } from '../../store/extras.ts';
 import { needsKtp } from '../../store/ktp.ts';
 import { useGameStore } from '../../store/gameStore.ts';
@@ -39,6 +42,13 @@ export function StoryStage({ game, focused, uiMeta, onResolve, onNextYear, child
   // Satu task wajib per giliran, tampil di panggung tengah setelah cerita selesai.
   const mustId = game.dynasty.activeCharacterIds.find((id) => pendingRequired({ ...game, dynasty: { ...game.dynasty, activeCharacterIds: [id] } }, uiMeta).length);
   const must = mustId ? game.characters[mustId] : undefined;
+  const seen = (key: string) => Boolean(must && uiMeta.quickActionsUsed[must.id]?.includes(key));
+  const mark = (key: string) => {
+    const { uiMeta: m } = useGameStore.getState();
+    useGameStore.setState({ uiMeta: { ...m, quickActionsUsed: { ...m.quickActionsUsed, [must!.id]: [...(m.quickActionsUsed[must!.id] ?? []), key] } } });
+  };
+  const pathNow = Boolean(must && needsPath(must) && !seen('path:tunda'));
+  const rel = must && !needsKtp(must) && !pathNow && !seen('rel:done') ? relationCard(must, game) : null;
   const total = cards.length + (hasChoice ? 1 : 0) + (must ? 1 : 0);
   const i = Math.min(step, total - 1);
   // Urutan: pembuka → pilihan/hasil → kejadian lain
@@ -80,7 +90,15 @@ export function StoryStage({ game, focused, uiMeta, onResolve, onNextYear, child
         {showMust && must ? (
           <article className="story-in mt-3 flex flex-col gap-3 rounded-2xl border border-[var(--warm-border)] bg-[var(--surface)] p-4">
             <StoryArt c={must} year={game.currentYear} />
-            {needsKtp(must) || !needsPath(must) ? (<>
+            {rel ? (<>
+              <div className="flex items-center gap-3">
+                <ModularAvatarSVG dna={rel.dna} age={rel.age} currentYear={game.currentYear} size={64} />
+                <h2 className="font-editorial text-xl font-black leading-tight">{rel.title}</h2>
+              </div>
+              <p className="text-[15px] leading-relaxed">{rel.text}</p>
+              {rel.options.map((o) => <button key={o.label} type="button" className={BTN} onClick={() => { mark('rel:done'); o.run(); }}>{o.label}</button>)}
+              <button type="button" className={BTN} onClick={() => mark('rel:done')}>Nanti dulu (Gratis)</button>
+            </>) : needsKtp(must) || !pathNow ? (<>
               <h2 className="font-editorial text-xl font-black leading-tight">Tugas wajib {must.firstName}</h2>
               <p className="text-[15px] leading-relaxed">Sebab: tahun belum bisa ditutup. Akibat: selesai sekarang, kinerja atau nilaimu naik.</p>
               <button type="button" className={BTN} onClick={() => (needsKtp(must) ? useGameStore.getState().urusKtp(must.id) : doTask(must.id, tasksFor(must)[0]))}>
@@ -110,7 +128,7 @@ export function StoryStage({ game, focused, uiMeta, onResolve, onNextYear, child
           )}
           <h2 className="font-editorial text-xl font-black leading-tight">{choiceNow ? (event?.title ?? localizeText(outcome?.title ?? '', focused)) : card?.title}</h2>
           <p className="text-[15px] leading-relaxed">
-            {card ? card.text : event ? event.prompt : `Kamu menahan napas sejenak. ${outcome?.outcomeText}`}
+            {card ? rp(card.text) : event ? event.prompt : `Kamu menahan napas sejenak. ${outcome?.outcomeText}`}
           </p>
           {choiceNow && event && (
             <div className="flex flex-col gap-2">

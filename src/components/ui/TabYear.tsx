@@ -1,3 +1,4 @@
+import { rp } from '../../store/rp.ts';
 import type { Character, GameState } from '../../types/index.ts';
 import { getNewsForYear } from '../../data/index.ts';
 import { getEventById, QUICK_ACTIONS, type GameUIMeta } from '../../store/uiHelpers.ts';
@@ -327,7 +328,7 @@ export function TabYear({
                 <div className="text-[11px] font-black text-[var(--ink)] leading-tight">
                   {done ? '✓ ' : ''}{a.label}
                 </div>
-                <div className="text-[9.5px] font-bold text-[var(--ink-muted)] mt-0.5">{a.hint}</div>
+                <div className="text-[9.5px] font-bold text-[var(--ink-muted)] mt-0.5">{rp(a.hint ?? '')}</div>
               </button>
             );
           })}

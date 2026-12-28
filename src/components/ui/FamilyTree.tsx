@@ -40,7 +40,8 @@ export function FamilyTree({ game, focused, onFocus }: { game: GameState; focuse
               {row.map((n) => (
                 <button key={n.id} type="button" onClick={() => setPicked(n)}
                   className={`riso-card flex w-[92px] flex-col items-center rounded-xl p-1 text-[10px] leading-tight ${n.id === focused.id ? 'ring-4 ring-[var(--riso-accent)]' : ''}`}>
-                  <ModularAvatarSVG dna={n.dna} age={(n.deathYear ?? game.currentYear) - n.birthYear} currentYear={game.currentYear} size={52} />
+                  <span className={n.deathYear ? 'relative opacity-70 grayscale' : 'relative'}><ModularAvatarSVG dna={n.dna} age={(n.deathYear ?? game.currentYear) - n.birthYear} currentYear={game.currentYear} size={52} /></span>
+                  {n.deathYear ? <svg viewBox="0 0 24 24" width="18" height="18" role="img" aria-label="Wafat" stroke="#3A2D28" strokeWidth="1.8"><path d="M5 21V10a7 7 0 0114 0v11z" fill="#F4F1E8" /><path d="M12 8v8M9 11h6M3 21h18" fill="none" /></svg> : null}
                   <b className="w-full truncate">{n.name}</b>
                   <span className="text-[var(--ink-muted)]">{n.role}</span>
                   <span>{n.deathYear ? `${n.birthYear}–${n.deathYear}` : `${game.currentYear - n.birthYear} th`}</span>

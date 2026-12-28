@@ -1,3 +1,4 @@
+import { rp } from '../../store/rp.ts';
 import { useGameStore } from '../../store/gameStore.ts';
 import { useState } from 'react';
 import type { Character, EducationLevel, GameState, UnderworldVisibilityMode } from '../../types/index.ts';
@@ -162,7 +163,7 @@ export function TabCareer({
               <div className="mt-2 rounded-xl border-2 border-[var(--riso-danger)] bg-[#FEE2E2]/45 dark:bg-[#451414]/45 p-3 space-y-2">
                 <div className="flex items-center justify-between text-xs font-black text-[var(--ink)]">
                   <span>Dunia Bawah (Heat: {focused.underworld.heatLevel}/100)</span>
-                  <span>Kotor: {focused.underworld.dirtyCashPPU.toFixed(1)} PPU</span>
+                  <span>Kotor: {rp(`${focused.underworld.dirtyCashPPU.toFixed(1)} PPU`)}</span>
                 </div>
                 <div className="h-2 rounded-full border border-[var(--ink)] bg-[var(--paper)] overflow-hidden">
                   <div className="h-full bg-[var(--riso-danger)]" style={{ width: `${focused.underworld.heatLevel}%` }} />

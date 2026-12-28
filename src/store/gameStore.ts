@@ -1,3 +1,4 @@
+import { autoPromote } from '../engine/promotion.ts';
 import { lifeMoments, snapshotOf, type Moment } from '../engine/lifecycle.ts';
 import { applyYearlyMoney } from '../engine/activities.ts';
 import { pendingRequired } from './extras.ts';
@@ -332,7 +333,9 @@ export const useGameStore = create<GameStore>((set, get) => ({
     for (const id of after.dynasty.activeCharacterIds) {
       if (!updated[id]) continue;
       const result = lifeMoments(updated[id], game.lifeSnapshots?.[id] ?? (game.characters[id] && snapshotOf(game.characters[id])));
-      updated[id] = result.character;
+      const promo = autoPromote(result.character);
+      updated[id] = promo.character;
+      if (promo.title) moments.push({ ...result.moments[0], id: `promo-${id}-${after.currentYear}`, characterId: id, title: 'Promosi Jabatan', text: `Lima tahun kerjamu dinilai. ${result.character.firstName} kini ${promo.title}.`, tone: 'good' } as Moment);
       moments.push(...result.moments);
     }
     const lifeSnapshots = Object.fromEntries(after.dynasty.activeCharacterIds.filter((id) => updated[id]).map((id) => [id, snapshotOf(updated[id])]));
@@ -717,7 +720,7 @@ export const useGameStore = create<GameStore>((set, get) => ({
       set({ lastNotice: `${def.label} sudah dilakukan tahun ini.` });
       return;
     }
-    if (used.length >= ACTIONS_PER_YEAR) {
+    if (used.filter((k) => !k.includes(':')).length >= ACTIONS_PER_YEAR) {
       set({ lastNotice: 'Kuota aksi tahun ini sudah habis.' });
       return;
     }
@@ -1033,7 +1036,7 @@ export const useGameStore = create<GameStore>((set, get) => ({
     if (!char || !char.career || char.career.isRetired) return;
     const def = CAREER_CATALOG.find((c) => c.id === char.career?.careerId);
     const nextPerf = clamp(char.career.performance + 14, 0, 100);
-    const canPromote = char.career.level < 5 && nextPerf >= 78 && def;
+    const canPromote = false as boolean;
     const nextLevel = (canPromote ? char.career.level + 1 : char.career.level) as 1 | 2 | 3 | 4 | 5;
     const lvDef = def?.levels.find((l) => l.level === nextLevel);
     const salary = canPromote && lvDef ? lvDef.salaryPPU : char.career.annualSalaryPPU;

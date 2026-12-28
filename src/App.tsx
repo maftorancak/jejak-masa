@@ -1,3 +1,4 @@
+import { rp } from './store/rp.ts';
 import { RelationList, TaskList } from './components/ui/Extras.tsx';
 import { useEffect, useState } from 'react';
 import { useGameStore } from './store/gameStore.ts';
@@ -178,7 +179,7 @@ export function App() {
       🪪 Urus KTP
     </button>
   );
-  const notice = lastNotice && <p role="status" className="mx-2 shrink-0 rounded-lg border-2 border-[var(--ink)] p-2 text-xs font-bold">{lastNotice}</p>;
+  const notice = lastNotice && <p role="status" className="mx-2 shrink-0 rounded-lg border-2 border-[var(--ink)] p-2 text-xs font-bold">{rp(lastNotice ?? '')}</p>;
   const page = (id: MainTabId) => ({ inert: activeTab !== id, className: 'flex h-full w-1/5 min-h-0 shrink-0 flex-col' });
 
   return (
@@ -216,9 +217,12 @@ export function App() {
                   {sub === 'harian' && ktpButton}
                   {sub === 'harian' && (
                     <div className="grid grid-cols-2 gap-2">
-                      <p className="col-span-2 text-xs font-black">Sisa Aksi Tahun Ini: {Math.max(0, ACTIONS_PER_YEAR - (store.uiMeta.quickActionsUsed[focused.id]?.length ?? 0))}/{ACTIONS_PER_YEAR}</p>
+                      {(store.uiMeta.quickActionsUsed[focused.id] ?? []).filter((k) => !k.includes(':')).length >= ACTIONS_PER_YEAR && (
+                        <p role="alert" className="col-span-2 rounded-xl border-2 border-[#3A2D28] bg-[#C95B42] p-3 text-sm font-black text-white">⚠ Poin Aksi Tahun Ini Habis (0/{ACTIONS_PER_YEAR}). Lanjut ke tahun berikutnya di tab Cerita.</p>
+                      )}
+                      <p className="col-span-2 text-xs font-black">Sisa Aksi Tahun Ini: {Math.max(0, ACTIONS_PER_YEAR - (store.uiMeta.quickActionsUsed[focused.id]?.filter((k) => !k.includes(':')).length ?? 0))}/{ACTIONS_PER_YEAR}</p>
                       {QUICK_ACTIONS.filter((a) => focused.age >= a.minAge).map((a) => (
-                        <button key={a.id} type="button" onClick={() => store.performQuickAction(focused.id, a.id)} className={pill}>{a.label}<small className="block opacity-70">{a.hint}</small></button>
+                        <button key={a.id} type="button" onClick={() => store.performQuickAction(focused.id, a.id)} className={pill}>{a.label}<small className="block opacity-70">{rp(a.hint ?? '')}</small></button>
                       ))}
                     </div>
                   )}

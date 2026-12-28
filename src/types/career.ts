@@ -60,6 +60,7 @@ export interface CareerState {
   /** Level 1..5 sesuai GDD. */
   level: 1 | 2 | 3 | 4 | 5;
   yearsInCareer: number;
+  yearsInCurrentRank?: number;
   annualSalaryPPU: number;
   performance: number; // 0..100
   stress: number;      // 0..100

@@ -1,3 +1,4 @@
+import { relationCard } from './relations.ts';
 import { needsPath } from './path.ts';
 import type { Character, GameState } from '../types/index.ts';
 import { flushSave, useGameStore } from './gameStore.ts';
@@ -28,6 +29,7 @@ export function pendingRequired(game: GameState, meta: GameUIMeta): string[] {
     const list: string[] = [];
     if (needsKtp(c)) list.push(`${c.firstName}: Urus KTP`);
     if (needsPath(c) && !meta.quickActionsUsed[id]?.includes('path:tunda')) list.push(`${c.firstName}: Pilih jalan hidup`);
+    if (!meta.quickActionsUsed[id]?.includes('rel:done') && relationCard(c, game)) list.push(`${c.firstName}: Kabar hati dan keluarga`);
     const task = tasksFor(c)[0];
     if (task && !meta.quickActionsUsed[id]?.includes(`task:${task}`)) list.push(`${c.firstName}: ${task} (tab Karir)`);
     return list;

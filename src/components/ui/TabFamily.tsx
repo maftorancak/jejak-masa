@@ -1,3 +1,4 @@
+import { rp } from '../../store/rp.ts';
 import { useMemo, useState } from 'react';
 import type { Character, GameState, RelationshipLink, WillDocument } from '../../types/index.ts';
 import { formatPPUAsCurrency } from '../../engine/index.ts';
@@ -373,10 +374,10 @@ export function TabFamily({
                     onChange={(e) => setReceptionScale(e.target.value as NonNullable<MarryOptions['receptionScale']>)}
                     className="h-9 rounded-lg border-2 border-[var(--ink)] bg-[var(--paper)] px-2 font-black"
                   >
-                    <option value="intimate">Resepsi Intim (2 PPU)</option>
-                    <option value="modest">Sederhana (8 PPU)</option>
-                    <option value="grand">Mewah (18 PPU)</option>
-                    <option value="royal">Kerajaan (35 PPU)</option>
+                    <option value="intimate">Resepsi Intim ({rp('2 PPU')})</option>
+                    <option value="modest">Sederhana ({rp('8 PPU')})</option>
+                    <option value="grand">Mewah ({rp('18 PPU')})</option>
+                    <option value="royal">Kerajaan ({rp('35 PPU')})</option>
                   </select>
                   <label className="flex items-center gap-1">
                     <input type="checkbox" checked={sharedSurname} onChange={(e) => setSharedSurname(e.target.checked)} className="w-4 h-4 accent-[var(--riso-secondary)]" />
