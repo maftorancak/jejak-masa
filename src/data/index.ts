@@ -170,6 +170,7 @@ export interface EventFlagSpawn {
 }
 
 export interface BranchedEventEffects {
+  grantKtp?: boolean;
   cashDeltaPPU?: number;
   dirtyCashDeltaPPU?: number;
   familyTreasuryDeltaPPU?: number;

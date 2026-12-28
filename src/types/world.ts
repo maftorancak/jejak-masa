@@ -1,6 +1,6 @@
 export type CountryCode = 'ID' | 'US' | 'DE' | 'USSR' | 'BR';
 
-export type IndonesianRegion = 'jawa' | 'bali';
+export type IndonesianRegion = 'jawa' | 'sunda' | 'bali' | 'papua';
 
 export type Difficulty = 'easy' | 'normal' | 'harsh';
 

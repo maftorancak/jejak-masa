@@ -8,6 +8,7 @@ import type {
   SexualOrientation,
 } from '../../types/index.ts';
 import { generateUniqueAvatarDNA } from '../../engine/index.ts';
+import { REGION_IDS, REGIONS } from '../../data/regions.ts';
 import { useGameStore, type SaveSlotIndex } from '../../store/gameStore.ts';
 import { ModularAvatarSVG } from '../avatar/index.ts';
 import { StampOverlay } from '../illustrations/index.ts';
@@ -17,50 +18,55 @@ export interface CharacterCreatorProps {
   onStarted: () => void;
 }
 
-const REGION_OPTIONS: Array<{ id: string; label: string; country: CountryCode; region?: IndonesianRegion }> = [
-  { id: 'ID_jawa', label: 'Indonesia — Jawa', country: 'ID', region: 'jawa' },
-  { id: 'ID_bali', label: 'Indonesia — Bali', country: 'ID', region: 'bali' },
-  { id: 'US', label: 'Amerika Serikat', country: 'US' },
-  { id: 'DE', label: 'Jerman', country: 'DE' },
-  { id: 'USSR', label: 'Uni Soviet / Rusia', country: 'USSR' },
-  { id: 'BR', label: 'Brasil', country: 'BR' },
+const ABROAD: Array<{ id: CountryCode; label: string }> = [
+  { id: 'US', label: 'Amerika Serikat' },
+  { id: 'DE', label: 'Jerman' },
+  { id: 'USSR', label: 'Uni Soviet / Rusia' },
+  { id: 'BR', label: 'Brasil' },
 ];
 
 export function CharacterCreator({ onStarted }: CharacterCreatorProps) {
   const { startNewGame, slots, loadFromSlot, activeSlot, setActiveSlot, audioMuted, toggleMute } = useGameStore();
-  const [firstName, setFirstName] = useState('Raka');
-  const [lastName, setLastName] = useState('Pratama');
+  const [typedFirst, setFirstName] = useState<string | null>(null);
+  const [typedLast, setLastName] = useState<string | null>(null);
   const [gender, setGender] = useState<Gender>('male');
   const [orientation, setOrientation] = useState<SexualOrientation>('heterosexual');
   const [birthYear, setBirthYear] = useState(1975);
-  const [regionKey, setRegionKey] = useState('ID_jawa');
+  const [country, setCountry] = useState<CountryCode>('ID');
+  const [region, setRegion] = useState<IndonesianRegion>('jawa');
+  const [city, setCity] = useState(REGIONS.jawa.cities[0]);
   const [difficulty, setDifficulty] = useState<Difficulty>('normal');
   const [historyMode, setHistoryMode] = useState<HistoryMode>('historical_realistic');
   const [seedOffset, setSeedOffset] = useState(42);
 
-  const selectedLoc = REGION_OPTIONS.find((r) => r.id === regionKey) ?? REGION_OPTIONS[0];
+  const profile = REGIONS[region];
+  const pickName = (pool: string[]) => pool[seedOffset % pool.length];
+  // Nama mengikuti wilayah selama pemain belum mengetik sendiri.
+  const firstName = typedFirst ?? (country === 'ID' ? pickName(gender === 'female' ? profile.female : profile.male) : 'Alex');
+  const lastName = typedLast ?? (country === 'ID' ? pickName(profile.family) : 'Miller');
   const decade = getDecadeThemeForYear(birthYear);
 
   const previewDna = useMemo(() => {
     return generateUniqueAvatarDNA({
       baseSeed: birthYear * 97 + seedOffset * 131 + (gender === 'female' ? 17 : gender === 'nonbinary' ? 31 : 7),
       birthYear,
-      country: selectedLoc.country,
+      country,
       gender,
       generation: 1,
       usedDnaHashes: new Set<string>(),
     });
-  }, [birthYear, seedOffset, selectedLoc.country, gender]);
+  }, [birthYear, seedOffset, country, gender]);
 
   const handleStart = () => {
     startNewGame(
       {
-        firstName: firstName.trim() || 'Raka',
-        lastName: lastName.trim() || 'Pratama',
+        firstName: firstName.trim(),
+        lastName: lastName.trim(),
         gender,
         orientation,
-        country: selectedLoc.country,
-        region: selectedLoc.region,
+        country,
+        region: country === 'ID' ? region : undefined,
+        originCity: country === 'ID' ? city : undefined,
         difficulty,
         historyMode,
         startYear: birthYear,
@@ -112,7 +118,7 @@ export function CharacterCreator({ onStarted }: CharacterCreatorProps) {
             <div className="flex-1 min-w-0 space-y-1.5">
               <StampOverlay label={decade.label.toUpperCase()} tone="teal" rotateDeg={-4} />
               <p className="text-xs font-bold text-[var(--ink)] leading-snug">
-                {firstName || 'Raka'} {lastName || 'Pratama'} · {birthYear}
+                {firstName} {lastName} · {birthYear}{country === 'ID' ? ` · ${city}` : ''}
               </p>
               <button
                 type="button"
@@ -227,18 +233,38 @@ export function CharacterCreator({ onStarted }: CharacterCreatorProps) {
             </div>
           </label>
 
-          <label className="block">
-            <span className="text-[10.5px] font-black uppercase text-[var(--ink-muted)]">Wilayah Asal</span>
-            <select
-              value={regionKey}
-              onChange={(e) => setRegionKey(e.target.value)}
-              className="mt-1 w-full h-11 rounded-xl border-2 border-[var(--ink)] bg-[var(--paper)] px-2.5 text-sm font-bold text-[var(--ink)]"
-            >
-              {REGION_OPTIONS.map((r) => (
-                <option key={r.id} value={r.id}>{r.label}</option>
-              ))}
+          <div>
+            <span className="text-[10.5px] font-black uppercase text-[var(--ink-muted)]">Latar Wilayah</span>
+            <div className="mt-1 grid grid-cols-2 gap-1.5">
+              {REGION_IDS.map((id) => {
+                const on = country === 'ID' && region === id;
+                return (
+                  <button key={id} type="button" aria-pressed={on}
+                    onClick={() => { setCountry('ID'); setRegion(id); setCity(REGIONS[id].cities[0]); }}
+                    className={`rounded-xl border-2 border-[var(--ink)] p-2 text-left ${on ? 'bg-[var(--riso-secondary)] text-[var(--riso-secondary-text)]' : 'bg-[var(--paper)]'}`}>
+                    <span className="block text-xs font-black">{REGIONS[id].label}</span>
+                    <span className="block text-[10px] leading-snug">{REGIONS[id].blurb}</span>
+                  </button>
+                );
+              })}
+            </div>
+            {country === 'ID' && (
+              <div className="mt-1.5 flex flex-wrap gap-1">
+                {profile.cities.map((c) => (
+                  <button key={c} type="button" aria-pressed={city === c} onClick={() => setCity(c)}
+                    className={`min-h-9 rounded-full border-2 border-[var(--ink)] px-3 text-[11px] font-black ${city === c ? 'bg-[var(--ink)] text-[var(--paper)]' : 'bg-[var(--paper)]'}`}>
+                    {c}
+                  </button>
+                ))}
+              </div>
+            )}
+            <select aria-label="Luar negeri" value={country === 'ID' ? '' : country}
+              onChange={(e) => setCountry((e.target.value || 'ID') as CountryCode)}
+              className="mt-1.5 h-10 w-full rounded-xl border-2 border-[var(--ink)] bg-[var(--paper)] px-2.5 text-xs font-bold text-[var(--ink)]">
+              <option value="">Indonesia (pilih wilayah di atas)</option>
+              {ABROAD.map((r) => <option key={r.id} value={r.id}>Luar negeri: {r.label}</option>)}
             </select>
-          </label>
+          </div>
 
           <div>
             <span className="text-[10.5px] font-black uppercase text-[var(--ink-muted)]">Tingkat Kesulitan</span>

@@ -38,6 +38,7 @@ import {
   PARENTING_DRIFT,
   summarizeTraitsAt18,
 } from './traits.ts';
+import { REGIONS } from '../data/regions.ts';
 
 const MAX_LOG_ENTRIES = 160;
 
@@ -67,6 +68,14 @@ export function createInitialGameState(config: NewGameConfig): GameState {
   const parentingReceived = rng.pick(parentingStyles);
   const founderId = rng.id('char');
 
+  // RNG terpisah agar urutan acak pembuatan karakter tidak bergeser.
+  const originRegion = config.country === 'ID' ? (config.region ?? 'jawa') : undefined;
+  const originRng = new DeterministicRNG(worldSeed, 9001);
+  const profile = originRegion ? REGIONS[originRegion] : undefined;
+  const originCity = profile ? (config.originCity ?? originRng.pick(profile.cities)) : undefined;
+  const fallbackFirst = profile ? originRng.pick(config.gender === 'female' ? profile.female : profile.male) : 'Raka';
+  const fallbackLast = profile ? originRng.pick(profile.family) : 'Pratama';
+
   const startingCashPPU = roundTo(
     config.startingCashPPU ?? (config.difficulty === 'easy' ? 40 : config.difficulty === 'harsh' ? 8 : 18),
     2,
@@ -75,12 +84,15 @@ export function createInitialGameState(config: NewGameConfig): GameState {
 
   const founder: Character = {
     id: founderId,
-    firstName: config.firstName.trim() || 'Raka',
-    lastName: config.lastName.trim() || 'Pratama',
+    firstName: config.firstName.trim() || fallbackFirst,
+    lastName: config.lastName.trim() || fallbackLast,
     gender: config.gender,
     orientation: config.orientation,
     country: config.country,
-    region: config.country === 'ID' ? (config.region ?? 'jawa') : undefined,
+    region: originRegion,
+    originRegion,
+    originCity,
+    hasKtp: false,
     birthYear,
     isAlive: true,
     age: startingAge,
@@ -167,7 +179,7 @@ export function createInitialGameState(config: NewGameConfig): GameState {
       notes: 'Surat wasiat awal dinasti.',
     },
     memoryFlagIds: [],
-    milestones: [`Lahir pada tahun ${birthYear} sebagai pendiri dinasti ${config.lastName || 'Pratama'}.`],
+    milestones: [`Lahir pada tahun ${birthYear} sebagai pendiri dinasti ${config.lastName.trim() || fallbackLast}.`],
     isPromotedSpouse: false,
     personalLifeExpectancyBonus: 0,
   };
@@ -234,7 +246,7 @@ export function createInitialGameState(config: NewGameConfig): GameState {
         category: 'dynasty',
         severity: 'milestone',
         title: `Dinasti ${founder.lastName} Dimulai`,
-        detail: `${founder.firstName} memulai perjalanan hidup di ${config.country}${founder.region ? ` (${founder.region})` : ''} pada tahun ${startYear}.`,
+        detail: `${founder.firstName} memulai perjalanan hidup di ${originCity ?? config.country} pada tahun ${startYear}.`,
       },
     ],
     lastIntegrityReport: null,

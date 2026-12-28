@@ -4,7 +4,8 @@ import {
   type GameState,
   type IntegrityReport,
 } from '../types/index.ts';
-import { clamp, roundTo } from './rng.ts';
+import { clamp, hashString, roundTo } from './rng.ts';
+import { REGIONS } from '../data/regions.ts';
 import { normalizeTraitPairs } from './traits.ts';
 import { normalizeWillDocument } from './dynastyEngine.ts';
 
@@ -96,6 +97,16 @@ export function validateAndRepairGameState(state: GameState): {
     if (char.isAlive && char.age !== expectedAge) {
       char = { ...char, age: expectedAge };
       fixesApplied.push(`Menyelaraskan usia ${char.firstName} ke ${expectedAge}.`);
+    }
+
+    // 6b) Migrasi save lama: latar wilayah & KTP
+    if (char.hasKtp === undefined) {
+      char = { ...char, hasKtp: char.age >= 17 && char.holdings.length > 0 };
+    }
+    if (char.country === 'ID' && (!char.originRegion || !char.originCity)) {
+      const originRegion = char.originRegion ?? char.region ?? 'jawa';
+      const { cities } = REGIONS[originRegion];
+      char = { ...char, originRegion, originCity: char.originCity ?? cities[parseInt(hashString(id), 16) % cities.length] };
     }
 
     // 7) Normalisasi surat wasiat

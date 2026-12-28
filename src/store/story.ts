@@ -1,5 +1,6 @@
 import type { BranchedEventDef } from '../data/index.ts';
 import type { Character, GameState } from '../types/index.ts';
+import { REGIONS } from '../data/regions.ts';
 
 type Fx = BranchedEventDef['options'][number]['effects'];
 const opt = (id: string, label: string, outcomeText: string, effects: Fx) => ({ id, label, outcomeText, effects });
@@ -27,12 +28,58 @@ export const INFANT_EVENTS: BranchedEventDef[] = [
     opt('sembunyi', 'Sembunyi di kolong meja', 'Jantungmu berdegup kencang sampai langkah ibu berhenti tepat di depanmu.', { stats: { stress: 5 }, traitDrift: { cautious: 4 } })),
 ];
 
+/** Ganti panggilan keluarga di narasi sesuai latar wilayah. */
+export function localizeText(text: string, c: Character): string {
+  if (!c.originRegion) return text;
+  const { terms } = REGIONS[c.originRegion];
+  return text.replace(/\b(ibu|ayah|nenek|kakek)(?!\s+kota)(mu|nya)?\b/gi, (_m, word: string, suffix = '') => {
+    const term = terms[word.toLowerCase() as keyof typeof terms];
+    return (word[0] === word[0].toUpperCase() ? term : term.toLowerCase()) + suffix;
+  });
+}
+
+export function localizeEvent(ev: BranchedEventDef, c: Character): BranchedEventDef {
+  const t = (s: string) => localizeText(s, c);
+  return {
+    ...ev,
+    title: t(ev.title),
+    prompt: t(ev.prompt),
+    options: ev.options.map((o) => ({ ...o, label: t(o.label), outcomeText: t(o.outcomeText) })),
+  };
+}
+
+/** Momen khas wilayah untuk tahun ini: masa kecil, sekolah, remaja, atau tradisi keluarga. */
+function regionalCard(year: number, c: Character): StoryCard | undefined {
+  if (!c.originRegion || c.age === 0) return undefined;
+  const r = REGIONS[c.originRegion];
+  const young = c.age < 18;
+  // Dewasa: cukup tiap 3 tahun agar tidak berulang-ulang.
+  if (!young && c.age % 3 !== 0) return undefined;
+  const stage = c.age < 6 ? ['Di Rumah', r.home] as const : c.age < 13 ? ['Masa Sekolah', r.school] as const : ['Masa Remaja', r.teen] as const;
+  const [title, pool] = young && c.age % 2 === 0 ? stage : ['Tradisi Keluarga', r.tradition] as const;
+  const index = young ? Math.floor(c.age / 2) : Math.floor(year / 3);
+  return { title, text: pool[index % pool.length].replace('{kota}', c.originCity ?? r.cities[0]), tone: 'open' };
+}
+
+const ERA_MOODS: Array<[number, string]> = [
+  [1960, 'Republik masih muda; kabar datang lewat radio dan obrolan tetangga.'],
+  [1970, 'Harga beras jadi bahan cemas, lagu dari radio jadi penghibur.'],
+  [1980, 'Jalan diaspal, pabrik berdiri, dan banyak orang mulai merantau.'],
+  [1990, 'Kaset diputar berulang, dan satu televisi ditonton satu gang.'],
+  [2000, 'Telepon genggam baru muncul di tengah hari-hari yang bergejolak.'],
+  [2010, 'Warnet ramai, pulsa dihemat, dan dunia terasa makin dekat.'],
+  [2020, 'Ponsel pintar ada di mana-mana, ojek datang lewat aplikasi.'],
+  [2030, 'Semua serba daring, tetapi meja makan masih tempat bercerita.'],
+  [Infinity, 'Zaman berubah cepat; yang lama dicari lagi dengan cara baru.'],
+];
+export const eraMood = (year: number): string => ERA_MOODS.find(([end]) => year < end)![1];
+
 export interface StoryCard { title: string; text: string; tone: 'open' | 'good' | 'bad' | 'big' }
 
 /** Kartu cerita satu tahun untuk tokoh: pembuka, lalu kejadian dari catatan tahun itu. */
 export function buildYearCards(game: GameState, c: Character): StoryCard[] {
   const y = game.currentYear;
-  const place = c.country === 'ID' ? `di tanah ${(c.region ?? 'jawa').replace(/_/g, ' ')}` : 'di negeri tempatmu tumbuh';
+  const place = c.country === 'ID' ? `di ${c.originCity ?? 'tanah airmu'}` : 'di negeri tempatmu tumbuh';
   const air = y < 1980 ? 'Radio di beranda berkeresek' : y < 2000 ? 'Televisi tetangga menyala' : y < 2027 ? 'Layar ponsel berpendar' : 'Asisten rumah berbisik';
   const self =
     c.age === 0 ? 'Kamu baru saja lahir. Semua masih berupa hangat, bau, dan suara.'
@@ -44,9 +91,11 @@ export function buildYearCards(game: GameState, c: Character): StoryCard[] {
     : 'Langkahmu pelan. Kenangan datang tanpa diundang.';
   const cards: StoryCard[] = [{
     title: `Tahun ${y} · usiamu ${c.age}`,
-    text: `${self} ${air} ${place}. Kabar tahun ini: ${game.currentHeadline}`,
+    text: `${c.age === 0 && c.originRegion ? REGIONS[c.originRegion].birth.replace('{kota}', c.originCity ?? '') : self} ${air} ${place}. Kabar tahun ini: ${game.currentHeadline}`,
     tone: c.age === 0 || [6, 13, 18, 40, 60].includes(c.age) ? 'big' : 'open',
   }];
+  const regional = regionalCard(y, c);
+  if (regional) cards.push(regional);
   for (const e of game.lifeLog.filter((l) => l.year === y && (!l.characterId || l.characterId === c.id || l.severity === 'milestone')).slice(0, 4).reverse()) {
     if (e.title.startsWith('Dinasti') || c.milestones.some((m) => m.includes(e.title))) continue;
     cards.push({

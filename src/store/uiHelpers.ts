@@ -1,4 +1,6 @@
 import { INFANT_EVENTS } from './story.ts';
+import { KTP_EVENT, KTP_MIN_AGE, needsKtp } from './ktp.ts';
+import { REGIONS } from '../data/regions.ts';
 import type {
   AvatarDNA,
   Character,
@@ -104,10 +106,6 @@ export function createEmptyUIMeta(): GameUIMeta {
   };
 }
 
-const NAMES_ID_M = ['Raka', 'Bima', 'Arya', 'Bagus', 'Galih', 'Dimas', 'Gede', 'Made', 'Putu', 'Fajar', 'Rendra', 'Surya', 'Taufik', 'Wira', 'Aditya'];
-const NAMES_ID_F = ['Sari', 'Ayu', 'Nadia', 'Rani', 'Putri', 'Dewi', 'Luh', 'Komang', 'Kadek', 'Tika', 'Citra', 'Kirana', 'Wulan', 'Ratna', 'Maya'];
-const NAMES_LAST_ID = ['Pratama', 'Santoso', 'Wijaya', 'Kusuma', 'Saputra', 'Mahendra', 'Hidayat', 'Nugroho', 'Suryawan', 'Pramana', 'Setiawan', 'Dharma'];
-const NAMES_LAST_BALI = ['Wirawan', 'Surya', 'Astawa', 'Sudarma', 'Mahendra', 'Wiguna', 'Pradana'];
 const NAMES_GLOBAL_M = ['Daniel', 'Lucas', 'Anton', 'Marco', 'Jonas', 'David', 'Mateo', 'Ivan'];
 const NAMES_GLOBAL_F = ['Clara', 'Sofia', 'Elena', 'Anna', 'Nora', 'Hanna', 'Julia', 'Katya'];
 const NAMES_GLOBAL_LAST = ['Miller', 'Weber', 'Petrov', 'Silva', 'Santos', 'Klein', 'Bauer', 'Costa'];
@@ -119,10 +117,9 @@ export function pickRandomName(
   region?: IndonesianRegion,
 ): { firstName: string; lastName: string } {
   if (country === 'ID') {
-    const firstPool =
-      gender === 'female' ? NAMES_ID_F : gender === 'male' ? NAMES_ID_M : [...NAMES_ID_F, ...NAMES_ID_M];
-    const lastPool = region === 'bali' ? NAMES_LAST_BALI : NAMES_LAST_ID;
-    return { firstName: rng.pick(firstPool), lastName: rng.pick(lastPool) };
+    const { male, female, family } = REGIONS[region ?? 'jawa'];
+    const firstPool = gender === 'female' ? female : gender === 'male' ? male : [...female, ...male];
+    return { firstName: rng.pick(firstPool), lastName: rng.pick(family) };
   }
   const firstPool =
     gender === 'female' ? NAMES_GLOBAL_F : gender === 'male' ? NAMES_GLOBAL_M : [...NAMES_GLOBAL_F, ...NAMES_GLOBAL_M];
@@ -205,6 +202,7 @@ export function generateDatingPoolForCharacter(
 
 export function getEventById(eventId: string | undefined): BranchedEventDef | undefined {
   if (!eventId) return undefined;
+  if (eventId === KTP_EVENT.id) return KTP_EVENT;
   return (
     INFANT_EVENTS.find((e) => e.id === eventId) ??
     ALL_BRANCHED_EVENTS.find((e) => e.id === eventId) ??
@@ -222,6 +220,7 @@ export function pickPendingEventForCharacter(
   const resolved = new Set(meta.resolvedOneTimeEvents[char.id] ?? []);
   const infant = INFANT_EVENTS.find((e) => e.minAge === char.age && !resolved.has(e.id));
   if (infant) return infant;
+  if (char.age === KTP_MIN_AGE && needsKtp(char) && !resolved.has(KTP_EVENT.id)) return KTP_EVENT;
 
   // Gunakan future template jika 2027+ dan sedang ada era masa depan
   const activeEra = game.futureEras.find((e) => e.id === game.currentFutureEraId);

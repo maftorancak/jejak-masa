@@ -107,6 +107,11 @@ export interface Character {
   orientation: SexualOrientation;
   country: CountryCode;
   region?: IndonesianRegion;
+  /** Latar wilayah asal (karakter Indonesia) untuk nama, kota, dan narasi. */
+  originRegion?: IndonesianRegion;
+  originCity?: string;
+  /** Sudah punya KTP (syarat investasi). */
+  hasKtp: boolean;
   birthYear: number;
   deathYear?: number;
   causeOfDeath?: string;

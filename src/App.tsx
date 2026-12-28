@@ -13,11 +13,12 @@ import {
 } from './components/ui/index.ts';
 import { FamilyTree } from './components/ui/FamilyTree.tsx';
 import { flushSave } from './store/gameStore.ts';
+import { TopBar } from './components/ui/TopBar.tsx';
+import { needsKtp } from './store/ktp.ts';
 import { ACTIONS_PER_YEAR } from './store/uiHelpers.ts';
 import { IntroScreen } from './components/ui/IntroScreen.tsx';
 import { StoryStage } from './components/ui/StoryStage.tsx';
 import { ModularAvatarSVG } from './components/avatar/index.ts';
-import { formatPPUAsCurrency } from './engine/marketEngine.ts';
 import { QUICK_ACTIONS } from './store/uiHelpers.ts';
 import { soundEngine } from './utils/soundEngine.ts';
 
@@ -31,10 +32,10 @@ export function App() {
 
   const [activeTab, setActiveTab] = useState<MainTabId>(() => (readUI('jm_tab') ?? 'story') as MainTabId);
   const [saveDrawerOpen, setSaveDrawerOpen] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
   const [showCreator, setShowCreator] = useState(!game);
   const [intro, setIntro] = useState(true);
   const [sub, setSub] = useState(() => readUI('jm_sub') ?? 'harian');
-  const [playing, setPlaying] = useState(false);
   useEffect(() => {
     try {
       localStorage.setItem('jm_tab', activeTab);
@@ -51,10 +52,6 @@ export function App() {
       document.removeEventListener('pause', flushSave);
       window.removeEventListener('pagehide', flushSave);
     };
-  }, []);
-  useEffect(() => {
-    const t = window.setInterval(() => setPlaying(soundEngine.isPlaying()), 700);
-    return () => window.clearInterval(t);
   }, []);
   const year = game?.currentYear ?? 1975;
   const crisis = Boolean(game?.activeCrisisName);
@@ -159,63 +156,55 @@ export function App() {
       ))}
     </div>
   );
+  const menuItem = 'min-h-11 rounded-xl border border-[var(--warm-border)] px-3 text-left text-sm font-bold active:scale-95';
+  const backBar = (title: string) => (
+    <div className="flex shrink-0 items-center gap-2 px-2 pt-1">
+      <button type="button" onClick={() => openTab('story')} className="min-h-11 rounded-xl px-2 text-sm font-bold text-[var(--terracotta-text)]">‹ Cerita</button>
+      <h2 className="font-editorial text-base font-black">{title}</h2>
+    </div>
+  );
+  const ktpButton = needsKtp(focused) && (
+    <button type="button" onClick={() => store.urusKtp(focused.id)}
+      className="mb-2 min-h-11 w-full shrink-0 rounded-xl bg-[var(--terracotta)] text-sm font-black text-white active:scale-95">
+      🪪 Urus KTP
+    </button>
+  );
   const notice = lastNotice && <p role="status" className="mx-2 shrink-0 rounded-lg border-2 border-[var(--ink)] p-2 text-xs font-bold">{lastNotice}</p>;
   const page = (id: MainTabId) => ({ inert: activeTab !== id, className: 'flex h-full w-1/5 min-h-0 shrink-0 flex-col' });
 
   return (
     <div data-era-theme={eraTheme.id} className="h-dvh w-screen overflow-hidden flex justify-center">
-      <div className="relative w-full max-w-[430px] h-full flex flex-col overflow-hidden bg-[var(--paper)] text-[var(--ink)]">
-        <header className="shrink-0 border-b-2 border-[var(--ink)] px-3 pb-1.5 pt-[max(0.4rem,env(safe-area-inset-top))] text-[var(--ink)]">
-          <div className="flex items-center justify-between gap-2">
-            <ModularAvatarSVG dna={focused.dna} age={focused.age} currentYear={game.currentYear} size={44} />
-            <div className="min-w-0 flex-1">
-              <h1 className="truncate font-editorial text-base font-black">{focused.firstName} {focused.lastName}</h1>
-              <p className="truncate text-[11px] font-bold text-[var(--ink-muted)]">
-                {focused.age} th · {game.currentYear} · {formatPPUAsCurrency(focused.personalCashPPU, game.currency)}
-              </p>
-              <p className="grid grid-cols-4 text-[11px] font-black">
-                {([['Bahagia', '😊', focused.stats.happiness], ['Sehat', '❤️', focused.stats.health], ['Pintar', '🧠', focused.stats.smarts], ['Sosial', '🤝', focused.stats.reputation]] as const).map(([n, i, v]) => (
-                  <span key={n} title={n} aria-label={`${n} ${Math.round(v)}`}>{i}{Math.round(v)}</span>
-                ))}
-              </p>
-            </div>
-            <button type="button" onClick={toggleMute} aria-label={audioMuted ? 'Aktifkan suara' : 'Bisukan suara'}
-              className="h-10 w-10 shrink-0 rounded-xl border-2 border-[var(--ink)] active:scale-95">
-              {audioMuted ? '🔇' : playing ? '🔊♪' : '🔈'}
-            </button>
-          </div>
-          <div className="flex gap-1.5 overflow-x-auto pt-1">
+      <StoryStage game={game} focused={focused} uiMeta={uiMeta} onResolve={store.resolveActiveEvent}
+        onNextYear={() => store.advanceYear(1, true)}>
+      {(stage, next) => (
+      <div className="relative w-full max-w-[430px] h-full flex flex-col overflow-hidden bg-[var(--story-bg)] text-[var(--ink)]">
+        <TopBar game={game} focused={focused} onHome={() => openTab('story')} onOpenAssets={() => openTab('assets')} onOpenMenu={() => setMenuOpen(true)} />
+        {game.dynasty.activeCharacterIds.length > 1 && (
+          <div className="flex shrink-0 gap-1.5 overflow-x-auto bg-[var(--surface)] px-3 pb-1.5">
             {game.dynasty.activeCharacterIds.map((id) => game.characters[id]).filter(Boolean).map((c) => (
               <button key={c.id} type="button" onClick={() => store.focusCharacter(c.id)} aria-label={c.firstName}
-                className={`shrink-0 rounded-lg border-2 ${c.id === focused.id ? 'border-[var(--riso-accent)]' : 'border-transparent'}`}>
+                className={`shrink-0 rounded-lg border-2 ${c.id === focused.id ? 'border-[var(--terracotta)]' : 'border-transparent'}`}>
                 <ModularAvatarSVG dna={c.dna} age={c.age} currentYear={game.currentYear} size={38} />
               </button>
             ))}
           </div>
-        </header>
+        )}
+        <div className="h-px shrink-0 bg-[var(--warm-border)]" />
 
         <div className="min-h-0 flex-1 overflow-hidden">
           <div className="flex h-full w-[500%] transition-transform duration-300 motion-reduce:transition-none"
             style={{ transform: `translateX(-${tabs.indexOf(activeTab) * 20}%)` }}>
             <section {...page('story')}>
-              <StoryStage game={game} focused={focused} uiMeta={uiMeta} onResolve={store.resolveActiveEvent}
-                onNextYear={() => store.advanceYear(1, true)}>
-                {({ label, disabled, onNext }) => (
-                  <div className="shrink-0 px-3 pb-2">
-                    <button type="button" onClick={onNext} disabled={disabled}
-                      className="min-h-12 w-full rounded-xl border-2 border-[var(--ink)] bg-[var(--riso-accent)] font-black text-[var(--riso-accent-text)] active:scale-95 disabled:opacity-40">
-                      {disabled ? 'Pilih dulu' : label}
-                    </button>
-                  </div>
-                )}
-              </StoryStage>
+              {stage}
             </section>
 
             <section {...page('actions')}>
               {activeTab === 'actions' && (<>
+                {backBar('Aksi')}
                 {subTabs([['harian', 'Harian'], ['relasi', 'Relasi']])}
                 {notice}
-                <div className="min-h-0 flex-1 overflow-y-auto px-3 pb-3">
+                <div className="min-h-0 flex-1 overflow-y-auto px-3 pb-9">
+                  {sub === 'harian' && ktpButton}
                   {sub === 'harian' && (
                     <div className="grid grid-cols-2 gap-2">
                       <p className="col-span-2 text-xs font-black">Sisa Aksi Tahun Ini: {Math.max(0, ACTIONS_PER_YEAR - (store.uiMeta.quickActionsUsed[focused.id]?.length ?? 0))}/{ACTIONS_PER_YEAR}</p>
@@ -245,6 +234,7 @@ export function App() {
 
             <section {...page('tree')}>
               {activeTab === 'tree' && (<>
+                {backBar('Pohon Keluarga')}
                 {subTabs([['silsilah', 'Pohon Silsilah'], ['daftar', 'Daftar Relasi']])}
                 {notice}
                 <div className="min-h-0 flex-1 overflow-y-auto px-3">
@@ -255,8 +245,10 @@ export function App() {
 
             <section {...page('career')}>
               {activeTab === 'career' && (<>
+                {backBar('Karir')}
                 {notice}
-                <div className="min-h-0 flex-1 overflow-y-auto px-3 py-2">
+                <div className="min-h-0 flex-1 overflow-y-auto px-3 pb-9 pt-2">
+                  {ktpButton}
                   <TaskList c={focused} />
                   {(
             <TabCareer
@@ -282,9 +274,10 @@ export function App() {
 
             <section {...page('assets')}>
               {activeTab === 'assets' && (<>
+                {backBar('Aset')}
                 {subTabs([['aset', 'Aset'], ['ringkas', 'Profil'], ['atur', 'Pengaturan']])}
                 {notice}
-                <div className="min-h-0 flex-1 overflow-y-auto px-3 pb-3">
+                <div className="min-h-0 flex-1 overflow-y-auto px-3 pb-9">
                   {sub === 'ringkas' && (
                     <dl className="riso-card grid grid-cols-2 gap-1 rounded-xl p-3 text-sm">
                       {[['Sehat', focused.stats.health], ['Bahagia', focused.stats.happiness], ['Cerdas', focused.stats.smarts], ['Reputasi', focused.stats.reputation],
@@ -311,6 +304,7 @@ export function App() {
               onTransferTreasury={store.transferTreasury}
               onFundLegacy={store.fundLegacyProject}
               onOpenSaveDrawer={() => setSaveDrawerOpen(true)}
+              onUrusKtp={store.urusKtp}
             />
           )}
                   {sub === 'atur' && (
@@ -329,9 +323,24 @@ export function App() {
           </div>
         </div>
 
-        <BottomNav activeTab={activeTab} onChangeTab={openTab} />
+        <BottomNav activeTab={activeTab} onChangeTab={openTab}
+          center={activeTab === 'story' ? next : { label: 'Cerita', disabled: false, pending: next.pending, onPress: () => openTab('story') }} />
+
+        {menuOpen && (
+          <div className="absolute inset-0 z-40 flex items-start justify-end bg-black/40 p-3" onClick={() => setMenuOpen(false)}>
+            <div role="dialog" aria-label="Menu" onClick={(e) => e.stopPropagation()}
+              className="mt-12 flex w-64 flex-col gap-2 rounded-2xl border border-[var(--warm-border)] bg-[var(--surface)] p-3 shadow-xl">
+              <button type="button" onClick={toggleMute} className={menuItem}>{audioMuted ? '🔇 Nyalakan musik' : '🔊 Bisukan musik'}</button>
+              <button type="button" onClick={() => { setMenuOpen(false); setSaveDrawerOpen(true); }} className={menuItem}>💾 Simpan / Muat</button>
+              <button type="button" onClick={() => { setMenuOpen(false); setShowCreator(true); }} className={menuItem}>🌱 Mulai hidup baru</button>
+              <button type="button" onClick={() => setMenuOpen(false)} className={menuItem}>Tutup</button>
+            </div>
+          </div>
+        )}
         <SaveDrawer open={saveDrawerOpen} onClose={() => setSaveDrawerOpen(false)} onReturnToCreator={() => setShowCreator(true)} />
       </div>
+      )}
+      </StoryStage>
     </div>
   );
 }

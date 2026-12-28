@@ -16,6 +16,16 @@
 
 ---
 
+## V1.6 — UI/UX, KTP, 4 Latar Wilayah
+
+- Header baru (`TopBar.tsx`), navigasi bawah dengan tombol `+` (`BottomNav.tsx`), menu ☰. Halaman Cerita dibuka lewat header/nama atau "‹ Cerita".
+- KTP: `Character.hasKtp`, event `ktp_17` + aksi `urusKtp` (`src/store/ktp.ts`). Investasi butuh usia 17+ dan KTP (negara lain: cukup usia), dijaga di akhir `gameStore.ts`.
+- Wilayah: `src/data/regions.ts` (kota, nama, panggilan, narasi); `originRegion` & `originCity` pada karakter. Migrasi save lama di `integrityValidator.ts`.
+- Tes baru: `tests/v16.test.ts`.
+- Belum diverifikasi: APK di HP, tombol back fisik Android.
+
+---
+
 ## Struktur File yang Sudah Dibuat (Sesi 1)
 
 ### Dokumen & Konfigurasi

@@ -178,6 +178,32 @@
   --riso-secondary-text: #0a1817;
 }
 
+/* Palet hangat cangkang aplikasi (header, kartu cerita, navigasi) */
+:root {
+  --surface: #fffaf0;
+  --story-bg: #faf3e6;
+  --warm-muted: #75685c;
+  --warm-border: #e3cfae;
+  --warm-track: #eee2ca;
+  --bar: #c58a1d;
+  --bar-low: #d0665c;
+  --money: #25743f;
+  --terracotta: #c65f26;
+  --terracotta-text: #a94e1b;
+}
+
+.dark {
+  --surface: var(--paper-card);
+  --story-bg: var(--paper);
+  --warm-muted: var(--ink-muted);
+  --warm-border: color-mix(in srgb, var(--ink) 22%, transparent);
+  --warm-track: var(--paper-tint);
+  --bar: #e0ab45;
+  --bar-low: #ec8a80;
+  --money: #6fd394;
+  --terracotta-text: #f0986a;
+}
+
 * {
   -webkit-tap-highlight-color: transparent;
 }

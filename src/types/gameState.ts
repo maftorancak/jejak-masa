@@ -98,6 +98,7 @@ export interface NewGameConfig {
   orientation: Character['orientation'];
   country: CountryCode;
   region?: IndonesianRegion;
+  originCity?: string;
   difficulty: Difficulty;
   historyMode: HistoryMode;
   startYear: number;

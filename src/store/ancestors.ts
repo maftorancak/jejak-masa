@@ -15,9 +15,13 @@ export function getAncestors(c: Character): Ancestor[] {
   const jobs = ['Petani', 'Guru SD', 'Pedagang pasar', 'Penjahit', 'Nelayan', 'Pegawai kantor', 'Bidan', 'Tukang kayu'];
   const traits = ['Penyabar', 'Pekerja keras', 'Humoris', 'Tegas', 'Lembut hati', 'Hemat', 'Pemberani'];
   const roles = [['Ayah', 'male'], ['Ibu', 'female'], ['Kakek (ayah)', 'male'], ['Nenek (ayah)', 'female'], ['Kakek (ibu)', 'male'], ['Nenek (ibu)', 'female']] as const;
+  // Nama leluhur tidak boleh kembar dengan tokoh atau sesama leluhur.
+  const taken = new Set([c.firstName]);
   return roles.map(([role, gender], i) => {
     const birthYear = c.birthYear - (i < 2 ? rng.int(20, 34) : rng.int(46, 64));
-    const name = pickRandomName(rng, gender, c.country, c.region).firstName;
+    let name = pickRandomName(rng, gender, c.country, c.region).firstName;
+    for (let tries = 0; taken.has(name) && tries < 20; tries += 1) name = pickRandomName(rng, gender, c.country, c.region).firstName;
+    taken.add(name);
     return {
       id: `anc_${c.id}_${i}`, role, gender, birthYear,
       name: role === 'Ayah' ? `${name} ${c.lastName}` : name,

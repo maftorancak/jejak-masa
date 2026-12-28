@@ -10,6 +10,7 @@ import {
 import { formatPPUAsCurrency } from '../../engine/index.ts';
 import type { GameUIMeta } from '../../store/uiHelpers.ts';
 import { ModularAvatarSVG } from '../avatar/index.ts';
+import { canInvest, KTP_LOCK_TEXT, needsKtp } from '../../store/ktp.ts';
 import { AssetSilhouetteSVG, StampOverlay } from '../illustrations/index.ts';
 
 export interface TabArchiveProps {
@@ -29,6 +30,7 @@ export interface TabArchiveProps {
   onTransferTreasury: (charId: string, dir: 'deposit' | 'withdraw', amount: number) => void;
   onFundLegacy: (charId: string, templateId: string, amount: number, useTreasury: boolean) => void;
   onOpenSaveDrawer: () => void;
+  onUrusKtp: (charId: string) => void;
 }
 
 type ArchiveSubTab = 'invest' | 'assets' | 'legacy' | 'archive';
@@ -65,6 +67,7 @@ export function TabArchive({
   onTransferTreasury,
   onFundLegacy,
   onOpenSaveDrawer,
+  onUrusKtp,
 }: TabArchiveProps) {
   const [subTab, setSubTab] = useState<ArchiveSubTab>('invest');
   const [propLabel, setPropLabel] = useState('');
@@ -78,6 +81,17 @@ export function TabArchive({
 
   const propertyHoldings = focused.holdings.filter((h) => h.assetClass === 'property');
   const allChars = Object.values(game.characters);
+  const locked = !canInvest(focused);
+  const lockNotice = locked && (
+    <div className="rounded-2xl border border-[var(--warm-border)] bg-[var(--surface)] p-3 text-xs font-bold">
+      <p>🔒 {KTP_LOCK_TEXT}</p>
+      {needsKtp(focused) && (
+        <button type="button" onClick={() => onUrusKtp(focused.id)} className="mt-2 min-h-11 w-full rounded-xl bg-[var(--terracotta)] font-black text-white">
+          Urus KTP
+        </button>
+      )}
+    </div>
+  );
 
   return (
     <div className="space-y-4 pb-6">
@@ -106,6 +120,7 @@ export function TabArchive({
       {/* SUBTAB 1: INVESTASI REAL & FIRE */}
       {subTab === 'invest' && (
         <div className="space-y-3.5">
+          {lockNotice}
           {/* Status FIRE */}
           <section className="riso-card rounded-2xl p-3.5 space-y-2">
             <div className="flex items-center justify-between gap-2">
@@ -206,10 +221,12 @@ export function TabArchive({
                   <MiniPriceChart points={live?.priceHistoryPPU ?? [price, price]} color="var(--riso-secondary)" />
                   <button
                     type="button"
+                    disabled={locked}
+                    aria-label={locked ? `${entry.symbol} terkunci` : undefined}
                     onClick={() => onBuyCatalog(focused.id, entry, 1)}
-                    className="shrink-0 min-h-[44px] px-3 rounded-xl border-2 border-[var(--ink)] bg-[var(--riso-accent)] text-[var(--riso-accent-text)] text-xs font-black"
+                    className="shrink-0 min-h-[44px] px-3 rounded-xl border-2 border-[var(--ink)] bg-[var(--riso-accent)] text-[var(--riso-accent-text)] text-xs font-black disabled:opacity-40"
                   >
-                    Beli
+                    {locked ? '🔒' : 'Beli'}
                   </button>
                 </div>
               );
@@ -256,6 +273,7 @@ export function TabArchive({
                 Properti (Dimiliki: {propertyHoldings.length} — Tanpa Batas 2 Unit!)
               </p>
             </div>
+            {lockNotice}
             <input
               value={propLabel}
               onChange={(e) => setPropLabel(e.target.value)}
@@ -273,13 +291,14 @@ export function TabArchive({
                 </div>
                 <button
                   type="button"
+                  disabled={locked}
                   onClick={() => {
                     onBuyProperty(focused.id, prop, propLabel || undefined);
                     setPropLabel('');
                   }}
-                  className="shrink-0 min-h-[44px] px-3 rounded-xl border-2 border-[var(--ink)] bg-[var(--riso-accent)] text-[var(--riso-accent-text)] text-xs font-black"
+                  className="shrink-0 min-h-[44px] px-3 rounded-xl border-2 border-[var(--ink)] bg-[var(--riso-accent)] text-[var(--riso-accent-text)] text-xs font-black disabled:opacity-40"
                 >
-                  Beli
+                  {locked ? '🔒' : 'Beli'}
                 </button>
               </div>
             ))}

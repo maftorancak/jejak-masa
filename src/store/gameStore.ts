@@ -53,6 +53,8 @@ import {
   ACTIONS_PER_YEAR,
   SIDE_HUSTLES,
 } from './uiHelpers.ts';
+import { canInvest, KTP_EVENT, KTP_LOCK_TEXT, needsKtp } from './ktp.ts';
+import { localizeEvent } from './story.ts';
 import { soundEngine } from '../utils/soundEngine.ts';
 import type { ThemeMode } from '../utils/decadeTheme.ts';
 
@@ -192,6 +194,7 @@ export interface GameStore {
 
   // Aksi Tab 1: Tahun, Event, Quick Actions, Auto-Pilot
   resolveActiveEvent: (characterId: string, optionId: string) => void;
+  urusKtp: (characterId: string) => void;
   dismissEventOutcome: (characterId: string) => void;
   performQuickAction: (characterId: string, actionId: string) => void;
   autoPilotCharacterThisYear: (characterId: string) => void;
@@ -516,8 +519,9 @@ export const useGameStore = create<GameStore>((set, get) => ({
     if (!current) return;
     const char = current.characters[characterId];
     const eventId = meta.pendingEvents[characterId];
-    const ev = getEventById(eventId);
-    if (!char || !ev) return;
+    const rawEvent = getEventById(eventId);
+    if (!char || !rawEvent) return;
+    const ev = localizeEvent(rawEvent, char);
     const opt = ev.options.find((o) => o.id === optionId);
     if (!opt) return;
 
@@ -555,6 +559,7 @@ export const useGameStore = create<GameStore>((set, get) => ({
     const updatedChar: Character = {
       ...char,
       actedThisYear: true,
+      hasKtp: char.hasKtp || Boolean(eff.grantKtp),
       stats: nextStats,
       traits: eff.traitDrift ? applyTraitDrift(char.traits, eff.traitDrift) : char.traits,
       personalCashPPU: roundTo(Math.max(0, char.personalCashPPU + (eff.cashDeltaPPU ?? 0)), 3),
@@ -627,6 +632,33 @@ export const useGameStore = create<GameStore>((set, get) => ({
       },
       nextMeta,
       `${char.firstName} memilih "${opt.label}".`,
+    );
+  },
+
+  urusKtp: (characterId) => {
+    const current = get().game;
+    const char = current?.characters[characterId];
+    if (!current || !char || !needsKtp(char)) return;
+    const meta = get().uiMeta;
+    const pendingEvents = { ...meta.pendingEvents };
+    if (pendingEvents[characterId] === KTP_EVENT.id) delete pendingEvents[characterId];
+    soundEngine.play('stamp');
+    commitGameAndMeta(
+      set,
+      get().activeSlot,
+      {
+        ...current,
+        characters: {
+          ...current.characters,
+          [characterId]: {
+            ...char,
+            hasKtp: true,
+            milestones: [...char.milestones.slice(-30), `${current.currentYear}: Menerima KTP pertama`],
+          },
+        },
+      },
+      { ...meta, pendingEvents },
+      `${char.firstName} antre di kelurahan, difoto, dan menerima KTP pertamanya.`,
     );
   },
 
@@ -1253,6 +1285,8 @@ export const useGameStore = create<GameStore>((set, get) => ({
       orientation: candidate.orientation,
       country: candidate.country,
       region: candidate.region,
+      originRegion: candidate.region,
+      hasKtp: true,
       birthYear: current.currentYear - candidate.age,
       isAlive: true,
       age: candidate.age,
@@ -1482,6 +1516,9 @@ export const useGameStore = create<GameStore>((set, get) => ({
       orientation: rng.chance(0.84) ? 'heterosexual' : rng.pick(['bisexual', 'homosexual']),
       country: parent.country,
       region: parent.region,
+      originRegion: parent.originRegion,
+      originCity: parent.originCity,
+      hasKtp: false,
       birthYear: current.currentYear - childAge,
       isAlive: true,
       age: childAge,
@@ -1926,14 +1963,15 @@ const GUARDED_ACTIONS = [
   'advanceExitStrategy', 'doSideHustle', 'foundFamilyBusiness', 'recruitCeoToBusiness', 'refreshDatingCandidates',
   'dateOrMarryCandidate', 'updatePartnerLink', 'divorceOrReconcile', 'haveOrAdoptChild', 'updateWill',
   'buyCatalogInstrument', 'buyCatalogProperty', 'togglePropertyRented', 'buyVehicle', 'buyStoryItem',
-  'transferTreasury', 'fundLegacyProject',
+  'transferTreasury', 'fundLegacyProject', 'urusKtp',
 ] as const;
+
+const INVEST_ACTIONS: readonly string[] = ['buyAsset', 'buyCatalogInstrument', 'buyCatalogProperty'];
 
 const MIN_AGE: Partial<Record<(typeof GUARDED_ACTIONS)[number], number>> = {
   performQuickAction: 4, earnCertification: 15, buyVehicle: 17, applyForCareer: 18, workHardAndTryPromotion: 18,
   setUnderworldMode: 18, launderDirtyCash: 18, foundFamilyBusiness: 18, refreshDatingCandidates: 18,
-  dateOrMarryCandidate: 18, haveOrAdoptChild: 18, updateWill: 18, buyAsset: 18, buyCatalogInstrument: 18,
-  buyCatalogProperty: 18, transferTreasury: 18, fundLegacyProject: 18,
+  dateOrMarryCandidate: 18, haveOrAdoptChild: 18, updateWill: 18, transferTreasury: 18, fundLegacyProject: 18,
 };
 
 useGameStore.setState(
@@ -1944,6 +1982,10 @@ useGameStore.setState(
         const id = args[name === 'recruitCeoToBusiness' ? 1 : 0] as string;
         const target = useGameStore.getState().game?.characters[id];
         if (target?.isAlive === false) return;
+        if (target && INVEST_ACTIONS.includes(name) && !canInvest(target)) {
+          useGameStore.setState({ lastNotice: `${KTP_LOCK_TEXT}.` });
+          return;
+        }
         const minAge = MIN_AGE[name];
         if (target && minAge && target.age < minAge) {
           useGameStore.setState({

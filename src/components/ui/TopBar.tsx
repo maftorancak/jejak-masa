@@ -1,7 +1,6 @@
 import type { Character, GameState } from '../../types/index.ts';
 import { formatPPUAsCurrency } from '../../engine/index.ts';
-import { getDecadeThemeForYear, type ThemeMode } from '../../utils/decadeTheme.ts';
-import { resolveEffectiveAgeAndStage } from '../avatar/index.ts';
+import { ModularAvatarSVG, resolveEffectiveAgeAndStage } from '../avatar/index.ts';
 
 const STAGE_LABEL: Record<string, string> = {
   toddler: 'Balita',
@@ -12,119 +11,65 @@ const STAGE_LABEL: Record<string, string> = {
   senior: 'Lansia',
 };
 
+export function stageLabel(game: GameState, c: Character): string {
+  if (c.age === 0) return 'Baru lahir';
+  const era = game.futureEras.find((e) => e.id === game.currentFutureEraId);
+  const { effectiveStage } = resolveEffectiveAgeAndStage(c.age, era);
+  return STAGE_LABEL[effectiveStage] ?? effectiveStage;
+}
+
 export interface TopBarProps {
   game: GameState;
   focused: Character;
-  themeMode: ThemeMode;
-  audioMuted: boolean;
-  onCycleTheme: () => void;
-  onToggleMute: () => void;
-  onOpenSaveDrawer: () => void;
+  onHome: () => void;
+  onOpenAssets: () => void;
+  onOpenMenu: () => void;
 }
 
-export function TopBar({
-  game,
-  focused,
-  themeMode,
-  audioMuted,
-  onCycleTheme,
-  onToggleMute,
-  onOpenSaveDrawer,
-}: TopBarProps) {
-  const decade = getDecadeThemeForYear(game.currentYear);
-  const activeEra = game.futureEras.find((e) => e.id === game.currentFutureEraId);
-  const { effectiveStage } = resolveEffectiveAgeAndStage(focused.age, activeEra);
-
+export function TopBar({ game, focused, onHome, onOpenAssets, onOpenMenu }: TopBarProps) {
   const stats = [
-    { key: 'SHT', val: focused.stats.health, color: 'bg-[#15803D] dark:bg-[#4ADE80]' },
-    { key: 'BHG', val: focused.stats.happiness, color: 'bg-[#B45309] dark:bg-[#FBBF24]' },
-    { key: 'CRD', val: focused.stats.smarts, color: 'bg-[#1D4ED8] dark:bg-[#60A5FA]' },
-    { key: 'REP', val: focused.stats.reputation, color: 'bg-[#9F1239] dark:bg-[#FB7185]' },
-  ];
-
-  const themeIcon = themeMode === 'dark' ? '☾' : themeMode === 'light' ? '☀' : '◐';
+    ['Kesehatan', focused.stats.health],
+    ['Bahagia', focused.stats.happiness],
+    ['Pintar', focused.stats.smarts],
+    ['Sosial', focused.stats.reputation],
+  ] as const;
 
   return (
-    <header className="sticky top-0 z-30 border-b-[2.5px] border-[var(--ink)] bg-[var(--paper-card)]/95 backdrop-blur-sm px-3 pt-2 pb-2">
-      {/* Baris atas: Tahun, Usia, Kontrol */}
-      <div className="flex items-center justify-between gap-2">
-        <div className="min-w-0">
-          <div className="flex items-baseline gap-2">
-            <span className="font-editorial text-2xl font-black leading-none tracking-tight text-[var(--ink)]">
-              {game.currentYear}
-            </span>
-            <span className="text-[11px] font-extrabold uppercase tracking-wider px-1.5 py-0.5 rounded border border-[var(--ink)] bg-[var(--paper-tint)] text-[var(--ink)]">
-              {focused.age} th · {STAGE_LABEL[effectiveStage] ?? effectiveStage}
-            </span>
-          </div>
-          <div className="mt-0.5 flex items-center gap-1.5 text-[10px] font-bold text-[var(--ink-muted)] truncate">
-            <span>{activeEra ? activeEra.name : decade.label}</span>
-            {game.activeCrisisName && (
-              <span className="text-[var(--riso-danger)] font-black uppercase">• KRISIS</span>
-            )}
-          </div>
-        </div>
-
-        <div className="flex items-center gap-1.5 shrink-0">
-          <button
-            type="button"
-            onClick={onToggleMute}
-            aria-label={audioMuted ? 'Aktifkan suara' : 'Bisukan suara'}
-            title={audioMuted ? 'Suara mati' : 'Suara aktif'}
-            className="w-9 h-9 rounded-lg border-2 border-[var(--ink)] bg-[var(--paper-tint)] text-[var(--ink)] font-bold text-sm flex items-center justify-center riso-shadow-sm active:translate-x-[1px] active:translate-y-[1px]"
-          >
-            {audioMuted ? '🔇' : '🔊'}
+    <header className="shrink-0 bg-[var(--surface)] px-3 pb-3 pt-[max(0.75rem,env(safe-area-inset-top))]">
+      <div className="flex items-center gap-3">
+        <button type="button" onClick={onHome} aria-label="Kembali ke Cerita"
+          className="flex h-[52px] w-[52px] shrink-0 items-center justify-center overflow-hidden rounded-full border-2 border-[var(--warm-border)] bg-[var(--warm-track)]">
+          <ModularAvatarSVG dna={focused.dna} age={focused.age} currentYear={game.currentYear} size={52} />
+        </button>
+        <div className="min-w-0 flex-1">
+          <button type="button" onClick={onHome} className="block w-full text-left">
+            <h1 className="truncate font-editorial text-[18px] font-black leading-tight">{focused.firstName} {focused.lastName}</h1>
+            <p className="truncate text-[12px] text-[var(--warm-muted)]">
+              {stageLabel(game, focused)} · {game.currentYear} · {focused.originCity ?? focused.country}
+            </p>
           </button>
-          <button
-            type="button"
-            onClick={onCycleTheme}
-            aria-label="Ubah mode tema"
-            title={`Tema: ${themeMode}`}
-            className="w-9 h-9 rounded-lg border-2 border-[var(--ink)] bg-[var(--paper-tint)] text-[var(--ink)] font-black text-base flex items-center justify-center riso-shadow-sm active:translate-x-[1px] active:translate-y-[1px]"
-          >
-            {themeIcon}
-          </button>
-          <button
-            type="button"
-            onClick={onOpenSaveDrawer}
-            aria-label="Menu Simpan & Slot"
-            title="Simpan / Slot / Ekspor"
-            className="h-9 px-2 rounded-lg border-2 border-[var(--ink)] bg-[var(--riso-secondary)] text-[var(--riso-secondary-text)] font-black text-[10px] uppercase tracking-wider riso-shadow-sm active:translate-x-[1px] active:translate-y-[1px]"
-          >
-            Slot
+          <button type="button" onClick={onOpenAssets} aria-label="Uang, buka Aset"
+            className="max-w-full truncate py-0.5 text-[13px] font-extrabold text-[var(--money)]">
+            {formatPPUAsCurrency(focused.personalCashPPU, game.currency)} ›
           </button>
         </div>
+        <button type="button" onClick={onOpenMenu} aria-label="Menu"
+          className="h-10 w-10 shrink-0 rounded-full border border-[var(--warm-border)] text-lg font-black active:scale-95">
+          ☰
+        </button>
       </div>
 
-      {/* Baris tengah: Dompet Pribadi & Kas Keluarga */}
-      <div className="mt-2 grid grid-cols-2 gap-1.5 text-[10.5px]">
-        <div className="rounded-md border border-[var(--ink)]/30 bg-[var(--paper-tint)] px-2 py-1 flex items-center justify-between gap-1">
-          <span className="font-bold text-[var(--ink-muted)] uppercase">Dompet</span>
-          <span className="font-black text-[var(--ink)] truncate">
-            {formatPPUAsCurrency(focused.personalCashPPU, game.currency)}
-          </span>
-        </div>
-        <div className="rounded-md border border-[var(--ink)]/30 bg-[var(--paper-tint)] px-2 py-1 flex items-center justify-between gap-1">
-          <span className="font-bold text-[var(--ink-muted)] uppercase">Kas Kel.</span>
-          <span className="font-black text-[var(--ink)] truncate">
-            {formatPPUAsCurrency(game.dynasty.familyTreasuryPPU, game.currency)}
-          </span>
-        </div>
-      </div>
-
-      {/* Baris bawah: 4 stat mini */}
-      <div className="mt-1.5 grid grid-cols-4 gap-1.5">
-        {stats.map((s) => (
-          <div key={s.key} className="flex flex-col gap-0.5">
-            <div className="flex items-center justify-between text-[9.5px] font-extrabold leading-none text-[var(--ink-muted)]">
-              <span>{s.key}</span>
-              <span className="text-[var(--ink)]">{Math.round(s.val)}</span>
+      <div className="mt-2.5 grid grid-cols-4 gap-2.5">
+        {stats.map(([label, value]) => (
+          <div key={label} className="min-w-0">
+            <div className="flex items-baseline justify-between gap-0.5 text-[10.5px] leading-none">
+              <span className="truncate text-[var(--warm-muted)]">{label}</span>
+              <b>{Math.round(value)}</b>
             </div>
-            <div className="h-1.5 w-full rounded-full border border-[var(--ink)]/60 bg-[var(--paper)] overflow-hidden">
-              <div
-                className={`h-full transition-all duration-300 ${s.color}`}
-                style={{ width: `${Math.max(2, Math.min(100, s.val))}%` }}
-              />
+            <div role="meter" aria-label={label} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(value)}
+              className="mt-1 h-1.5 overflow-hidden rounded-full bg-[var(--warm-track)]">
+              <div className="h-full rounded-full transition-all duration-300"
+                style={{ width: `${Math.max(0, Math.min(100, value))}%`, background: value < 25 ? 'var(--bar-low)' : 'var(--bar)' }} />
             </div>
           </div>
         ))}
