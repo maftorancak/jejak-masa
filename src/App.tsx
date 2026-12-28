@@ -35,6 +35,15 @@ export function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [showCreator, setShowCreator] = useState(!game);
   const [intro, setIntro] = useState(true);
+  // Back Android/browser: tutup modal atau kembali ke Cerita sebelum keluar.
+  const away = activeTab !== 'story' || menuOpen || saveDrawerOpen;
+  useEffect(() => {
+    if (!away) return;
+    if (!history.state?.jm) history.pushState({ jm: true }, '');
+    const back = () => { setMenuOpen(false); setSaveDrawerOpen(false); setActiveTab('story'); };
+    window.addEventListener('popstate', back);
+    return () => window.removeEventListener('popstate', back);
+  }, [away]);
   const [sub, setSub] = useState(() => readUI('jm_sub') ?? 'harian');
   useEffect(() => {
     try {
@@ -175,7 +184,7 @@ export function App() {
   return (
     <div data-era-theme={eraTheme.id} className="h-dvh w-screen overflow-hidden flex justify-center">
       <StoryStage game={game} focused={focused} uiMeta={uiMeta} onResolve={store.resolveActiveEvent}
-        onNextYear={() => store.advanceMonth()}>
+        onNextYear={() => store.advanceNextYear()}>
       {(stage, next) => (
       <div className="relative w-full max-w-[430px] h-full flex flex-col overflow-hidden bg-[var(--story-bg)] text-[var(--ink)]">
         <TopBar game={game} focused={focused} onHome={() => openTab('story')} onOpenAssets={() => openTab('assets')} onOpenMenu={() => setMenuOpen(true)} />
@@ -207,7 +216,7 @@ export function App() {
                   {sub === 'harian' && ktpButton}
                   {sub === 'harian' && (
                     <div className="grid grid-cols-2 gap-2">
-                      <p className="col-span-2 text-xs font-black">Sisa Aksi Bulan Ini: {Math.max(0, ACTIONS_PER_YEAR - (store.uiMeta.quickActionsUsed[focused.id]?.length ?? 0))}/{ACTIONS_PER_YEAR}</p>
+                      <p className="col-span-2 text-xs font-black">Sisa Aksi Tahun Ini: {Math.max(0, ACTIONS_PER_YEAR - (store.uiMeta.quickActionsUsed[focused.id]?.length ?? 0))}/{ACTIONS_PER_YEAR}</p>
                       {QUICK_ACTIONS.filter((a) => focused.age >= a.minAge).map((a) => (
                         <button key={a.id} type="button" onClick={() => store.performQuickAction(focused.id, a.id)} className={pill}>{a.label}<small className="block opacity-70">{a.hint}</small></button>
                       ))}

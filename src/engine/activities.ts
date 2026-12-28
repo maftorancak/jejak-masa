@@ -40,13 +40,11 @@ export const ACTIVITIES: Activity[] = [
 
 const round = (n: number) => Math.round(n * 1000) / 1000;
 
-/** Balita tidak memegang uang; anak sekolah dapat uang saku; dewasa gaji dikurangi biaya hidup. */
-export function applyMonthlyMoney(c: Character): Character {
+/** Arus kas setahun. Usia di bawah 18 tak pernah ditagih; kekurangan orang dewasa menjadi utang. */
+export function applyYearlyMoney(c: Character): Character {
   if (!c.isAlive || c.age < 7) return c;
-  if (c.age < 17) return { ...c, personalCashPPU: round(c.personalCashPPU + 0.02) };
+  if (c.age < 18) return { ...c, personalCashPPU: round(c.personalCashPPU + 0.24) };
   const working = c.career && !c.career.isRetired && !c.underworld.isInPrison;
-  const net = ((working ? c.career!.annualSalaryPPU : 0) - c.annualLivingExpensePPU) / 12;
-  const cash = c.personalCashPPU + net;
-  // Kekurangan tidak hilang begitu saja: menjadi utang.
+  const cash = c.personalCashPPU + (working ? c.career!.annualSalaryPPU : 0) - c.annualLivingExpensePPU;
   return { ...c, personalCashPPU: round(Math.max(0, cash)), personalDebtPPU: round(c.personalDebtPPU + Math.max(0, -cash)) };
 }

@@ -1,3 +1,6 @@
+import { doTask, pendingRequired, tasksFor } from '../../store/extras.ts';
+import { needsKtp } from '../../store/ktp.ts';
+import { useGameStore } from '../../store/gameStore.ts';
 import { useEffect, useState } from 'react';
 import type { Character, GameState } from '../../types/index.ts';
 import { getEventById, type GameUIMeta } from '../../store/uiHelpers.ts';
@@ -31,10 +34,14 @@ export function StoryStage({ game, focused, uiMeta, onResolve, onNextYear, child
   const done = uiMeta.recentOutcomes[focused.id];
   const outcome = done?.year === game.currentYear ? done : undefined;
   const hasChoice = Boolean(event || outcome);
-  const total = cards.length + (hasChoice ? 1 : 0);
+  // Satu task wajib per giliran, tampil di panggung tengah setelah cerita selesai.
+  const mustId = game.dynasty.activeCharacterIds.find((id) => pendingRequired({ ...game, dynasty: { ...game.dynasty, activeCharacterIds: [id] } }, uiMeta).length);
+  const must = mustId ? game.characters[mustId] : undefined;
+  const total = cards.length + (hasChoice ? 1 : 0) + (must ? 1 : 0);
   const i = Math.min(step, total - 1);
   // Urutan: pembuka → pilihan/hasil → kejadian lain
   const choiceNow = hasChoice && i === 1;
+  const showMust = Boolean(must) && i === total - 1;
   const card = choiceNow ? undefined : cards[hasChoice && i > 1 ? i - 1 : i];
 
   useEffect(() => {
@@ -61,7 +68,7 @@ export function StoryStage({ game, focused, uiMeta, onResolve, onNextYear, child
     <main className="relative flex min-h-0 flex-1 flex-col bg-[var(--story-bg)]">
       <div className="min-h-0 flex-1 overflow-y-auto px-4 pb-9 pt-3">
         <div className="flex items-baseline justify-between gap-2">
-          <p><b className="text-xl text-[var(--terracotta-text)]">{game.month ?? 1}/{game.currentYear}</b>
+          <p><b className="text-xl text-[var(--terracotta-text)]">{game.currentYear}</b>
             <span className="text-[13px] text-[var(--warm-muted)]"> · {stageLabel(game, focused).toLowerCase()} · {focused.age} th</span></p>
           <div className="flex items-center gap-1" aria-label={`Kejadian ${i + 1} dari ${total}`}>
             {Array.from({ length: total }, (_, n) => (
@@ -74,6 +81,16 @@ export function StoryStage({ game, focused, uiMeta, onResolve, onNextYear, child
             src={`./illustrations/${ERA_PHOTOS[Math.floor(game.currentYear / 10) % ERA_PHOTOS.length]}.jpg`} />
           <p className="text-[13px] italic leading-snug text-[var(--warm-muted)]">{eraMood(game.currentYear)}</p>
         </div>
+        {showMust && must ? (
+          <article className="story-in mt-3 flex flex-col gap-3 rounded-2xl border border-[var(--warm-border)] bg-[var(--surface)] p-4">
+            <h2 className="font-editorial text-xl font-black leading-tight">Tugas wajib {must.firstName}</h2>
+            <p className="text-[15px] leading-relaxed">Selesaikan dulu sebelum tahun berganti. Tanpa biaya.</p>
+            <button type="button" className="min-h-11 rounded-xl border border-[var(--warm-border)] bg-[var(--story-bg)] px-3 py-2 text-sm font-bold"
+              onClick={() => (needsKtp(must) ? useGameStore.getState().urusKtp(must.id) : doTask(must.id, tasksFor(must)[0]))}>
+              {needsKtp(must) ? 'Urus KTP' : tasksFor(must)[0]}
+            </button>
+          </article>
+        ) : (
         <article
           key={`${game.currentYear}-${focused.id}-${i}`}
           aria-live="polite"
@@ -98,6 +115,7 @@ export function StoryStage({ game, focused, uiMeta, onResolve, onNextYear, child
             </div>
           )}
         </article>
+        )}
       </div>
       <div className="pointer-events-none absolute inset-x-0 top-1/3 flex flex-col items-center gap-1">
         {deltas.map((d) => (
@@ -108,9 +126,9 @@ export function StoryStage({ game, focused, uiMeta, onResolve, onNextYear, child
   );
 
   return <>{children(stage, {
-    label: choiceNow && event ? 'Pilih dulu' : last ? '+1 bulan' : 'Lanjut',
-    disabled: choiceNow && Boolean(event),
-    pending: !last || Boolean(event),
+    label: (choiceNow && event) || showMust ? 'Pilih dulu' : last ? '+1 thn' : 'Lanjut',
+    disabled: (choiceNow && Boolean(event)) || showMust,
+    pending: !last || Boolean(event) || showMust,
     onPress: () => { setDeltas([]); if (last) { setStep(0); onNextYear(); } else setStep(i + 1); },
   })}</>;
 }

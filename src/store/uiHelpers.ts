@@ -1,4 +1,4 @@
-import { ACTIVITIES } from '../engine/monthly.ts';
+import { ACTIVITIES } from '../engine/activities.ts';
 import { INFANT_EVENTS } from './story.ts';
 import { KTP_EVENT, KTP_MIN_AGE, needsKtp } from './ktp.ts';
 import { REGIONS } from '../data/regions.ts';

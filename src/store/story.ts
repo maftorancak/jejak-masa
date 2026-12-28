@@ -80,8 +80,6 @@ export interface StoryCard { title: string; text: string; tone: 'open' | 'good' 
 export function buildYearCards(game: GameState, c: Character): StoryCard[] {
   const y = game.currentYear;
   const moments: StoryCard[] = (game.moments ?? []).filter((m) => m.characterId === c.id);
-  const month = game.month ?? 1;
-  if (month > 1) return moments.length ? moments : [{ title: `Bulan ${month} · ${y}`, text: 'Bulan ini berjalan biasa.', tone: 'open' }];
   const place = c.country === 'ID' ? `di ${c.originCity ?? 'tanah airmu'}` : 'di negeri tempatmu tumbuh';
   const air = y < 1980 ? 'Radio di beranda berkeresek' : y < 2000 ? 'Televisi tetangga menyala' : y < 2027 ? 'Layar ponsel berpendar' : 'Asisten rumah berbisik';
   const self =

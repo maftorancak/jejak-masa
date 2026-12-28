@@ -19,7 +19,7 @@ export function tasksFor(c: Character): string[] {
   return ['Kerjakan tugas', 'Belajar kelompok', 'Persiapan ujian'];
 }
 
-/** Task wajib bulan ini. Karakter wafat tidak pernah menahan tombol. */
+/** Task wajib tahun ini. Karakter wafat tidak pernah menahan tombol. */
 export function pendingRequired(game: GameState, meta: GameUIMeta): string[] {
   return game.dynasty.activeCharacterIds.flatMap((id) => {
     const c = game.characters[id];
@@ -45,7 +45,7 @@ export function doTask(id: string, task: string) {
   const used = uiMeta.quickActionsUsed[id] ?? [];
   const key = `task:${task}`;
   if (used.includes(key)) {
-    useGameStore.setState({ lastNotice: 'Task sudah dikerjakan bulan ini.' });
+    useGameStore.setState({ lastNotice: 'Task sudah dikerjakan tahun ini.' });
     return;
   }
   useGameStore.setState({ uiMeta: { ...uiMeta, quickActionsUsed: { ...uiMeta.quickActionsUsed, [id]: [...used, key] } } });
