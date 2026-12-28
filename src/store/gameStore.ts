@@ -38,6 +38,14 @@ import {
   LEGACY_PROJECT_TEMPLATES,
   type MarketInstrumentEntry,
 } from '../data/index.ts';
+import { DEFAULT_ECHO_RULES } from '../engine/echoEngine.ts';
+import { ECHO_RULES_CATALOG } from '../data/index.ts';
+
+// Aturan bawaan engine + katalog echoes.json (id ganda: bawaan menang).
+const ALL_ECHO_RULES = [
+  ...DEFAULT_ECHO_RULES,
+  ...ECHO_RULES_CATALOG.filter((r) => !DEFAULT_ECHO_RULES.some((d) => d.id === r.id)),
+];
 import {
   appendYearSnapshotsAndEras,
   createEmptyUIMeta,
@@ -308,7 +316,7 @@ export const useGameStore = create<GameStore>((set, get) => ({
     let next = current;
     let nextMeta = get().uiMeta;
     for (let i = 0; i < steps; i += 1) {
-      next = processYearTurn(next, { autoPilotUnactedActive });
+      next = processYearTurn(next, { autoPilotUnactedActive, echoRules: ALL_ECHO_RULES });
       const rng = new DeterministicRNG(next.settings.worldSeed, next.rngCursor + i * 19 + 5);
       nextMeta = appendYearSnapshotsAndEras(next, nextMeta, rng);
     }

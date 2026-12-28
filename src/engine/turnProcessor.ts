@@ -15,6 +15,7 @@ import {
   runAutoPilotForCharacter,
   updatePolyHarmony,
 } from './dynastyEngine.ts';
+import type { EchoRule } from '../types/index.ts';
 import { processSecretsAndEchoes } from './echoEngine.ts';
 import {
   ensureFutureEraForYear,
@@ -255,7 +256,7 @@ export function createInitialGameState(config: NewGameConfig): GameState {
  */
 export function processYearTurn(
   state: GameState,
-  options?: { autoPilotUnactedActive?: boolean },
+  options?: { autoPilotUnactedActive?: boolean; echoRules?: readonly EchoRule[] },
 ): GameState {
   const rng = new DeterministicRNG(state.settings.worldSeed, state.rngCursor);
   const nextYear = state.currentYear + 1;
@@ -472,7 +473,7 @@ export function processYearTurn(
   }
 
   // 5) Rahasia terbongkar & Echoes from the Past lintas generasi
-  const echoResult = processSecretsAndEchoes(nextChars, state.memoryFlags, nextYear, rng);
+  const echoResult = processSecretsAndEchoes(nextChars, state.memoryFlags, nextYear, rng, options?.echoRules);
   nextChars = echoResult.characters;
   newLogs.push(...echoResult.logs);
 

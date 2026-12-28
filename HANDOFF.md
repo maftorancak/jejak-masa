@@ -6,6 +6,13 @@
 
 ---
 
+## Tambahan setelah Sesi 3
+
+- `ECHO_RULES_CATALOG` (`echoes.json`) kini dipakai: `gameStore.advanceYear` mengirimnya ke `processYearTurn` lewat opsi baru `echoRules` (bawaan engine tetap ada; id ganda tidak diulang).
+- Belum diverifikasi: overflow di layar kecil pada browser nyata. Catatan: bundle JS > 500 kB (peringatan Vite).
+
+---
+
 ## Struktur File yang Sudah Dibuat (Sesi 1)
 
 ### Dokumen & Konfigurasi
