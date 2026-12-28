@@ -6,10 +6,13 @@
 
 ---
 
-## Tambahan setelah Sesi 3
+## Sesi 4
 
-- `ECHO_RULES_CATALOG` (`echoes.json`) kini dipakai: `gameStore.advanceYear` mengirimnya ke `processYearTurn` lewat opsi baru `echoRules` (bawaan engine tetap ada; id ganda tidak diulang).
-- Belum diverifikasi: overflow di layar kecil pada browser nyata. Catatan: bundle JS > 500 kB (peringatan Vite).
+- Echo katalog aktif (`src/store/echoCatalog.ts`); aturan dengan id/pemicu yang sama dengan bawaan engine dilewati.
+- Bug diperbaiki: aksi pada karakter wafat (mis. punya anak) kini diabaikan (penjaga di akhir `gameStore.ts`).
+- `tests/sim.test.ts` (`npm test`): 1970→2130 pada 4 seed, warisan, almarhum, 3 slot, Export/Import.
+- Capacitor Android (`capacitor.config.ts`, `android/`, portrait lock, ikon/splash vektor) dan `.github/workflows/build-apk.yml` (panduan unduh di README).
+- Belum diverifikasi: overflow 360px di browser, build Gradle (baru akan jalan di GitHub Actions), APK di HP.
 
 ---
 

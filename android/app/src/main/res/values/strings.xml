@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Jejak Masa</string>
+    <string name="title_activity_main">Jejak Masa</string>
+    <string name="package_name">com.jejakmasa.app</string>
+    <string name="custom_url_scheme">com.jejakmasa.app</string>
+</resources>

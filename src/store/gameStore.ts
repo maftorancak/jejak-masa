@@ -38,14 +38,8 @@ import {
   LEGACY_PROJECT_TEMPLATES,
   type MarketInstrumentEntry,
 } from '../data/index.ts';
-import { DEFAULT_ECHO_RULES } from '../engine/echoEngine.ts';
-import { ECHO_RULES_CATALOG } from '../data/index.ts';
+import { ALL_ECHO_RULES } from './echoCatalog.ts';
 
-// Aturan bawaan engine + katalog echoes.json (id ganda: bawaan menang).
-const ALL_ECHO_RULES = [
-  ...DEFAULT_ECHO_RULES,
-  ...ECHO_RULES_CATALOG.filter((r) => !DEFAULT_ECHO_RULES.some((d) => d.id === r.id)),
-];
 import {
   appendYearSnapshotsAndEras,
   createEmptyUIMeta,
@@ -1905,3 +1899,28 @@ export const useGameStore = create<GameStore>((set, get) => ({
 
   clearNotice: () => set({ lastNotice: null }),
 }));
+
+// Penjaga terpusat: aksi karakter diabaikan bila targetnya sudah wafat.
+const GUARDED_ACTIONS = [
+  'promoteToActive', 'buyAsset', 'sellHolding', 'addTestSecretFlag', 'resolveActiveEvent', 'performQuickAction',
+  'autoPilotCharacterThisYear', 'enrollEducation', 'advanceOrGraduateEducation', 'earnCertification',
+  'applyForCareer', 'workHardAndTryPromotion', 'resignOrRetireCareer', 'setUnderworldMode', 'launderDirtyCash',
+  'advanceExitStrategy', 'doSideHustle', 'foundFamilyBusiness', 'recruitCeoToBusiness', 'refreshDatingCandidates',
+  'dateOrMarryCandidate', 'updatePartnerLink', 'divorceOrReconcile', 'haveOrAdoptChild', 'updateWill',
+  'buyCatalogInstrument', 'buyCatalogProperty', 'togglePropertyRented', 'buyVehicle', 'buyStoryItem',
+  'transferTreasury', 'fundLegacyProject',
+] as const;
+
+useGameStore.setState(
+  Object.fromEntries(
+    GUARDED_ACTIONS.map((name) => {
+      const action = useGameStore.getState()[name] as (...args: unknown[]) => void;
+      const guarded = (...args: unknown[]) => {
+        const id = args[name === 'recruitCeoToBusiness' ? 1 : 0] as string;
+        if (useGameStore.getState().game?.characters[id]?.isAlive === false) return;
+        action(...args);
+      };
+      return [name, guarded];
+    }),
+  ),
+);
