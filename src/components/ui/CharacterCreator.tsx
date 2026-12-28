@@ -64,7 +64,7 @@ export function CharacterCreator({ onStarted }: CharacterCreatorProps) {
         difficulty,
         historyMode,
         startYear: birthYear,
-        startingAge: 18,
+        startingAge: 0,
         worldSeed: birthYear * 1000 + seedOffset * 37,
       },
       activeSlot,
@@ -104,8 +104,8 @@ export function CharacterCreator({ onStarted }: CharacterCreatorProps) {
           <div className="mt-3 flex items-center gap-3">
             <ModularAvatarSVG
               dna={previewDna}
-              age={18}
-              currentYear={birthYear + 18}
+              age={0}
+              currentYear={birthYear}
               size={84}
               showFrame
             />

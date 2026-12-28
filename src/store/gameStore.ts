@@ -1911,13 +1911,28 @@ const GUARDED_ACTIONS = [
   'transferTreasury', 'fundLegacyProject',
 ] as const;
 
+const MIN_AGE: Partial<Record<(typeof GUARDED_ACTIONS)[number], number>> = {
+  performQuickAction: 4, earnCertification: 15, buyVehicle: 17, applyForCareer: 18, workHardAndTryPromotion: 18,
+  setUnderworldMode: 18, launderDirtyCash: 18, foundFamilyBusiness: 18, refreshDatingCandidates: 18,
+  dateOrMarryCandidate: 18, haveOrAdoptChild: 18, updateWill: 18, buyAsset: 18, buyCatalogInstrument: 18,
+  buyCatalogProperty: 18, transferTreasury: 18, fundLegacyProject: 18,
+};
+
 useGameStore.setState(
   Object.fromEntries(
     GUARDED_ACTIONS.map((name) => {
       const action = useGameStore.getState()[name] as (...args: unknown[]) => void;
       const guarded = (...args: unknown[]) => {
         const id = args[name === 'recruitCeoToBusiness' ? 1 : 0] as string;
-        if (useGameStore.getState().game?.characters[id]?.isAlive === false) return;
+        const target = useGameStore.getState().game?.characters[id];
+        if (target?.isAlive === false) return;
+        const minAge = MIN_AGE[name];
+        if (target && minAge && target.age < minAge) {
+          useGameStore.setState({
+            lastNotice: `${target.firstName} masih ${target.age} tahun. Itu urusan nanti, saat usianya ${minAge}.`,
+          });
+          return;
+        }
         action(...args);
       };
       return [name, guarded];

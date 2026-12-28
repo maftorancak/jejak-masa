@@ -135,3 +135,20 @@ describe('simpan', () => {
     expect(store.getState().importSaveJSON('{rusak').ok).toBe(false);
   });
 });
+
+describe('mulai dari bayi', () => {
+  it('usia 0–5 punya kejadian, aksi dewasa terkunci', () => {
+    store.getState().startNewGame({ firstName: 'Ayu', lastName: 'Uji', gender: 'female', orientation: 'heterosexual',
+      country: 'ID', difficulty: 'normal', historyMode: 'historical_realistic', startYear: 1980, startingAge: 0, worldSeed: 9 } as never, 1);
+    const id = game().dynasty.focusedCharacterId;
+    const before = JSON.stringify(game());
+    store.getState().haveOrAdoptChild(id, 'bio');
+    store.getState().applyForCareer(id, 'x');
+    store.getState().buyAsset(id, game().marketAssets[0].id, 1);
+    expect(JSON.stringify(game())).toBe(before);
+    for (let age = 0; age <= 5; age++) {
+      expect(store.getState().uiMeta.pendingEvents[id]).toBe(`inf_${age}`);
+      store.getState().advanceYear(1);
+    }
+  });
+});

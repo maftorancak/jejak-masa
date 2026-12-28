@@ -1,3 +1,4 @@
+import { INFANT_EVENTS } from './story.ts';
 import type {
   AvatarDNA,
   Character,
@@ -203,6 +204,7 @@ export function generateDatingPoolForCharacter(
 export function getEventById(eventId: string | undefined): BranchedEventDef | undefined {
   if (!eventId) return undefined;
   return (
+    INFANT_EVENTS.find((e) => e.id === eventId) ??
     ALL_BRANCHED_EVENTS.find((e) => e.id === eventId) ??
     FUTURE_TEMPLATES.eventTemplates.find((e) => e.id === eventId)
   );
@@ -216,6 +218,8 @@ export function pickPendingEventForCharacter(
 ): BranchedEventDef | undefined {
   if (!char.isAlive || char.slotMode !== 'active') return undefined;
   const resolved = new Set(meta.resolvedOneTimeEvents[char.id] ?? []);
+  const infant = INFANT_EVENTS.find((e) => e.minAge === char.age && !resolved.has(e.id));
+  if (infant) return infant;
 
   // Gunakan future template jika 2027+ dan sedang ada era masa depan
   const activeEra = game.futureEras.find((e) => e.id === game.currentFutureEraId);

@@ -6,13 +6,62 @@ export type SoundCue =
   | 'year'
   | 'happy'
   | 'crisis'
-  | 'secret';
+  | 'secret'
+  | 'open'
+  | 'close'
+  | 'bad'
+  | 'birth'
+  | 'decade';
 
 const MUTE_KEY = 'jejak_masa_audio_muted';
 
 class SoundEngine {
   private ctx: AudioContext | null = null;
   private muted = false;
+  private music: ReturnType<typeof setInterval> | null = null;
+  private root = 220;
+  private beat = 0;
+
+  /** Musik ambient prosedural: nada dasar mengikuti era, lebih rendah saat krisis. */
+  public setMood(year: number, crisis: boolean): void {
+    const era = year < 1980 ? 196 : year < 2000 ? 220 : year < 2027 ? 247 : 277;
+    this.root = crisis ? era * 0.75 : era;
+  }
+
+  public startMusic(): void {
+    if (this.music || this.muted) return;
+    const step = () => {
+      const ctx = this.getContext();
+      if (!ctx) return;
+      const ratio = [1, 1.25, 1.5, 1.125][this.beat++ % 4];
+      for (const mult of [0.5, 1]) {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        const now = ctx.currentTime;
+        osc.frequency.value = this.root * ratio * mult;
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.linearRampToValueAtTime(0.016, now + 1.5);
+        gain.gain.linearRampToValueAtTime(0.0001, now + 4);
+        osc.connect(gain).connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 4);
+      }
+    };
+    step();
+    this.music = setInterval(step, 3500);
+  }
+
+  private stopMusic(): void {
+    if (this.music) clearInterval(this.music);
+    this.music = null;
+  }
+
+  public setHidden(hidden: boolean): void {
+    if (hidden) {
+      this.stopMusic();
+      void this.ctx?.suspend();
+    } else this.startMusic();
+  }
 
   constructor() {
     try {
@@ -30,6 +79,10 @@ class SoundEngine {
 
   public setMuted(next: boolean): void {
     this.muted = next;
+    if (next) {
+      this.stopMusic();
+      void this.ctx?.suspend();
+    } else this.startMusic();
     try {
       if (typeof window !== 'undefined' && window.localStorage) {
         window.localStorage.setItem(MUTE_KEY, next ? '1' : '0');
@@ -82,6 +135,19 @@ class SoundEngine {
     };
 
     switch (cue) {
+      case 'open':
+        tone(330, 520, 0.1, 'sine', 0.04);
+        break;
+      case 'close':
+        tone(520, 330, 0.1, 'sine', 0.04);
+        break;
+      case 'bad':
+        tone(247, 165, 0.25, 'triangle', 0.06);
+        break;
+      case 'birth':
+      case 'decade':
+        [523, 659, 784, 1047].forEach((f, n) => tone(f, f, 0.3, 'sine', 0.045, n * (cue === 'birth' ? 0.16 : 0.08)));
+        break;
       case 'tap':
         tone(520, 380, 0.05, 'triangle', 0.04);
         break;
