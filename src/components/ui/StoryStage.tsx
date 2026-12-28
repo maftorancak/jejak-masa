@@ -61,7 +61,7 @@ export function StoryStage({ game, focused, uiMeta, onResolve, onNextYear, child
     <main className="relative flex min-h-0 flex-1 flex-col bg-[var(--story-bg)]">
       <div className="min-h-0 flex-1 overflow-y-auto px-4 pb-9 pt-3">
         <div className="flex items-baseline justify-between gap-2">
-          <p><b className="text-xl text-[var(--terracotta-text)]">{game.currentYear}</b>
+          <p><b className="text-xl text-[var(--terracotta-text)]">{game.month ?? 1}/{game.currentYear}</b>
             <span className="text-[13px] text-[var(--warm-muted)]"> · {stageLabel(game, focused).toLowerCase()} · {focused.age} th</span></p>
           <div className="flex items-center gap-1" aria-label={`Kejadian ${i + 1} dari ${total}`}>
             {Array.from({ length: total }, (_, n) => (
@@ -108,7 +108,7 @@ export function StoryStage({ game, focused, uiMeta, onResolve, onNextYear, child
   );
 
   return <>{children(stage, {
-    label: choiceNow && event ? 'Pilih dulu' : last ? '+1 tahun' : 'Lanjut',
+    label: choiceNow && event ? 'Pilih dulu' : last ? '+1 bulan' : 'Lanjut',
     disabled: choiceNow && Boolean(event),
     pending: !last || Boolean(event),
     onPress: () => { setDeltas([]); if (last) { setStep(0); onNextYear(); } else setStep(i + 1); },

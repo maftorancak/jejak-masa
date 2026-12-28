@@ -14,11 +14,12 @@ export type SoundCue =
   | 'decade';
 
 const MUTE_KEY = 'jejak_masa_audio_muted';
+const MUSIC_BOOST = 3;
 const VOLUME_KEY = 'jejak_masa_music_volume';
 
 function readVolume(): number {
   try {
-    const v = Number(window.localStorage.getItem(VOLUME_KEY) ?? 0.8);
+    const v = Number(window.localStorage.getItem(VOLUME_KEY) ?? 1);
     return Number.isFinite(v) ? Math.min(1, Math.max(0, v)) : 0.8;
   } catch {
     return 0.8;
@@ -56,7 +57,7 @@ class SoundEngine {
 
   public setVolume(v: number): void {
     this.volume = v;
-    if (this.bus) this.bus.gain.value = v;
+    if (this.bus) this.bus.gain.value = v * MUSIC_BOOST;
     try {
       window.localStorage.setItem(VOLUME_KEY, String(v));
     } catch {
@@ -86,8 +87,12 @@ class SoundEngine {
       if (!ctx || ctx.state !== 'running') return;
       if (!this.bus) {
         this.bus = ctx.createGain();
-        this.bus.gain.value = this.volume;
-        this.bus.connect(ctx.destination);
+        this.bus.gain.value = this.volume * MUSIC_BOOST;
+        // Limiter mencegah suara pecah setelah dikuatkan.
+        const limiter = ctx.createDynamicsCompressor();
+        limiter.threshold.value = -6;
+        limiter.ratio.value = 12;
+        this.bus.connect(limiter).connect(ctx.destination);
       }
       const scale = [0, 2, 4, 7, 9, 12, 14];
       const phrase = [[0, 2, 3, 2], [4, 3, 2, 1], [2, 3, 5, 4], [3, 1, 2, 0]][this.beat++ % 4];

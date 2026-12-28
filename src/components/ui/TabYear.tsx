@@ -305,16 +305,16 @@ export function TabYear({
         </section>
       )}
 
-      {/* Aksi Cepat Gratis */}
+      {/* Kegiatan & Hobi */}
       <section className="riso-card-sm rounded-2xl p-3 space-y-2">
         <div className="flex items-center justify-between">
           <p className="text-[10.5px] font-black uppercase tracking-wider text-[var(--ink-muted)]">
             Aksi Cepat Gratis
           </p>
-          <span className="text-[10px] font-bold text-[var(--riso-secondary)]">0 PPU</span>
+          <span className="text-[10px] font-bold text-[var(--riso-secondary)]">per bulan</span>
         </div>
         <div className="grid grid-cols-2 gap-2">
-          {QUICK_ACTIONS.map((a) => {
+          {QUICK_ACTIONS.filter((a) => focused.age >= a.minAge).map((a) => {
             const done = quickUsed.has(a.id);
             return (
               <button

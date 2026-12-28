@@ -77,7 +77,7 @@ export function createInitialGameState(config: NewGameConfig): GameState {
   const fallbackLast = profile ? originRng.pick(profile.family) : 'Pratama';
 
   const startingCashPPU = roundTo(
-    config.startingCashPPU ?? (config.difficulty === 'easy' ? 40 : config.difficulty === 'harsh' ? 8 : 18),
+    config.startingCashPPU ?? (startingAge < 17 ? 0 : config.difficulty === 'easy' ? 40 : config.difficulty === 'harsh' ? 8 : 18),
     2,
   );
   const expenseBase = startingAge >= 18 ? 6.5 : 1.5;
@@ -268,7 +268,7 @@ export function createInitialGameState(config: NewGameConfig): GameState {
  */
 export function processYearTurn(
   state: GameState,
-  options?: { autoPilotUnactedActive?: boolean; echoRules?: readonly EchoRule[] },
+  options?: { autoPilotUnactedActive?: boolean; monthlyMoney?: boolean; echoRules?: readonly EchoRule[] },
 ): GameState {
   const rng = new DeterministicRNG(state.settings.worldSeed, state.rngCursor);
   const nextYear = state.currentYear + 1;
@@ -401,7 +401,7 @@ export function processYearTurn(
         incomePPU = roundTo(char.career.annualSalaryPPU * eraProductivityMod, 3);
       }
       const nextCash = roundTo(
-        Math.max(0, char.personalCashPPU + incomePPU - char.annualLivingExpensePPU),
+        options?.monthlyMoney ? char.personalCashPPU : Math.max(0, char.personalCashPPU + incomePPU - char.annualLivingExpensePPU),
         3,
       );
       char = {

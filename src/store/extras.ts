@@ -1,6 +1,7 @@
-import type { Character } from '../types/index.ts';
+import type { Character, GameState } from '../types/index.ts';
 import { flushSave, useGameStore } from './gameStore.ts';
-import { ACTIONS_PER_YEAR } from './uiHelpers.ts';
+import type { GameUIMeta } from './uiHelpers.ts';
+import { needsKtp } from './ktp.ts';
 
 const cap = (n: number) => Math.min(100, Math.max(0, n));
 
@@ -18,6 +19,19 @@ export function tasksFor(c: Character): string[] {
   return ['Kerjakan tugas', 'Belajar kelompok', 'Persiapan ujian'];
 }
 
+/** Task wajib bulan ini. Karakter wafat tidak pernah menahan tombol. */
+export function pendingRequired(game: GameState, meta: GameUIMeta): string[] {
+  return game.dynasty.activeCharacterIds.flatMap((id) => {
+    const c = game.characters[id];
+    if (!c?.isAlive || c.underworld.isInPrison) return [];
+    const list: string[] = [];
+    if (needsKtp(c)) list.push(`${c.firstName}: Urus KTP`);
+    const task = tasksFor(c)[0];
+    if (task && !meta.quickActionsUsed[id]?.includes(`task:${task}`)) list.push(`${c.firstName}: ${task} (tab Karir)`);
+    return list;
+  });
+}
+
 function save(c: Character, notice: string) {
   const g = useGameStore.getState().game!;
   useGameStore.setState({ game: { ...g, characters: { ...g.characters, [c.id]: c } }, lastNotice: notice });
@@ -30,8 +44,8 @@ export function doTask(id: string, task: string) {
   if (!c || !tasksFor(c).includes(task)) return;
   const used = uiMeta.quickActionsUsed[id] ?? [];
   const key = `task:${task}`;
-  if (used.includes(key) || used.length >= ACTIONS_PER_YEAR) {
-    useGameStore.setState({ lastNotice: 'Task sudah dikerjakan atau kuota habis.' });
+  if (used.includes(key)) {
+    useGameStore.setState({ lastNotice: 'Task sudah dikerjakan bulan ini.' });
     return;
   }
   useGameStore.setState({ uiMeta: { ...uiMeta, quickActionsUsed: { ...uiMeta.quickActionsUsed, [id]: [...used, key] } } });

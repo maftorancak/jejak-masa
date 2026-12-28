@@ -175,7 +175,7 @@ export function App() {
   return (
     <div data-era-theme={eraTheme.id} className="h-dvh w-screen overflow-hidden flex justify-center">
       <StoryStage game={game} focused={focused} uiMeta={uiMeta} onResolve={store.resolveActiveEvent}
-        onNextYear={() => store.advanceYear(1, true)}>
+        onNextYear={() => store.advanceMonth()}>
       {(stage, next) => (
       <div className="relative w-full max-w-[430px] h-full flex flex-col overflow-hidden bg-[var(--story-bg)] text-[var(--ink)]">
         <TopBar game={game} focused={focused} onHome={() => openTab('story')} onOpenAssets={() => openTab('assets')} onOpenMenu={() => setMenuOpen(true)} />
@@ -207,9 +207,9 @@ export function App() {
                   {sub === 'harian' && ktpButton}
                   {sub === 'harian' && (
                     <div className="grid grid-cols-2 gap-2">
-                      <p className="col-span-2 text-xs font-black">Sisa Aksi Tahun Ini: {Math.max(0, ACTIONS_PER_YEAR - (store.uiMeta.quickActionsUsed[focused.id]?.length ?? 0))}/{ACTIONS_PER_YEAR}</p>
-                      {QUICK_ACTIONS.map((a) => (
-                        <button key={a.id} type="button" onClick={() => store.performQuickAction(focused.id, a.id)} className={pill}>{a.label}</button>
+                      <p className="col-span-2 text-xs font-black">Sisa Aksi Bulan Ini: {Math.max(0, ACTIONS_PER_YEAR - (store.uiMeta.quickActionsUsed[focused.id]?.length ?? 0))}/{ACTIONS_PER_YEAR}</p>
+                      {QUICK_ACTIONS.filter((a) => focused.age >= a.minAge).map((a) => (
+                        <button key={a.id} type="button" onClick={() => store.performQuickAction(focused.id, a.id)} className={pill}>{a.label}<small className="block opacity-70">{a.hint}</small></button>
                       ))}
                     </div>
                   )}

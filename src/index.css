@@ -180,15 +180,15 @@
 
 /* Palet hangat cangkang aplikasi (header, kartu cerita, navigasi) */
 :root {
-  --surface: #fffaf0;
-  --story-bg: #faf3e6;
-  --warm-muted: #75685c;
-  --warm-border: #e3cfae;
-  --warm-track: #eee2ca;
+  --surface: #fbf3e4;
+  --story-bg: #eee8d5;
+  --warm-muted: #56665a;
+  --warm-border: #b9c7b0;
+  --warm-track: #dbe2cd;
   --bar: #c58a1d;
   --bar-low: #d0665c;
   --money: #25743f;
-  --terracotta: #c65f26;
+  --terracotta: #b5382f;
   --terracotta-text: #a94e1b;
 }
 

@@ -1,3 +1,4 @@
+import { ACTIVITIES } from '../engine/monthly.ts';
 import { INFANT_EVENTS } from './story.ts';
 import { KTP_EVENT, KTP_MIN_AGE, needsKtp } from './ktp.ts';
 import { REGIONS } from '../data/regions.ts';
@@ -361,12 +362,6 @@ export const SIDE_HUSTLES = [
   { id: 'konten', label: 'Konten Digital / Live', minAge: 18, minYear: 2010, payPPU: 4.1, stress: 12, health: -1 },
 ] as const;
 
-export const QUICK_ACTIONS = [
-  { id: 'olahraga', label: 'Olahraga Ringan', hint: '+6 Sehat, -4 Stres', health: 6, happiness: 3, smarts: 0, stress: -4, rep: 0 },
-  { id: 'belajar', label: 'Belajar Mandiri', hint: '+5 Cerdas, +2 Stres', health: 0, happiness: 1, smarts: 5, stress: 2, rep: 1 },
-  { id: 'ngobrol', label: 'Silahturahmi Keluarga', hint: '+6 Bahagia, +2 Rep', health: 0, happiness: 6, smarts: 0, stress: -3, rep: 2 },
-  { id: 'istirahat', label: 'Istirahat / Meditasi', hint: '+3 Sehat, -9 Stres', health: 3, happiness: 4, smarts: 0, stress: -9, rep: 0 },
-  { id: 'riset', label: 'Riset Pasar & Berita', hint: '+3 Cerdas, +1 Rep', health: 0, happiness: 1, smarts: 3, stress: 1, rep: 1 },
-] as const;
+export const QUICK_ACTIONS = ACTIVITIES;
 
 export const ACTIONS_PER_YEAR = 4;

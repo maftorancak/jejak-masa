@@ -60,6 +60,11 @@ export interface GameState {
 
   settings: WorldSettings;
   currentYear: number;
+  /** 1..12; save lama tanpa field ini dianggap 1. */
+  month?: number;
+  /** Momen penting bulan ini, tampil di Cerita. */
+  moments?: import('../engine/lifecycle.ts').Moment[];
+  lifeSnapshots?: Record<string, import('../engine/lifecycle.ts').LifeSnapshot>;
   turnCount: number;
   /** Counter RNG deterministik yang naik setiap kali angka acak dikonsumsi. */
   rngCursor: number;

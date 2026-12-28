@@ -1,3 +1,6 @@
+import { lifeMoments, snapshotOf, type Moment } from '../engine/lifecycle.ts';
+import { applyMonthlyMoney } from '../engine/monthly.ts';
+import { pendingRequired } from './extras.ts';
 import { create } from 'zustand';
 import {
   GAME_STATE_SCHEMA_VERSION,
@@ -179,7 +182,9 @@ export interface GameStore {
   toggleMute: () => void;
 
   startNewGame: (config: NewGameConfig, slot?: SaveSlotIndex) => void;
-  advanceYear: (years?: number, autoPilotUnactedActive?: boolean) => void;
+  advanceYear: (years?: number, autoPilotUnactedActive?: boolean, monthlyMoney?: boolean) => void;
+  /** Maju satu bulan; tertahan bila ada task wajib. */
+  advanceMonth: () => boolean;
   setActiveSlot: (slot: SaveSlotIndex) => void;
   saveToSlot: (slot?: SaveSlotIndex) => boolean;
   loadFromSlot: (slot: SaveSlotIndex) => boolean;
@@ -307,14 +312,48 @@ export const useGameStore = create<GameStore>((set, get) => ({
     });
   },
 
-  advanceYear: (years = 1, autoPilotUnactedActive = true) => {
+  advanceMonth: () => {
+    const game = get().game;
+    if (!game) return false;
+    const pending = pendingRequired(game, get().uiMeta);
+    if (pending.length) {
+      set({ lastNotice: `${pending.length} hal mendesak belum selesai: ${pending.join(', ')}` });
+      return false;
+    }
+    const month = game.month ?? 1;
+    const characters = { ...game.characters };
+    for (const id of game.dynasty.activeCharacterIds) {
+      if (characters[id]) characters[id] = applyMonthlyMoney(characters[id]);
+    }
+    const paid = { ...game, characters };
+    if (month < 12) {
+      commitGameAndMeta(set, get().activeSlot, { ...paid, month: month + 1 }, { ...get().uiMeta, quickActionsUsed: {} }, `Bulan ${month + 1}, ${game.currentYear}.`);
+    } else {
+      set({ game: { ...paid, month: 1 } });
+      get().advanceYear(1, true, true);
+    }
+    const after = get().game!;
+    const updated = { ...after.characters };
+    const moments: Moment[] = [];
+    for (const id of after.dynasty.activeCharacterIds) {
+      if (!updated[id]) continue;
+      const result = lifeMoments(updated[id], after.month ?? 1, game.lifeSnapshots?.[id] ?? (game.characters[id] && snapshotOf(game.characters[id])));
+      updated[id] = result.character;
+      moments.push(...result.moments);
+    }
+    const lifeSnapshots = Object.fromEntries(after.dynasty.activeCharacterIds.filter((id) => updated[id]).map((id) => [id, snapshotOf(updated[id])]));
+    commitGameAndMeta(set, get().activeSlot, { ...after, characters: updated, moments, lifeSnapshots }, get().uiMeta, `Bulan ${after.month ?? 1}, ${after.currentYear}.`);
+    return true;
+  },
+
+  advanceYear: (years = 1, autoPilotUnactedActive = true, monthlyMoney = false) => {
     const current = get().game;
     if (!current) return;
     const steps = Math.max(1, Math.min(100, Math.floor(years)));
     let next = current;
     let nextMeta = get().uiMeta;
     for (let i = 0; i < steps; i += 1) {
-      next = processYearTurn(next, { autoPilotUnactedActive, echoRules: ALL_ECHO_RULES });
+      next = processYearTurn(next, { autoPilotUnactedActive, monthlyMoney, echoRules: ALL_ECHO_RULES });
       const rng = new DeterministicRNG(next.settings.worldSeed, next.rngCursor + i * 19 + 5);
       nextMeta = appendYearSnapshotsAndEras(next, nextMeta, rng);
     }
@@ -681,15 +720,27 @@ export const useGameStore = create<GameStore>((set, get) => ({
     if (!char || !def) return;
     const used = meta.quickActionsUsed[characterId] ?? [];
     if (used.includes(actionId)) {
-      set({ lastNotice: `${def.label} sudah dilakukan tahun ini.` });
+      set({ lastNotice: `${def.label} sudah dilakukan bulan ini.` });
       return;
     }
     if (used.length >= ACTIONS_PER_YEAR) {
-      set({ lastNotice: 'Kuota aksi tahun ini sudah habis.' });
+      set({ lastNotice: 'Kuota aksi bulan ini sudah habis.' });
       return;
+    }
+    if (char.age < def.minAge || char.personalCashPPU < def.cost) {
+      set({ lastNotice: char.age < def.minAge ? `${def.label}: usia belum cukup.` : `Uang tidak cukup untuk ${def.label}.` });
+      return;
+    }
+    let cash = char.personalCashPPU - def.cost;
+    let result = def.hint;
+    if (def.risk) {
+      const won = new DeterministicRNG(current.settings.worldSeed, current.rngCursor).int(1, 100) <= def.risk.chance * 100;
+      if (won) cash += def.risk.payout;
+      result = won ? `untung ${roundTo(def.risk.payout - def.cost, 3)} PPU` : `rugi ${def.cost} PPU`;
     }
     const updated: Character = {
       ...char,
+      personalCashPPU: roundTo(cash, 3),
       stats: {
         ...char.stats,
         health: clamp(char.stats.health + def.health, 0, 100),
@@ -703,9 +754,9 @@ export const useGameStore = create<GameStore>((set, get) => ({
     commitGameAndMeta(
       set,
       get().activeSlot,
-      { ...current, characters: { ...current.characters, [characterId]: updated } },
+      { ...current, rngCursor: current.rngCursor + (def.risk ? 1 : 0), characters: { ...current.characters, [characterId]: updated } },
       { ...meta, quickActionsUsed: { ...meta.quickActionsUsed, [characterId]: [...used, actionId] } },
-      `${char.firstName}: ${def.label} (${def.hint}).`,
+      `${char.firstName}: ${def.label} (${result}).`,
     );
   },
 
