@@ -1,3 +1,4 @@
+import { RelationList, TaskList } from './components/ui/Extras.tsx';
 import { useEffect, useState } from 'react';
 import { useGameStore } from './store/gameStore.ts';
 import { getDecadeThemeForYear, resolveIsDark } from './utils/decadeTheme.ts';
@@ -141,12 +142,13 @@ export function App() {
     return <CharacterCreator onStarted={() => setShowCreator(false)} />;
   }
 
-  const tabs = ['story', 'actions', 'tree', 'profile'] as const;
+  const tabs = ['story', 'actions', 'tree', 'career', 'assets'] as const;
   const openTab = (tab: MainTabId) => {
     soundEngine.play('open');
     setActiveTab(tab);
     if (tab === 'actions') setSub('harian');
-    if (tab === 'profile') setSub('ringkas');
+    if (tab === 'assets') setSub('aset');
+    if (tab === 'tree') setSub('silsilah');
   };
   const pill = 'min-h-11 rounded-xl border-2 border-[var(--ink)] text-sm font-bold active:scale-95';
   const subTabs = (items: string[][]) => (
@@ -158,17 +160,23 @@ export function App() {
     </div>
   );
   const notice = lastNotice && <p role="status" className="mx-2 shrink-0 rounded-lg border-2 border-[var(--ink)] p-2 text-xs font-bold">{lastNotice}</p>;
-  const page = (id: MainTabId) => ({ inert: activeTab !== id, className: 'flex h-full w-1/4 min-h-0 shrink-0 flex-col' });
+  const page = (id: MainTabId) => ({ inert: activeTab !== id, className: 'flex h-full w-1/5 min-h-0 shrink-0 flex-col' });
 
   return (
     <div data-era-theme={eraTheme.id} className="h-dvh w-screen overflow-hidden flex justify-center">
       <div className="relative w-full max-w-[430px] h-full flex flex-col overflow-hidden bg-[var(--paper)] text-[var(--ink)]">
         <header className="shrink-0 border-b-2 border-[var(--ink)] px-3 pb-1.5 pt-[max(0.4rem,env(safe-area-inset-top))] text-[var(--ink)]">
           <div className="flex items-center justify-between gap-2">
-            <div className="min-w-0">
+            <ModularAvatarSVG dna={focused.dna} age={focused.age} currentYear={game.currentYear} size={44} />
+            <div className="min-w-0 flex-1">
               <h1 className="truncate font-editorial text-base font-black">{focused.firstName} {focused.lastName}</h1>
               <p className="truncate text-[11px] font-bold text-[var(--ink-muted)]">
                 {focused.age} th · {game.currentYear} · {formatPPUAsCurrency(focused.personalCashPPU, game.currency)}
+              </p>
+              <p className="grid grid-cols-4 text-[11px] font-black">
+                {([['Bahagia', '😊', focused.stats.happiness], ['Sehat', '❤️', focused.stats.health], ['Pintar', '🧠', focused.stats.smarts], ['Sosial', '🤝', focused.stats.reputation]] as const).map(([n, i, v]) => (
+                  <span key={n} title={n} aria-label={`${n} ${Math.round(v)}`}>{i}{Math.round(v)}</span>
+                ))}
               </p>
             </div>
             <button type="button" onClick={toggleMute} aria-label={audioMuted ? 'Aktifkan suara' : 'Bisukan suara'}
@@ -187,8 +195,8 @@ export function App() {
         </header>
 
         <div className="min-h-0 flex-1 overflow-hidden">
-          <div className="flex h-full w-[400%] transition-transform duration-300 motion-reduce:transition-none"
-            style={{ transform: `translateX(-${tabs.indexOf(activeTab) * 25}%)` }}>
+          <div className="flex h-full w-[500%] transition-transform duration-300 motion-reduce:transition-none"
+            style={{ transform: `translateX(-${tabs.indexOf(activeTab) * 20}%)` }}>
             <section {...page('story')}>
               <StoryStage game={game} focused={focused} uiMeta={uiMeta} onResolve={store.resolveActiveEvent}
                 onNextYear={() => store.advanceYear(1, true)}>
@@ -205,7 +213,7 @@ export function App() {
 
             <section {...page('actions')}>
               {activeTab === 'actions' && (<>
-                {subTabs([['harian', 'Harian'], ['kerja', 'Belajar & Kerja'], ['relasi', 'Relasi']])}
+                {subTabs([['harian', 'Harian'], ['relasi', 'Relasi']])}
                 {notice}
                 <div className="min-h-0 flex-1 overflow-y-auto px-3 pb-3">
                   {sub === 'harian' && (
@@ -216,24 +224,6 @@ export function App() {
                       ))}
                     </div>
                   )}
-{sub === 'kerja' && (
-            <TabCareer
-              game={game}
-              focused={focused}
-              onEnrollEducation={store.enrollEducation}
-              onAdvanceEdu={store.advanceOrGraduateEducation}
-              onEarnCert={store.earnCertification}
-              onApplyCareer={store.applyForCareer}
-              onWorkHard={store.workHardAndTryPromotion}
-              onResignOrRetire={store.resignOrRetireCareer}
-              onSetUnderworldMode={store.setUnderworldMode}
-              onLaunder={store.launderDirtyCash}
-              onExitStrategy={store.advanceExitStrategy}
-              onSideHustle={store.doSideHustle}
-              onFoundBusiness={store.foundFamilyBusiness}
-              onRecruitCeo={store.recruitCeoToBusiness}
-            />
-          )}
 {sub === 'relasi' && (
             <TabFamily
               game={game}
@@ -254,12 +244,45 @@ export function App() {
             </section>
 
             <section {...page('tree')}>
-              {activeTab === 'tree' && <FamilyTree game={game} focused={focused} onFocus={(id) => { store.focusCharacter(id); setActiveTab('story'); }} />}
+              {activeTab === 'tree' && (<>
+                {subTabs([['silsilah', 'Pohon Silsilah'], ['daftar', 'Daftar Relasi']])}
+                {notice}
+                <div className="min-h-0 flex-1 overflow-y-auto px-3">
+                  {sub === 'daftar' ? <RelationList game={game} c={focused} /> : <FamilyTree game={game} focused={focused} onFocus={(id) => { store.focusCharacter(id); setActiveTab('story'); }} />}
+                </div>
+              </>)}
             </section>
 
-            <section {...page('profile')}>
-              {activeTab === 'profile' && (<>
-                {subTabs([['ringkas', 'Profil'], ['aset', 'Aset'], ['atur', 'Pengaturan']])}
+            <section {...page('career')}>
+              {activeTab === 'career' && (<>
+                {notice}
+                <div className="min-h-0 flex-1 overflow-y-auto px-3 py-2">
+                  <TaskList c={focused} />
+                  {(
+            <TabCareer
+              game={game}
+              focused={focused}
+              onEnrollEducation={store.enrollEducation}
+              onAdvanceEdu={store.advanceOrGraduateEducation}
+              onEarnCert={store.earnCertification}
+              onApplyCareer={store.applyForCareer}
+              onWorkHard={store.workHardAndTryPromotion}
+              onResignOrRetire={store.resignOrRetireCareer}
+              onSetUnderworldMode={store.setUnderworldMode}
+              onLaunder={store.launderDirtyCash}
+              onExitStrategy={store.advanceExitStrategy}
+              onSideHustle={store.doSideHustle}
+              onFoundBusiness={store.foundFamilyBusiness}
+              onRecruitCeo={store.recruitCeoToBusiness}
+            />
+          )}
+                </div>
+              </>)}
+            </section>
+
+            <section {...page('assets')}>
+              {activeTab === 'assets' && (<>
+                {subTabs([['aset', 'Aset'], ['ringkas', 'Profil'], ['atur', 'Pengaturan']])}
                 {notice}
                 <div className="min-h-0 flex-1 overflow-y-auto px-3 pb-3">
                   {sub === 'ringkas' && (
@@ -270,6 +293,9 @@ export function App() {
                         <div key={k} className="contents"><dt className="font-black">{k}</dt><dd>{v}</dd></div>
                       ))}
                     </dl>
+                  )}
+{sub === 'aset' && !focused.holdings?.some((h) => /prop|house|rumah/i.test(JSON.stringify(h))) && (
+                    <p className="riso-card mb-2 rounded-xl p-2 text-xs font-bold">🏚️ Hunian: {focused.age < 18 ? 'Rumah Orang Tua' : 'Rumah Jadul / Rumah Orang Tua'}</p>
                   )}
 {sub === 'aset' && (
             <TabArchive
