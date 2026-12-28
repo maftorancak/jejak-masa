@@ -1,3 +1,4 @@
+import { useGameStore } from '../../store/gameStore.ts';
 import { useMemo, useState } from 'react';
 import type { Character, EducationLevel, GameState, UnderworldVisibilityMode } from '../../types/index.ts';
 import { CAREER_CATALOG, CAREERS_DATA, EDUCATION_DATA } from '../../data/index.ts';
@@ -40,6 +41,7 @@ export function TabCareer({
   onFoundBusiness,
   onRecruitCeo,
 }: TabCareerProps) {
+  const focusUsed = useGameStore((s) => s.uiMeta.educationFocusYear?.[focused.id] === game.currentYear);
   const [subTab, setSubTab] = useState<CareerSubTab>('job');
   const [clusterFilter, setClusterFilter] = useState<number>(0);
   const [underworldChoice, setUnderworldChoice] = useState<UnderworldVisibilityMode>('secret');
@@ -305,10 +307,11 @@ export function TabCareer({
                 </div>
                 <button
                   type="button"
+                  disabled={focusUsed}
                   onClick={() => onAdvanceEdu(focused.id)}
-                  className="w-full riso-btn rounded-xl bg-[var(--riso-accent)] text-[var(--riso-accent-text)] text-xs font-black"
+                  className="w-full riso-btn rounded-xl bg-[var(--riso-accent)] text-[var(--riso-accent-text)] text-xs font-black disabled:opacity-50"
                 >
-                  Fokus Studi Tahun Ini →
+                  {focusUsed ? 'Sudah fokus tahun ini' : 'Fokus Studi Tahun Ini →'}
                 </button>
               </div>
             ) : (

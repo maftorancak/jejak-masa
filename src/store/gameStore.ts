@@ -50,6 +50,7 @@ import {
   getEventById,
   pickRandomName,
   QUICK_ACTIONS,
+  ACTIONS_PER_YEAR,
   SIDE_HUSTLES,
 } from './uiHelpers.ts';
 import { soundEngine } from '../utils/soundEngine.ts';
@@ -651,6 +652,10 @@ export const useGameStore = create<GameStore>((set, get) => ({
       set({ lastNotice: `${def.label} sudah dilakukan tahun ini.` });
       return;
     }
+    if (used.length >= ACTIONS_PER_YEAR) {
+      set({ lastNotice: 'Kuota aksi tahun ini sudah habis.' });
+      return;
+    }
     const updated: Character = {
       ...char,
       stats: {
@@ -767,6 +772,11 @@ export const useGameStore = create<GameStore>((set, get) => ({
     if (!current) return;
     const char = current.characters[characterId];
     if (!char || !char.education.isEnrolled) return;
+    if (get().uiMeta.educationFocusYear?.[characterId] === current.currentYear) {
+      set({ lastNotice: 'Sudah fokus tahun ini.' });
+      return;
+    }
+    set({ uiMeta: { ...get().uiMeta, educationFocusYear: { ...get().uiMeta.educationFocusYear, [characterId]: current.currentYear } } });
     const lvlDef = EDUCATION_DATA.levels.find((l) => l.id === char.education.currentLevel);
     const required = Math.max(1, Math.ceil((lvlDef?.durationYears ?? 2) * (char.education.isNightClass ? 1.25 : 1)));
     const nextYears = char.education.yearsInCurrentLevel + 1;
@@ -853,6 +863,10 @@ export const useGameStore = create<GameStore>((set, get) => ({
     const char = current.characters[characterId];
     const def = CAREER_CATALOG.find((c) => c.id === careerId);
     if (!char || !def) return;
+    if (char.age < 18) {
+      set({ lastNotice: 'Pekerjaan penuh waktu baru terbuka di usia 18 tahun.' });
+      return;
+    }
     if (char.age < def.minAge) {
       set({ lastNotice: `Usia minimal ${def.minAge} th untuk ${def.title}.` });
       return;
@@ -1113,6 +1127,10 @@ export const useGameStore = create<GameStore>((set, get) => ({
     const char = current.characters[characterId];
     const hustle = SIDE_HUSTLES.find((h) => h.id === hustleId);
     if (!char || !hustle) return;
+    if (char.age < 15) {
+      set({ lastNotice: 'Usia di bawah 15 tahun belum boleh bekerja.' });
+      return;
+    }
     if (char.age < hustle.minAge || current.currentYear < hustle.minYear) {
       set({ lastNotice: `${hustle.label} belum tersedia untuk usia/era ini.` });
       return;
@@ -1939,3 +1957,9 @@ useGameStore.setState(
     }),
   ),
 );
+
+/** Simpan paksa saat aplikasi disembunyikan/ditutup (termasuk `pause` Android). */
+export function flushSave(): void {
+  const { game, uiMeta, activeSlot } = useGameStore.getState();
+  if (game) writeSlotToStorage(activeSlot, game, uiMeta);
+}

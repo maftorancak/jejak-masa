@@ -44,11 +44,16 @@ function Props({ kind, a }: { kind: SceneKind; a: string }) {
   }
 }
 
+// Foto asli per kategori; SVG di bawahnya tetap jadi fallback.
+const PHOTOS: Record<SceneKind, string[]> = {"duka": ["family_standing_near_empty_chair"], "kelahiran": ["parents_holding_newborn_baby"], "sehat": ["doctor_speaking_with_adult_patient", "elderly_adult_relaxing_in_clinic", "mother_watching_resting_child"], "krisis": ["office_worker_hesitating_over_en", "startled_adult_discovering_files", "worker_carrying_box_of_belongings"], "cinta": ["adults_embracing_on_veranda", "couple_bowing_to_seated_parents"], "sekolah": ["schoolchildren_taking_exam_at_desks", "students_smiling_on_road"], "bermain": ["children_meeting_at_bamboo_fence", "toddler_standing_in_family_home"], "kerja": ["adult_working_late_with_robot", "adults_in_harbor_warehouse_at", "artisan_presenting_masterwork_on", "office_worker_hesitating_over_en", "two_adults_meeting_at_market"], "perjalanan": ["adult_with_suitcase_on_train", "family_walking_village_path_rice", "students_smiling_on_road"], "masadepan": ["adult_working_late_with_robot", "person_holding_glowing_memory_orb"], "keluarga": ["adult_and_relative_at_window", "adults_talking_at_kitchen_table", "elder_handing_keys_to_adult", "family_admiring_ceremonial_keris", "family_sharing_dinner_at_table"], "rumah": ["adult_sipping_tea_on_porch", "older_person_tending_potted_plants", "performer_looking_at_curtained_door", "teenager_standing_in_doorway", "toddler_standing_in_family_home", "young_adult_looking_in_mirror"]};
+
 export function EventIllustration({ text }: { text: string }) {
   const kind = sceneKind(text);
-  const [ext, setExt] = useState(0);
+  const [failed, setFailed] = useState(false);
   const [sky, ground, accent] = COLORS[kind];
   const v = [...text].reduce((n, ch) => n + ch.charCodeAt(0), 0) % 100;
+  const hash = [...text].reduce((n, ch) => (n * 31 + ch.charCodeAt(0)) >>> 0, 7);
+  const photo = PHOTOS[kind][hash % PHOTOS[kind].length];
   return (
     <div className="relative shrink-0 overflow-hidden rounded-xl" style={{ height: 'clamp(86px, 20dvh, 170px)', background: sky }}>
       <svg viewBox="0 0 300 120" preserveAspectRatio="xMidYMid slice" className="h-full w-full" role="img" aria-label={`Ilustrasi ${kind}`}>
@@ -57,10 +62,9 @@ export function EventIllustration({ text }: { text: string }) {
         <path d={`M0 104Q150 ${88 + (v % 12)} 300 104V120H0Z`} fill={ground} />
         <Props kind={kind} a={accent} />
       </svg>
-      {/* Berkas public/illustrations/<kind>.webp|png menimpa SVG bila ada */}
-      {ext < 2 && (
-        <img key={ext} src={`./illustrations/${kind}.${ext ? 'png' : 'webp'}`} alt="" onError={() => setExt(ext + 1)}
-          className="absolute inset-0 h-full w-full object-cover" />
+      {photo && !failed && (
+        <img src={`./illustrations/${photo}.jpg`} alt="" onError={() => setFailed(true)}
+          className="absolute inset-0 h-full w-full object-cover object-[50%_25%]" />
       )}
     </div>
   );

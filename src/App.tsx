@@ -11,6 +11,8 @@ import {
   type MainTabId,
 } from './components/ui/index.ts';
 import { FamilyTree } from './components/ui/FamilyTree.tsx';
+import { flushSave } from './store/gameStore.ts';
+import { ACTIONS_PER_YEAR } from './store/uiHelpers.ts';
 import { IntroScreen } from './components/ui/IntroScreen.tsx';
 import { StoryStage } from './components/ui/StoryStage.tsx';
 import { ModularAvatarSVG } from './components/avatar/index.ts';
@@ -18,16 +20,37 @@ import { formatPPUAsCurrency } from './engine/marketEngine.ts';
 import { QUICK_ACTIONS } from './store/uiHelpers.ts';
 import { soundEngine } from './utils/soundEngine.ts';
 
+const readUI = (key: string): string | null => {
+  try { return localStorage.getItem(key); } catch { return null; }
+};
+
 export function App() {
   const store = useGameStore();
   const { game, uiMeta, lastNotice, clearNotice, themeMode, setThemeMode, audioMuted, toggleMute } = store;
 
-  const [activeTab, setActiveTab] = useState<MainTabId>('story');
+  const [activeTab, setActiveTab] = useState<MainTabId>(() => (readUI('jm_tab') ?? 'story') as MainTabId);
   const [saveDrawerOpen, setSaveDrawerOpen] = useState(false);
   const [showCreator, setShowCreator] = useState(!game);
   const [intro, setIntro] = useState(true);
-  const [sub, setSub] = useState('harian');
+  const [sub, setSub] = useState(() => readUI('jm_sub') ?? 'harian');
   const [playing, setPlaying] = useState(false);
+  useEffect(() => {
+    try {
+      localStorage.setItem('jm_tab', activeTab);
+      localStorage.setItem('jm_sub', sub);
+    } catch { /* penyimpanan penuh/diblokir */ }
+  }, [activeTab, sub]);
+  useEffect(() => {
+    const onHide = () => { if (document.visibilityState === 'hidden') flushSave(); };
+    document.addEventListener('visibilitychange', onHide);
+    document.addEventListener('pause', flushSave);
+    window.addEventListener('pagehide', flushSave);
+    return () => {
+      document.removeEventListener('visibilitychange', onHide);
+      document.removeEventListener('pause', flushSave);
+      window.removeEventListener('pagehide', flushSave);
+    };
+  }, []);
   useEffect(() => {
     const t = window.setInterval(() => setPlaying(soundEngine.isPlaying()), 700);
     return () => window.clearInterval(t);
@@ -187,6 +210,7 @@ export function App() {
                 <div className="min-h-0 flex-1 overflow-y-auto px-3 pb-3">
                   {sub === 'harian' && (
                     <div className="grid grid-cols-2 gap-2">
+                      <p className="col-span-2 text-xs font-black">Sisa Aksi Tahun Ini: {Math.max(0, ACTIONS_PER_YEAR - (store.uiMeta.quickActionsUsed[focused.id]?.length ?? 0))}/{ACTIONS_PER_YEAR}</p>
                       {QUICK_ACTIONS.map((a) => (
                         <button key={a.id} type="button" onClick={() => store.performQuickAction(focused.id, a.id)} className={pill}>{a.label}</button>
                       ))}

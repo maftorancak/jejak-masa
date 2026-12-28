@@ -84,6 +84,8 @@ export interface GameUIMeta {
   visitedEras: VisitedEraStamp[];
   datingPools: Record<string, DatingCandidate[]>;
   quickActionsUsed: Record<string, string[]>;
+  /** characterId -> tahun terakhir Fokus Studi dipakai */
+  educationFocusYear?: Record<string, number>;
   luckyYear: boolean;
 }
 
@@ -367,3 +369,5 @@ export const QUICK_ACTIONS = [
   { id: 'istirahat', label: 'Istirahat / Meditasi', hint: '+3 Sehat, -9 Stres', health: 3, happiness: 4, smarts: 0, stress: -9, rep: 0 },
   { id: 'riset', label: 'Riset Pasar & Berita', hint: '+3 Cerdas, +1 Rep', health: 0, happiness: 1, smarts: 3, stress: 1, rep: 1 },
 ] as const;
+
+export const ACTIONS_PER_YEAR = 4;
