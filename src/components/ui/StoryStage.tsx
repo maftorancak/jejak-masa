@@ -4,15 +4,17 @@ import { useGameStore } from '../../store/gameStore.ts';
 import { useEffect, useState } from 'react';
 import type { Character, GameState } from '../../types/index.ts';
 import { getEventById, type GameUIMeta } from '../../store/uiHelpers.ts';
-import { EventIllustration } from './EventIllustration.tsx';
-import { buildYearCards, eraMood, localizeEvent, localizeText } from '../../store/story.ts';
+import { StoryArt } from './StoryArt.tsx';
+import { needsPath, pathOptions } from '../../store/path.ts';
+import { buildYearCards, localizeEvent, localizeText } from '../../store/story.ts';
 import { stageLabel } from './TopBar.tsx';
 import type { CenterAction } from './BottomNav.tsx';
 import { formatPPUAsCurrency } from '../../engine/marketEngine.ts';
 import { soundEngine } from '../../utils/soundEngine.ts';
 
-const ERA_PHOTOS = ['adult_sipping_tea_on_porch', 'older_person_tending_potted_plants', 'family_walking_village_path_rice', 'children_meeting_at_bamboo_fence'];
 const STATS = { health: 'Sehat', happiness: 'Bahagia', smarts: 'Cerdas', reputation: 'Reputasi', stress: 'Stres' } as const;
+
+const BTN = 'min-h-12 rounded-xl border-2 border-[#3A2D28] bg-[var(--story-bg)] px-3 py-2 text-left text-sm font-black active:scale-95 active:bg-[#E5B356]';
 
 interface Props {
   game: GameState;
@@ -63,7 +65,6 @@ export function StoryStage({ game, focused, uiMeta, onResolve, onNextYear, child
   };
 
   const last = i >= total - 1;
-  const eventKey = event?.id ?? outcome?.eventId;
   const stage = (
     <main className="relative flex min-h-0 flex-1 flex-col bg-[var(--story-bg)]">
       <div className="min-h-0 flex-1 overflow-y-auto px-4 pb-9 pt-3">
@@ -76,19 +77,24 @@ export function StoryStage({ game, focused, uiMeta, onResolve, onNextYear, child
             ))}
           </div>
         </div>
-        <div className="mt-2 flex items-center gap-3 rounded-2xl border border-[var(--warm-border)] bg-[var(--surface)] p-2.5">
-          <img alt="" className="h-14 w-14 shrink-0 rounded-xl object-cover"
-            src={`./illustrations/${ERA_PHOTOS[Math.floor(game.currentYear / 10) % ERA_PHOTOS.length]}.jpg`} />
-          <p className="text-[13px] italic leading-snug text-[var(--warm-muted)]">{eraMood(game.currentYear)}</p>
-        </div>
         {showMust && must ? (
           <article className="story-in mt-3 flex flex-col gap-3 rounded-2xl border border-[var(--warm-border)] bg-[var(--surface)] p-4">
-            <h2 className="font-editorial text-xl font-black leading-tight">Tugas wajib {must.firstName}</h2>
-            <p className="text-[15px] leading-relaxed">Selesaikan dulu sebelum tahun berganti. Tanpa biaya.</p>
-            <button type="button" className="min-h-11 rounded-xl border border-[var(--warm-border)] bg-[var(--story-bg)] px-3 py-2 text-sm font-bold"
-              onClick={() => (needsKtp(must) ? useGameStore.getState().urusKtp(must.id) : doTask(must.id, tasksFor(must)[0]))}>
-              {needsKtp(must) ? 'Urus KTP' : tasksFor(must)[0]}
-            </button>
+            <StoryArt c={must} year={game.currentYear} />
+            {needsKtp(must) || !needsPath(must) ? (<>
+              <h2 className="font-editorial text-xl font-black leading-tight">Tugas wajib {must.firstName}</h2>
+              <p className="text-[15px] leading-relaxed">Sebab: tahun belum bisa ditutup. Akibat: selesai sekarang, kinerja atau nilaimu naik.</p>
+              <button type="button" className={BTN} onClick={() => (needsKtp(must) ? useGameStore.getState().urusKtp(must.id) : doTask(must.id, tasksFor(must)[0]))}>
+                {needsKtp(must) ? 'Urus KTP' : tasksFor(must)[0]}
+              </button>
+            </>) : (<>
+              <h2 className="font-editorial text-xl font-black leading-tight">Persimpangan {must.firstName}</h2>
+              <p className="text-[15px] leading-relaxed">Masa sekolah atau pekerjaan lama sudah lewat. Pilihan ini menentukan penghasilan dan jalanmu berikutnya.</p>
+              {pathOptions(must, game.currentYear).map((o) => <button key={o.id} type="button" className={BTN} onClick={o.run}>{o.label}</button>)}
+              <button type="button" className={BTN} onClick={() => {
+                const { uiMeta: m } = useGameStore.getState();
+                useGameStore.setState({ uiMeta: { ...m, quickActionsUsed: { ...m.quickActionsUsed, [must.id]: [...(m.quickActionsUsed[must.id] ?? []), 'path:tunda'] } } });
+              }}>Tunggu setahun (tanpa penghasilan)</button>
+            </>)}
           </article>
         ) : (
         <article
@@ -96,10 +102,12 @@ export function StoryStage({ game, focused, uiMeta, onResolve, onNextYear, child
           aria-live="polite"
           className={`story-in mt-3 flex flex-col gap-3 rounded-2xl border border-[var(--warm-border)] bg-[var(--surface)] p-4 ${card?.tone === 'big' ? 'story-glow' : ''}`}
         >
-          <div className="shrink-0 [&>div]:!h-28">
-            <EventIllustration key={choiceNow ? eventKey : card?.title}
-              text={choiceNow ? `${eventKey} ${event?.title ?? outcome?.title} ${event?.prompt ?? ''}` : `${card?.title} ${card?.text.split('Kabar')[0]}`} />
-          </div>
+          <StoryArt c={focused} year={game.currentYear} bad={card?.tone === 'bad'} />
+          {card?.news && (
+            <p role="status" className="rounded-xl border-2 border-[#3A2D28] bg-[#C95B42] px-3 py-2 text-sm font-bold text-white">
+              <span className="mr-2 rounded bg-[#E5B356] px-1.5 text-[11px] font-black text-[#3A2D28]">BERITA</span>{card.news}
+            </p>
+          )}
           <h2 className="font-editorial text-xl font-black leading-tight">{choiceNow ? (event?.title ?? localizeText(outcome?.title ?? '', focused)) : card?.title}</h2>
           <p className="text-[15px] leading-relaxed">
             {card ? card.text : event ? event.prompt : `Kamu menahan napas sejenak. ${outcome?.outcomeText}`}
@@ -108,7 +116,7 @@ export function StoryStage({ game, focused, uiMeta, onResolve, onNextYear, child
             <div className="flex flex-col gap-2">
               {event.options.map((o) => (
                 <button key={o.id} type="button" onClick={() => choose(o.id)}
-                  className="min-h-11 rounded-xl border border-[var(--warm-border)] bg-[var(--story-bg)] px-3 py-2 text-left text-sm font-bold transition-transform active:scale-95">
+                  className={BTN}>
                   {o.label}
                 </button>
               ))}

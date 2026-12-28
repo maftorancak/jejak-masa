@@ -1,3 +1,4 @@
+import { needsPath } from './path.ts';
 import type { Character, GameState } from '../types/index.ts';
 import { flushSave, useGameStore } from './gameStore.ts';
 import type { GameUIMeta } from './uiHelpers.ts';
@@ -26,6 +27,7 @@ export function pendingRequired(game: GameState, meta: GameUIMeta): string[] {
     if (!c?.isAlive || c.underworld.isInPrison) return [];
     const list: string[] = [];
     if (needsKtp(c)) list.push(`${c.firstName}: Urus KTP`);
+    if (needsPath(c) && !meta.quickActionsUsed[id]?.includes('path:tunda')) list.push(`${c.firstName}: Pilih jalan hidup`);
     const task = tasksFor(c)[0];
     if (task && !meta.quickActionsUsed[id]?.includes(`task:${task}`)) list.push(`${c.firstName}: ${task} (tab Karir)`);
     return list;

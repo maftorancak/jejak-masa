@@ -74,14 +74,12 @@ const ERA_MOODS: Array<[number, string]> = [
 ];
 export const eraMood = (year: number): string => ERA_MOODS.find(([end]) => year < end)![1];
 
-export interface StoryCard { title: string; text: string; tone: 'open' | 'good' | 'bad' | 'big' }
+export interface StoryCard { title: string; text: string; tone: 'open' | 'good' | 'bad' | 'big'; news?: string }
 
 /** Kartu cerita satu tahun untuk tokoh: pembuka, lalu kejadian dari catatan tahun itu. */
 export function buildYearCards(game: GameState, c: Character): StoryCard[] {
   const y = game.currentYear;
   const moments: StoryCard[] = (game.moments ?? []).filter((m) => m.characterId === c.id);
-  const place = c.country === 'ID' ? `di ${c.originCity ?? 'tanah airmu'}` : 'di negeri tempatmu tumbuh';
-  const air = y < 1980 ? 'Radio di beranda berkeresek' : y < 2000 ? 'Televisi tetangga menyala' : y < 2027 ? 'Layar ponsel berpendar' : 'Asisten rumah berbisik';
   const self =
     c.age === 0 ? 'Kamu baru saja lahir. Semua masih berupa hangat, bau, dan suara.'
     : c.age < 6 ? 'Meja makan setinggi langit, dan suara orang tuamu adalah seluruh duniamu.'
@@ -92,7 +90,8 @@ export function buildYearCards(game: GameState, c: Character): StoryCard[] {
     : 'Langkahmu pelan. Kenangan datang tanpa diundang.';
   const cards: StoryCard[] = [{
     title: `Tahun ${y} · usiamu ${c.age}`,
-    text: `${c.age === 0 && c.originRegion ? REGIONS[c.originRegion].birth.replace('{kota}', c.originCity ?? '') : self} ${air} ${place}. Kabar tahun ini: ${game.currentHeadline}`,
+    text: `${c.age === 0 && c.originRegion ? REGIONS[c.originRegion].birth.replace('{kota}', c.originCity ?? '') : self} ${causeEffect(c, y)}`,
+    news: game.currentHeadline,
     tone: c.age === 0 || [6, 13, 18, 40, 60].includes(c.age) ? 'big' : 'open',
   }];
   const regional = regionalCard(y, c);
@@ -106,4 +105,22 @@ export function buildYearCards(game: GameState, c: Character): StoryCard[] {
     });
   }
   return [...moments, ...cards];
+}
+
+/** Sebab → akibat dari keadaan tokoh; digilir per tahun agar tidak berulang. */
+function causeEffect(c: Character, year: number): string {
+  const s = c.stats;
+  const facts = [
+    c.personalDebtPPU > 0 && 'Karena utang belum lunas, setiap belanja kini kamu hitung dua kali.',
+    s.stress > 60 && 'Karena beban menumpuk, tidurmu pendek dan kesabaranmu menipis.',
+    s.health < 40 && 'Karena tubuh lama diabaikan, tenagamu cepat habis.',
+    s.health >= 75 && 'Karena badanmu terjaga, hari panjang terasa ringan.',
+    s.happiness < 40 && 'Karena hati sedang berat, ajakan orang sering kamu tolak.',
+    s.happiness >= 70 && 'Karena hatimu lapang, orang senang singgah di dekatmu.',
+    s.smarts >= 65 && 'Karena rajin belajar, orang mulai meminta pendapatmu.',
+    s.reputation >= 60 && 'Karena namamu baik, satu pintu terbuka tanpa kamu ketuk.',
+    Boolean(c.career && !c.career.isRetired) && `Karena bekerja sebagai ${c.career?.title}, hari-harimu diatur jadwal dan gaji.`,
+    c.childrenIds.length > 0 && 'Karena ada anak yang menunggu, rencanamu tak lagi hanya tentang dirimu.',
+  ].filter((f): f is string => Boolean(f));
+  return facts.length ? facts[year % facts.length] : '';
 }

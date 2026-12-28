@@ -1,9 +1,9 @@
 import { useGameStore } from '../../store/gameStore.ts';
-import { useMemo, useState } from 'react';
+import { useState } from 'react';
 import type { Character, EducationLevel, GameState, UnderworldVisibilityMode } from '../../types/index.ts';
-import { CAREER_CATALOG, CAREERS_DATA, EDUCATION_DATA } from '../../data/index.ts';
+import { CAREER_CATALOG, EDUCATION_DATA } from '../../data/index.ts';
 import { formatPPUAsCurrency } from '../../engine/index.ts';
-import { getEducationRank, SIDE_HUSTLES } from '../../store/uiHelpers.ts';
+import { SIDE_HUSTLES } from '../../store/uiHelpers.ts';
 import { StampOverlay } from '../illustrations/index.ts';
 
 export interface TabCareerProps {
@@ -28,10 +28,8 @@ type CareerSubTab = 'job' | 'edu' | 'biz';
 export function TabCareer({
   game,
   focused,
-  onEnrollEducation,
   onAdvanceEdu,
   onEarnCert,
-  onApplyCareer,
   onWorkHard,
   onResignOrRetire,
   onSetUnderworldMode,
@@ -43,19 +41,8 @@ export function TabCareer({
 }: TabCareerProps) {
   const focusUsed = useGameStore((s) => s.uiMeta.educationFocusYear?.[focused.id] === game.currentYear);
   const [subTab, setSubTab] = useState<CareerSubTab>('job');
-  const [clusterFilter, setClusterFilter] = useState<number>(0);
-  const [underworldChoice, setUnderworldChoice] = useState<UnderworldVisibilityMode>('secret');
-  const [nightClass, setNightClass] = useState(false);
-  const [useScholarship, setUseScholarship] = useState(true);
   const [bizName, setBizName] = useState(`Usaha ${game.dynasty.familyName}`);
   const [bizSector, setBizSector] = useState('Kuliner & Ritel');
-
-  const filteredCareers = useMemo(() => {
-    return CAREER_CATALOG.filter((c) => {
-      if (clusterFilter !== 0 && c.clusterId !== clusterFilter) return false;
-      return true;
-    });
-  }, [clusterFilter]);
 
   const currentCareerDef = focused.career
     ? CAREER_CATALOG.find((c) => c.id === focused.career?.careerId)
@@ -68,7 +55,7 @@ export function TabCareer({
       {/* Sub-nav */}
       <div className="grid grid-cols-3 gap-1.5">
         {([
-          { id: 'job', label: '32 Karier' },
+          { id: 'job', label: 'Kerja' },
           { id: 'edu', label: 'Studi & BLK' },
           { id: 'biz', label: 'Bisnis & Hustle' },
         ] as const).map((t) => (
@@ -209,83 +196,6 @@ export function TabCareer({
           </section>
 
           {/* Filter 9 Rumpun Karier */}
-          <section className="space-y-2">
-            <div className="flex gap-1.5 overflow-x-auto no-scrollbar pb-1">
-              <button
-                type="button"
-                onClick={() => setClusterFilter(0)}
-                className={`shrink-0 min-h-[38px] px-3 rounded-full border-2 border-[var(--ink)] text-[11px] font-black ${
-                  clusterFilter === 0 ? 'bg-[var(--ink)] text-[var(--paper)]' : 'bg-[var(--paper-card)] text-[var(--ink)]'
-                }`}
-              >
-                Semua (32)
-              </button>
-              {CAREERS_DATA.clusters.map((cl) => (
-                <button
-                  key={cl.id}
-                  type="button"
-                  onClick={() => setClusterFilter(cl.id)}
-                  className={`shrink-0 min-h-[38px] px-3 rounded-full border-2 border-[var(--ink)] text-[11px] font-black ${
-                    clusterFilter === cl.id ? 'bg-[var(--riso-accent)] text-[var(--riso-accent-text)]' : 'bg-[var(--paper-card)] text-[var(--ink)]'
-                  }`}
-                >
-                  {cl.id}. {cl.name.split('&')[0].trim()}
-                </button>
-              ))}
-            </div>
-
-            {clusterFilter === 9 && (
-              <div className="riso-card-sm rounded-xl p-2.5 flex items-center justify-between gap-2 text-xs">
-                <span className="font-black text-[var(--ink)]">Mode Masuk 18+:</span>
-                <div className="flex gap-1.5">
-                  {(['secret', 'public'] as const).map((m) => (
-                    <button
-                      key={m}
-                      type="button"
-                      onClick={() => setUnderworldChoice(m)}
-                      className={`px-2.5 py-1.5 rounded-lg border-2 border-[var(--ink)] text-[11px] font-black ${
-                        underworldChoice === m ? 'bg-[var(--ink)] text-[var(--paper)]' : 'bg-[var(--paper)] text-[var(--ink)]'
-                      }`}
-                    >
-                      {m === 'secret' ? 'Rahasia' : 'Terbuka'}
-                    </button>
-                  ))}
-                </div>
-              </div>
-            )}
-
-            <div className="space-y-2">
-              {filteredCareers.map((c) => {
-                const ageOk = focused.age >= c.minAge;
-                const yearOk = !c.minStartYear || game.currentYear >= c.minStartYear;
-                const eduOk = c.isUnderworld || getEducationRank(focused.education.highestCompleted) >= getEducationRank(c.minEducation);
-                const eligible = ageOk && yearOk && eduOk;
-
-                return (
-                  <div key={c.id} className="riso-card-sm rounded-xl p-3 flex items-center justify-between gap-2.5">
-                    <div className="min-w-0 flex-1">
-                      <div className="flex items-center gap-1.5 flex-wrap">
-                        <span className="text-xs font-black text-[var(--ink)]">{c.title}</span>
-                        {c.isUnderworld && <StampOverlay label="18+" tone="danger" rotateDeg={0} />}
-                      </div>
-                      <p className="text-[10.5px] font-bold text-[var(--ink-muted)] mt-0.5">
-                        Lv1: {formatPPUAsCurrency(c.levels[0].salaryPPU, game.currency)}/th · Min {c.minAge}th · {c.minEducation.replace('_', ' ')}
-                      </p>
-                      {!yearOk && <p className="text-[10px] font-black text-[var(--riso-accent)]">Tersedia mulai {c.minStartYear}</p>}
-                    </div>
-                    <button
-                      type="button"
-                      disabled={!eligible}
-                      onClick={() => onApplyCareer(focused.id, c.id, c.isUnderworld ? underworldChoice : undefined)}
-                      className="shrink-0 min-h-[44px] px-3 rounded-xl border-2 border-[var(--ink)] bg-[var(--riso-secondary)] text-[var(--riso-secondary-text)] text-xs font-black disabled:opacity-35"
-                    >
-                      Lamar
-                    </button>
-                  </div>
-                );
-              })}
-            </div>
-          </section>
         </div>
       )}
 
@@ -315,67 +225,10 @@ export function TabCareer({
                 </button>
               </div>
             ) : (
-              <div className="flex gap-3 text-xs font-bold text-[var(--ink)]">
-                <label className="flex items-center gap-1.5">
-                  <input type="checkbox" checked={nightClass} onChange={(e) => setNightClass(e.target.checked)} className="w-4 h-4 accent-[var(--riso-secondary)]" />
-                  Kelas Malam
-                </label>
-                <label className="flex items-center gap-1.5">
-                  <input type="checkbox" checked={useScholarship} onChange={(e) => setUseScholarship(e.target.checked)} className="w-4 h-4 accent-[var(--riso-accent)]" />
-                  Ajukan Beasiswa
-                </label>
-              </div>
+              <p className="text-xs font-bold text-[var(--ink-muted)]">Pilihan kuliah atau kerja muncul di kartu Cerita saat waktunya.</p>
             )}
           </section>
 
-          <div className="space-y-2">
-            {EDUCATION_DATA.levels.map((lvl) => {
-              const firstMajor =
-                'majors' in lvl && lvl.majors
-                  ? lvl.majors[0].name
-                  : 'tracks' in lvl && lvl.tracks
-                  ? lvl.tracks[0].name
-                  : 'Umum';
-              const majorOptions =
-                'majors' in lvl && lvl.majors
-                  ? lvl.majors.filter((m) => !('minStartYear' in m) || (m as { minStartYear?: number }).minStartYear! <= game.currentYear)
-                  : 'tracks' in lvl && lvl.tracks
-                  ? lvl.tracks
-                  : [];
-              return (
-                <div key={lvl.id} className="riso-card-sm rounded-xl p-3 space-y-2">
-                  <div className="flex items-center justify-between">
-                    <span className="text-xs font-black text-[var(--ink)]">{lvl.label}</span>
-                    <span className="text-[10.5px] font-bold text-[var(--ink-muted)]">
-                      {lvl.durationYears} th · {formatPPUAsCurrency(lvl.annualTuitionPPU, game.currency)}/th
-                    </span>
-                  </div>
-                  <div className="flex flex-wrap gap-1.5">
-                    {majorOptions.slice(0, 4).map((m) => (
-                      <button
-                        key={m.id}
-                        type="button"
-                        disabled={focused.age < lvl.minAge}
-                        onClick={() => onEnrollEducation(focused.id, lvl.id as EducationLevel, m.name, nightClass && lvl.nightClassAvailable, useScholarship)}
-                        className="min-h-[38px] px-2.5 rounded-lg border-2 border-[var(--ink)] bg-[var(--paper-tint)] text-[10.5px] font-black text-[var(--ink)] disabled:opacity-35"
-                      >
-                        {m.name}
-                      </button>
-                    ))}
-                    {majorOptions.length === 0 && (
-                      <button
-                        type="button"
-                        onClick={() => onEnrollEducation(focused.id, lvl.id as EducationLevel, firstMajor, nightClass && lvl.nightClassAvailable, useScholarship)}
-                        className="min-h-[38px] px-3 rounded-lg border-2 border-[var(--ink)] bg-[var(--paper-tint)] text-[10.5px] font-black text-[var(--ink)]"
-                      >
-                        Daftar
-                      </button>
-                    )}
-                  </div>
-                </div>
-              );
-            })}
-          </div>
 
           <section className="riso-card-sm rounded-2xl p-3.5 space-y-2">
             <h4 className="text-xs font-black uppercase tracking-wider text-[var(--ink)]">BLK & Sertifikasi Profesi</h4>

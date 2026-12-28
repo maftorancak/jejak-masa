@@ -37,12 +37,12 @@ export function lifeMoments(input: Character, before?: LifeSnapshot): { characte
     if (done) {
       graduated = true;
       edu({ isEnrolled: false, highestCompleted: l, yearsInCurrentLevel: years });
-      add(`Lulus ${NAMES[l] ?? 'Sekolah'}`, c.age >= 18 ? 'lulus! Saatnya memilih kuliah atau kerja di tab Karir.' : 'lulus! Jenjang berikutnya sudah menunggu.');
+      add(`Lulus ${NAMES[l] ?? 'Sekolah'}`, c.age >= 18 ? 'lulus! Saatnya memilih kuliah atau kerja di kartu cerita.' : 'lulus! Jenjang berikutnya sudah menunggu.');
       c = { ...c, milestones: [...c.milestones.slice(-30), `Lulus ${NAMES[l]} (usia ${c.age})`] };
     } else {
       const good = c.stats.smarts - c.stats.stress / 2 >= 45;
       edu({ gpa: Math.min(4, Math.max(2, c.education.gpa + (good ? 0.1 : -0.1))), ...(higher ? { yearsInCurrentLevel: years } : {}) });
-      add('Ujian Kenaikan', good ? 'ujian berjalan lancar.' : 'ujian terasa berat dan nilainya turun.', good ? 'good' : 'bad');
+      add('Ujian Kenaikan', good ? 'karena cukup paham dan tidak tertekan, ujian lancar. IPK naik.' : 'karena stres mengalahkan persiapan, ujian berat. IPK turun.', good ? 'good' : 'bad');
     }
   }
   const level = c.education.currentLevel;
