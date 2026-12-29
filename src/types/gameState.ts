@@ -30,6 +30,7 @@ export interface DynastyState {
   founderCharacterId: string;
   /** Kas bersama keluarga dalam PPU (terpisah dari Dompet Pribadi). */
   familyTreasuryPPU: number;
+  treasuryLog?: string[];
   /** ID karakter yang menempati slot Aktif (maksimal 4). */
   activeCharacterIds: string[];
   /** Karakter fokus utama UI saat ini. */

@@ -1,3 +1,4 @@
+import { yearExtras } from '../engine/lifeEvents.ts';
 import { autoPromote } from '../engine/promotion.ts';
 import { lifeMoments, snapshotOf, type Moment } from '../engine/lifecycle.ts';
 import { applyYearlyMoney } from '../engine/activities.ts';
@@ -334,7 +335,9 @@ export const useGameStore = create<GameStore>((set, get) => ({
       if (!updated[id]) continue;
       const result = lifeMoments(updated[id], game.lifeSnapshots?.[id] ?? (game.characters[id] && snapshotOf(game.characters[id])));
       const promo = autoPromote(result.character);
-      updated[id] = promo.character;
+      const extra = yearExtras(promo.character, after.currentYear);
+      updated[id] = extra.character;
+      moments.push(...extra.events.map((e) => ({ characterId: id, ...e })));
       if (promo.title) moments.push({ ...result.moments[0], id: `promo-${id}-${after.currentYear}`, characterId: id, title: 'Promosi Jabatan', text: `Lima tahun kerjamu dinilai. ${result.character.firstName} kini ${promo.title}.`, tone: 'good' } as Moment);
       moments.push(...result.moments);
     }

@@ -143,6 +143,7 @@ export interface Character {
   underworld: UnderworldState;
 
   parentIds: string[];
+  circle?: { name: string; kind: string; since: number }[];
   childrenIds: string[];
   relationships: RelationshipLink[];
   polyHarmony: PolyHarmonyState;
